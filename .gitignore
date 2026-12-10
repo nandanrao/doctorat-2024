@@ -1,0 +1,7 @@
+# defense: raw project documents, never commit
+defense/data/bebbo/power-2022/
+# defense: regenerable previews and data files (data stays local / Dropbox)
+defense/viz-brainstorm/gen/preview/
+defense/**/*.csv
+defense/**/*.dta
+defense/**/*.zip
