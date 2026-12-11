@@ -1,0 +1,185 @@
+/* GENERATED from defense/brand/tokens.py by brand/build_tokens_css.py. Never edit. */
+:root {
+  /* palette D (Muted pair: slate + terracotta) on warm */
+  --bg: #F7F5F0;
+  --white: #FFFFFF;
+  --ink: #23373B;
+  --mut: #586669;
+  --neu: #838F91;
+  --neu-tint: #CFD6D7;
+  --rule: #C4CCCE;
+  --chp: #9E5741;
+  --chp-dark: #7D4234;
+  --chp-tint: #F0CEB9;
+  --tgt: #4E7096;
+  --tgt-dark: #3D5576;
+  --tgt-tint: #BDD6EC;
+  --band: #F8E5D9;
+  --chp-ramp-0: #F8E5D9;
+  --chp-ramp-1: #F0CEB9;
+  --chp-ramp-2: #E3AD91;
+  --chp-ramp-3: #CA8569;
+  --chp-ramp-4: #9E5741;
+  --chp-ramp-5: #7D4234;
+  --chp-ramp-6: #5D3026;
+  --tgt-ramp-0: #DDEEFC;
+  --tgt-ramp-1: #BDD6EC;
+  --tgt-ramp-2: #9BBBDB;
+  --tgt-ramp-3: #779AC0;
+  --tgt-ramp-4: #4E7096;
+  --tgt-ramp-5: #3D5576;
+  --tgt-ramp-6: #2E3D58;
+  --seq-ink-0: #D9DDDE;
+  --seq-ink-1: #B9BFC0;
+  --seq-ink-2: #98A0A1;
+  --seq-ink-3: #798284;
+  --seq-ink-4: #586365;
+  --seq-ink-5: #3C474A;
+  --seq-ink-6: #243033;
+  --div-0: #354865;
+  --div-1: #4A688D;
+  --div-2: #6B8EB3;
+  --div-3: #9DB6CD;
+  --div-4: #D6DCDD;
+  --div-5: #D5A795;
+  --div-6: #BC765E;
+  --div-7: #94513E;
+  --div-8: #6A372C;
+  /* fonts */
+  --sans: 'IBM Plex Sans', sans-serif;
+  --serif: 'Source Serif 4', serif;
+  --w-body: 400;
+  --w-emph: 500;
+  --w-strong: 600;
+  --w-light: 300;
+  /* slide type scale, px at 1280x720 */
+  --fs-floor: 12px;
+  --fs-note: 14px;
+  --fs-small: 16px;
+  --fs-page: 18px;
+  --fs-body: 24px;
+  --fs-h2: 40px;
+  --fs-h1: 48px;
+  --fs-title: 54px;
+  --fs-big: 56px;
+  /* figure type scale, px at 1:1 on 1152x560 */
+  --fig-fs-floor: 12px;
+  --fig-fs-note: 14px;
+  --fig-fs-tick: 15px;
+  --fig-fs-label: 17px;
+  --fig-fs-head: 21px;
+  --fig-fs-big: 34px;
+  /* regression tables */
+  --tbl-fs: 21px;
+  --tbl-fs-sub: 17.5px;
+  --tbl-fs-sec: 17px;
+  --tbl-fs-out: 22px;
+  --tbl-pad-v: 11px;
+  --tbl-pad-h: 14px;
+  --tbl-pad-b: 12px;
+  --tbl-rule-outer: 2.5px;
+  --tbl-rule-head: 1.2px;
+  --tbl-rule-sec: 1px;
+}
+/* section-divider progress fill: <!-- _class: section p40 --> */
+section.p0 { --p: 0%; }
+section.p1 { --p: 1%; }
+section.p2 { --p: 2%; }
+section.p3 { --p: 3%; }
+section.p4 { --p: 4%; }
+section.p5 { --p: 5%; }
+section.p6 { --p: 6%; }
+section.p7 { --p: 7%; }
+section.p8 { --p: 8%; }
+section.p9 { --p: 9%; }
+section.p10 { --p: 10%; }
+section.p11 { --p: 11%; }
+section.p12 { --p: 12%; }
+section.p13 { --p: 13%; }
+section.p14 { --p: 14%; }
+section.p15 { --p: 15%; }
+section.p16 { --p: 16%; }
+section.p17 { --p: 17%; }
+section.p18 { --p: 18%; }
+section.p19 { --p: 19%; }
+section.p20 { --p: 20%; }
+section.p21 { --p: 21%; }
+section.p22 { --p: 22%; }
+section.p23 { --p: 23%; }
+section.p24 { --p: 24%; }
+section.p25 { --p: 25%; }
+section.p26 { --p: 26%; }
+section.p27 { --p: 27%; }
+section.p28 { --p: 28%; }
+section.p29 { --p: 29%; }
+section.p30 { --p: 30%; }
+section.p31 { --p: 31%; }
+section.p32 { --p: 32%; }
+section.p33 { --p: 33%; }
+section.p34 { --p: 34%; }
+section.p35 { --p: 35%; }
+section.p36 { --p: 36%; }
+section.p37 { --p: 37%; }
+section.p38 { --p: 38%; }
+section.p39 { --p: 39%; }
+section.p40 { --p: 40%; }
+section.p41 { --p: 41%; }
+section.p42 { --p: 42%; }
+section.p43 { --p: 43%; }
+section.p44 { --p: 44%; }
+section.p45 { --p: 45%; }
+section.p46 { --p: 46%; }
+section.p47 { --p: 47%; }
+section.p48 { --p: 48%; }
+section.p49 { --p: 49%; }
+section.p50 { --p: 50%; }
+section.p51 { --p: 51%; }
+section.p52 { --p: 52%; }
+section.p53 { --p: 53%; }
+section.p54 { --p: 54%; }
+section.p55 { --p: 55%; }
+section.p56 { --p: 56%; }
+section.p57 { --p: 57%; }
+section.p58 { --p: 58%; }
+section.p59 { --p: 59%; }
+section.p60 { --p: 60%; }
+section.p61 { --p: 61%; }
+section.p62 { --p: 62%; }
+section.p63 { --p: 63%; }
+section.p64 { --p: 64%; }
+section.p65 { --p: 65%; }
+section.p66 { --p: 66%; }
+section.p67 { --p: 67%; }
+section.p68 { --p: 68%; }
+section.p69 { --p: 69%; }
+section.p70 { --p: 70%; }
+section.p71 { --p: 71%; }
+section.p72 { --p: 72%; }
+section.p73 { --p: 73%; }
+section.p74 { --p: 74%; }
+section.p75 { --p: 75%; }
+section.p76 { --p: 76%; }
+section.p77 { --p: 77%; }
+section.p78 { --p: 78%; }
+section.p79 { --p: 79%; }
+section.p80 { --p: 80%; }
+section.p81 { --p: 81%; }
+section.p82 { --p: 82%; }
+section.p83 { --p: 83%; }
+section.p84 { --p: 84%; }
+section.p85 { --p: 85%; }
+section.p86 { --p: 86%; }
+section.p87 { --p: 87%; }
+section.p88 { --p: 88%; }
+section.p89 { --p: 89%; }
+section.p90 { --p: 90%; }
+section.p91 { --p: 91%; }
+section.p92 { --p: 92%; }
+section.p93 { --p: 93%; }
+section.p94 { --p: 94%; }
+section.p95 { --p: 95%; }
+section.p96 { --p: 96%; }
+section.p97 { --p: 97%; }
+section.p98 { --p: 98%; }
+section.p99 { --p: 99%; }
+section.p100 { --p: 100%; }

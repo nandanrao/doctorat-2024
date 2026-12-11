@@ -1,0 +1,12 @@
+{
+  "name": "defense-slides",
+  "private": true,
+  "description": "PhD defense deck: Marp build toolchain (see README.md)",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1",
+    "puppeteer-core": "26.1.0"
+  }
+}

@@ -20,3 +20,9 @@ defense/**/__pycache__/
 # defense: data/ is a symlink into Dropbox (see defense/DATA.md). Never track it or anything through it.
 defense/data
 defense/data/
+# defense/slides: toolchain installs and build output (dist/defense.pdf is committed)
+defense/slides/node_modules/
+defense/slides/.venv/
+defense/slides/build/
+defense/slides/dist/*
+!defense/slides/dist/defense.pdf

@@ -92,12 +92,36 @@ def palette(option=None, bg_name=None):
                 bg=BGS[bg_name or ACTIVE_BG], label=o['label'])
 
 
-# ------------------------------------------------------------------ type
-font_sans = 'Fira Sans'     # Metropolis body: Fira Sans Light (300); its "bold" is Regular (400)
+# ------------------------------------------------------------------ type (Marp deck, decided 2026-12-11)
+# IBM Plex Sans for text, Source Serif 4 for titles (the brainstorm page's typography).
+# Font files: defense/slides/theme/fonts/ (static instances, one file per weight).
+font_sans = 'IBM Plex Sans'
+font_serif = 'Source Serif 4'
+weight_body = 400           # slide text and chart text
+weight_label = 400          # default for chart text
+weight_emph = 500           # Medium: coloured direct labels, key numbers, column heads
+weight_strong = 600         # SemiBold: significant estimates, titles
+weight_light = 300          # rare: large display numbers only
+
+# Slide type scale, px on the 1280 x 720 slide. tokens.css exposes these as --fs-<name>.
+# floor is the hard minimum for any text on a slide (the checks enforce it).
+slide_px = (1280, 720)
+slide_sizes = dict(floor=12, note=14, small=16, page=18, body=24, h2=40, h1=48, title=54, big=56)
+
+# Figure type scale, px at 1:1 on the 1152 x 560 content area (1 SVG px = 1 slide px).
+# Proportions of the approved table-like forest (slides/gen/fig_s26_survey_outcomes.py).
+fig_canvas = (1152, 560)
+fig_sizes = dict(floor=12, note=14, tick=15, label=17, head=21, big=34)
+fig_stroke = 2.0            # thinnest data stroke, px
+fig_hair = 1.0              # thinnest hairline / gridline, px
+
+# Regression tables (table.reg), approved in the Marp trial. tokens.css: --tbl-<name>.
+tbl = dict(fs=21, fs_sub=17.5, fs_sec=17, fs_out=22, pad_v=11, pad_h=14, pad_b=12,
+           rule_outer=2.5, rule_head=1.2, rule_sec=1)
+
+# ------------------------------------------------------------------ Beamer-era geometry (historical)
+# Used only by palette_test_figs.py / make_compare.py (the palette test decks).
 font_mono = 'Fira Mono'
-weight_body = 300           # matches slide body text
-weight_label = 400          # default for chart text (charts are smaller than body; Light is too thin there)
-weight_emph = 500           # Medium: coloured direct labels, key numbers
 
 # ------------------------------------------------------------------ geometry (measured, see README)
 # Metropolis, aspectratio=169: paper 455.24 x 256.07 pt (160 x 90 mm).
