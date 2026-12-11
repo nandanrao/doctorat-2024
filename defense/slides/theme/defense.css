@@ -225,3 +225,10 @@ section .refs { position: absolute; left: 64px; right: 160px; bottom: 20px; marg
   font-size: var(--fs-note); color: var(--mut); line-height: 1.4; }
 section.model.compact div.pair { margin-top: 0; }
 section.model.compact .defs { margin-bottom: 4px; }
+
+/* short points with chp dots: use <ul class="pts"> (plain markdown lists keep the default style) */
+section ul.pts { list-style: none; padding: 0; margin: 0 0 28px; text-align: left; }
+section ul.pts li { position: relative; padding-left: 26px; margin: 0 0 12px; line-height: 1.35; }
+section ul.pts li::before { content: ''; position: absolute; left: 2px; top: 0.5em; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--chp); }
+section div.cols ul.pts { font-size: var(--fs-defs); }
