@@ -1,11 +1,10 @@
 """Slide 25a · What we asked: the campaign evaluation's outcomes, as the chatbot's own questions.
 
-Left: the panel survey during the campaign (every ~17 days); right: the cross-section after it, and the clinic
-records. Each bubble is the question text verbatim from the thesis appendix (02-malaria body.tex, Appendix B,
+Left: the panel survey during the campaign (every ~17 days); right: the cross-section after it.
+Each bubble is the question text verbatim from the thesis appendix (02-malaria body.tex, Appendix B,
 "Longitudinal Survey" b, d, e and "Cross-sectional Survey" b, e); under it, the outcome built from it
 (body.tex §Outcome Measures). The fever question is the fever half of item d (asked separately for fever and
-malaria). HMIS: body.tex §Survey Samples and Administrative Data (tests and positive cases, subdistrict-month,
-urban and rural facilities, Apr 2020 - May 2021).
+malaria). Clinic records have their own slide (s27a).
 """
 from house import Fig, T, SIZES
 
@@ -45,7 +44,7 @@ y = ask(LX, y, W, ['Did you seek medical help?',
                    'How long after the onset of the fever?'],
         'care within 24 hours of a fever')
 
-# ---------------------------------------------------------------- after: the cross-section, and the clinics
+# ---------------------------------------------------------------- after: the cross-section
 RX = 500
 f.text(RX, 30, 'After the campaign', size='label', weight='emph')
 f.text(RX + 172, 30, 'cross-section', size='tick', color=T.mut)
@@ -56,9 +55,4 @@ y = ask(RX, y, W, ['How many family members (including yourself)',
 y = ask(RX, y, W, ['Has your mosquito net been re-treated with an',
                    'insecticide since last August?'],
         'net re-treated (net owners)')
-# clinic records: not a question, so a plain box
-f.rect(RX + 32, y, W - 32, 96, stroke=T.ink, sw=2, rx=10)
-f.text(RX + 50, y + 32, 'Clinic records (HMIS)', size='tick', weight='emph')
-f.text(RX + 50, y + 58, 'malaria tests and positive cases,', size='tick')
-f.text(RX + 50, y + 80, 'per subdistrict and month, urban and rural', size='tick')
 f.save('s25a-what-we-asked')
