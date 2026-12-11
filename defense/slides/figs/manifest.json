@@ -240,6 +240,10 @@
    "data/thesis/bebbo_funnel.yaml"
   ]
  },
+ "s40a-what-we-asked": {
+  "script": "gen/fig_s40a_what_we_asked_bebbo.py",
+  "data": []
+ },
  "s41-results-no-detectable-effect": {
   "script": "gen/fig_s41_results_no_detectable_effect.py",
   "data": [

@@ -38,7 +38,7 @@ f.text(XB + 64, L1 + LH / 2 + 9, 'Invited to download Bebbo', size='label', weig
 f.text(XB + 48, L1 - 10, 'Encouraged', size='tick', weight='emph')
 f.rect(XB + 48, L2, 950 - XB - 48, LH, fill='url(#s38c)', rx=4)
 f.text(XB + 64, L2 + LH / 2 + 9, 'Link to a parenting website', size='label')
-f.text(XB + 48, L2 - 10, 'Control: treatment as usual', size='tick', weight='emph', color=T.mut)
+f.text(XB + 48, L2 - 10, 'Control', size='tick', weight='emph', color=T.mut)
 
 # randomisation node
 ym = (L1 + LH + L2) / 2

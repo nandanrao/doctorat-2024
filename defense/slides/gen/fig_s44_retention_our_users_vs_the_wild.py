@@ -4,8 +4,10 @@ Data: data/thesis/bebbo_retention.yaml (numbers as on the brainstorm card, viz-b
   Left  (first 30 days, % of downloaders): our study n = 561: 100 / 54.4 / 23.4 / 5.2;
                                            the wild n = 42,281: 100 / 26.8 / 13.8 / 5.2.
   Right (the wild, any learning event >= N days after first open): 1 d 20.3, 30 d 16.1, 60 d 13.6, 90 d 11.5.
-        The card's "downloaded 100" and "used 29.1" points are cut: "used" here (ever) differs from the left
-        panel's "used" (within 30 days, 26.8) and would invite a comparison the definitions do not support.
+        Base = downloaders (body.tex l.316: "only 20% of downloaders returned to the app after the first day"), so
+        the panel starts at downloaded = 100%, as the left one does. Points are evenly spaced (categorical), so
+        day 0 and day 1 do not overlap. The card's "used 29.1" point stays cut: "used" here (ever) differs from
+        the left panel's "used" (within 30 days, 26.8) and would invite a comparison the definitions do not support.
 Colour: our study = ink, the wild = grey dashed. Neither is SES nor the ad platform, so no semantic hue."""
 import house
 from house import Fig, T, HAIR
@@ -49,15 +51,16 @@ f.text(xs[0] + 66, Y(86), 'our study', size='label', weight='emph')
 f.text(xs[0] + 34, Y(38), 'the wild', size='label', weight='emph', color=T.mut, anchor='end')
 
 # ---- right: the wild, coming back later
-R0, R1 = 700, 935
+R0, R1 = 640, 940
 yaxis(R0, R1)
 f.text(R0 - 64, 26, 'The wild: came back after…', size='tick', weight='emph', color=T.mut)
-X = Fig.scale(1, 90, R0 + 30, R1 - 30)
-pts = [(X(d), Y(v)) for d, v in RET]
+RET = [(0, 100)] + RET
+xr = [R0 + 40 + i * (R1 - R0 - 70) / (len(RET) - 1) for i in range(len(RET))]
+pts = [(x, Y(v)) for x, (d, v) in zip(xr, RET)]
 f.polyline(pts, color=T.neu, sw=3.5, dash=DASH)
 for (d, v), (x, y) in zip(RET, pts):
     f.circle(x, y, 6, fill=T.neu)
-    f.text(x, yb + 30, f'{d} d', size='tick', color=T.mut, anchor='mid')
-f.text(pts[0][0], pts[0][1] - 16, '20.3%', size='label', weight='emph', color=T.mut, anchor='mid')
+    f.text(x, yb + 30, 'downloaded' if d == 0 else f'{d} d', size='tick', color=T.mut, anchor='mid')
+f.text(pts[1][0] + 12, pts[1][1] - 14, '20.3%', size='label', weight='emph', color=T.mut)
 f.text(pts[-1][0], pts[-1][1] - 16, '11.5%', size='label', weight='emph', color=T.mut, anchor='mid')
 f.save('s44-retention-our-users-vs-the-wild')

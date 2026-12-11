@@ -10,12 +10,12 @@ title: Representativity and Ecological Validity in Online Studies
 
 # Representativity and Ecological Validity in Online Studies
 
-PhD defense
+PhD defense · December, 2026
 
 <hr>
 
 <p class="who">Nandan Rao</p>
-<p class="where">Universitat Autònoma de Barcelona · Advisor: Caterina Calsamiglia</p>
+<p class="where">Universitat Autònoma de Barcelona · Advisor: Caterina Calsamiglia · Tutor: Francesc Trillas</p>
 
 ---
 
@@ -33,17 +33,25 @@ PhD defense
 
 <!-- _class: section -->
 
-# Opening
+# Introduction
 
-What external validity means here
+External Validity and Representativity
 
 ---
 
 <!-- _class: text -->
 
-## <span class="todo">Opening hook</span>
+## Overview
 
-<p class="todo">Opening hook: undecided (README §2; options O0-A/B/C in the brainstorm)</p>
+- **Randomized control trials:** Economists like 'em.
+- Historically, the field focused more on **internal validity** compared to **external validity** [TODO: add references deaton / heckman / manski]
+- This thesis focuses on external validity, specifically in **online studies**.
+- Order:
+  - General framework for external validity.
+  - Optimizing representativity in online recruitment
+  - Two field experiments with high-ecological validity, and their results for Malaria prevention.
+  - One field experiment for app usage
+
 
 <!--
 Placeholder. The opening hook is the user's call (defense/README.md §2).
@@ -53,7 +61,7 @@ Placeholder. The opening hook is the user's call (defense/README.md §2).
 
 <!-- _class: figure -->
 
-## What external validity means here
+## External Validity and Experiment types
 
 ![](figs/s01-what-external-validity-means-here.svg)
 
@@ -74,7 +82,7 @@ Source: 00-introduction.tex §Defining External Validity, ¶1.
 ![](figs/s02-the-harrison-list-ladder.svg)
 
 <!--
-Harrison & List define each rung as the previous one plus one thing (2004, p. 1014). Rows in our wording: an intentional subject pool (artefactual); natural context, partial at framed (real commodity, task or information set) and full at natural (the real setting); and subjects unaware (natural). Their term "nonstandard subject pool" is deliberately not used. An intentional pool is not necessarily representative: representativity sits underneath as a separate question, which is Ch1.
+Harrison & List define each rung as the previous one plus one thing (2004, p. 1014). Rows in our wording: an intentional subject pool (artefactual); natural context, partial at framed (real commodity, task or information set) and full at natural (the real setting); and subjects unaware (natural). Their term "nonstandard subject pool" is deliberately not used. An intentional pool is not necessarily representative: representativity sits underneath as a separate question, which is Ch2.
 
 The labels stay within Harrison–List and do not mix in Schmuckler. The feed experiment's partial awareness comes up on the next slide.
 
@@ -83,64 +91,126 @@ Source: 00-introduction.tex, Harrison–List paragraph.
 
 ---
 
-<!-- _class: figure -->
-
-## Zoom into “natural”
-
-![build](figs/s03-zoom-into-natural-{a,b,c}.svg)
-
-<!--
-Build: the ladder, then both malaria designs pinned on Natural, then Natural opens into a box. Who: a handpicked list we serve directly vs whoever the engine delivers to at scale. What: saturated (90% reached, 4.9 ads in two weeks) vs the campaign as run (3.6 impressions per reached user over months, engagement-optimized). The WHO row uses the theme's colours: slate = we choose, terracotta = the platform chooses.
-
-Source: 02-malaria/body.tex lines 18, 42, 104, 110, 532, 593.
--->
-
----
-
 <!-- _class: section -->
 
 # Survey sampling with ads
 
-Chapter 1 · representativity
+Chapter 2 · representativity
 
 ---
 
 <!-- _class: model -->
 
-## Two textbook problems
+## Why are we collecting samples?
 
-<p class="lead">variance of the stratified mean</p>
+<p class="claim">The sample (<em>source</em>) is a means to infer about<br>the population we care about (<em>target</em>).</p>
 
 $$
-\mathbb{V}[\bar y] \;=\; \sum_h \frac{W_h^2\,\sigma_h^2}{n_h}
+\mathbb{E}\big[(\hat\theta_S - \theta_T)^2\big]
+\;=\; \underbrace{\big(\mathbb{E}[\hat\theta_S] - \theta_T\big)^2}_{\class{hi}{\text{bias}^2}}
+\;+\; \underbrace{\mathbb{V}[\hat\theta_S]}_{\text{variance}}
+$$
+
+<!--
+Terms from transfer learning and domain adaptation. The source is where we run the study: the sample, the experiment. The target is the population whose effect we want to predict. What we care about is the error of our prediction in the target, and that decomposes into bias and variance.
+
+External validity is about both. But variance is well understood: the statistical tools that come with running an experiment and estimating an effect (sample size, power, standard errors) manage it. Bias is not: nothing in the standard toolkit measures the gap between source and target. Its two parts map onto the decomposition on the earlier slides: who is sampled (representativity, Ch2) and the setting, stimulus and response (ecological validity, Ch3 and Ch4).
+
+Framing added for the defense; the thesis introduction does not use the domain-adaptation vocabulary. No numbers on this slide.
+-->
+
+---
+
+<!-- _class: model -->
+
+## Weighting removes bias
+
+<p class="lead">the outcome is a weighted mean over strata h of the variables that matter</p>
+
+$$
+\bar y_w \;=\; \sum_h W_h\, \bar y_h
 $$
 
 <div class="pair">
 <div>
 
-<p class="head">Neyman (1934)</p>
-<p class="sub">every respondent costs the same</p>
+<p class="head">Assume</p>
+<p class="sub">we know the variables that matter, and condition on them</p>
 
 $$
-\min_n \sum_h \frac{W_h^2\sigma_h^2}{n_h} \;\;\text{s.t.}\;\; \sum_h n_h = n
-\quad\Longrightarrow\quad n_h \propto W_h\,\sigma_h
+\mathbb{E}_S[\,y \mid h\,] \;=\; \mathbb{E}_T[\,y \mid h\,]
 $$
 
 </div>
 <div>
 
-<p class="head">With a budget (Cochran 1977)</p>
+<p class="head">Then</p>
+<p class="sub">the weighted sample is unbiased for the target</p>
+
+$$
+\mathbb{E}[\bar y_w] \;=\; \sum_h W_h\, \mu_h \;=\; \mu_T
+$$
+
+</div>
+</div>
+
+<p class="note">W<sub>h</sub> target-population share of stratum h · μ<sub>h</sub> target mean in h · bars are sample means</p>
+
+<!--
+We assume the estimate is a weighted mean. The purpose of weighting: there are some variables that matter, and if we condition on them, the sample's bias goes away. Within a stratum, respondents in our sample look like people in the target, so reweighting the strata to their target shares makes the sample mean unbiased for the target mean.
+
+The condition is knowing which variables matter. Weighting cannot remove bias along a variable we did not condition on. It also needs every stratum to have respondents (n_h > 0).
+
+With bias handled by weighting, what is left is variance: the next slide.
+
+Source: 01-survey-sampling/body.tex 79, 104-109 (reweighting to remove sample bias; poststratification weights).
+-->
+
+---
+
+<!-- _class: model compact -->
+
+## The Setup
+
+
+$$
+\mathbb{V}[\bar y] \;=\; \sum_h \frac{W_h^2\,\sigma_h^2}{n_h}
+$$
+
+<p class="defs">W<sub>h</sub> population share · σ<sub>h</sub> outcome spread in stratum h · <span class="hi">p<sub>h</sub></span> price per respondent, set by the platform</p>
+
+<div class="pair">
+<div>
+
+<p class="head">Unconstrained</p>
+<p class="sub">every respondent costs the same</p>
+
+$$
+\begin{aligned}
+&\min_n \; \sum_h \frac{W_h^2\sigma_h^2}{n_h} \\[38pt]
+&\Longrightarrow\;\; n_h \propto W_h\,\sigma_h
+\end{aligned}
+$$
+
+</div>
+<div>
+
+<p class="head">Budget constrained</p>
 <p class="sub">respondents cost different amounts</p>
 
 $$
-\min_n \sum_h \frac{W_h^2\sigma_h^2}{n_h} \;\;\text{s.t.}\;\; \sum_h \class{hi}{p_h}\, n_h \le B
-\quad\Longrightarrow\quad n_h \propto \frac{W_h\,\sigma_h}{\sqrt{\class{hi}{p_h}}}
+\begin{aligned}
+&\min_n \; \sum_h \frac{W_h^2\sigma_h^2}{n_h} \\[2pt]
+&\text{s.t.} \;\; \sum_h \class{hi}{p_h}\, n_h \le B \\[4pt]
+&\Longrightarrow\;\; n_h \propto \frac{W_h\,\sigma_h}{\sqrt{\class{hi}{p_h}}}
+\end{aligned}
 $$
 
 </div>
 </div>
 
-<p class="note">W<sub>h</sub> population share · σ<sub>h</sub> outcome spread in stratum h · <span class="hi">p<sub>h</sub></span> price per respondent, set by the platform</p>
+
+<p class="refs">Neyman, J. (1934). On the two different aspects of the representative method. JRSS 97, 558–625. · Cochran, W. G. (1977). Sampling Techniques, 3rd ed. Wiley.</p>
 
 <!--
 The objective is identical; the only difference is the constraint. Neyman fixes the number of respondents. With a budget, the price p (terracotta) enters, and the answer is Cochran's textbook optimum allocation. Both are known results: the slide sets up what is new (next).
@@ -168,10 +238,16 @@ Source: closed form; illustrative prices, σ and budget.
 
 ---
 
-## Price as a posterior
+## Dynamic pricing
 
 <div class="cols">
 <div class="narrow">
+
+<ul class="pts">
+<li>In ad-based recruiting, we don't know a segment's price until its ads are running</li>
+<li>The price changes over time</li>
+<li>So we continually update our estimate of the price</li>
+</ul>
 
 <p class="lead">people per dollar in stratum h</p>
 
@@ -218,13 +294,106 @@ Source: 01-survey-sampling/body.tex 268–275; prior κ = 0.5, prior price $2 fr
 ![](figs/s07-the-loop-every-2-hours.svg)
 
 <!--
-Four steps, read clockwise: read spend and completes, re-estimate prices, re-solve the allocation, push budgets to Meta. Step 3 is the textbook formula, applied to the remaining budget with the respondents already recruited counted in (strata already above their share get nothing new). Terracotta is the platform.
+Four steps, read clockwise; the maths in each box stands in for the paper's pseudocode. Read B_h and n_h, spend and completes so far per stratum. Estimate each price, p̂_h = (B_h + β)/(n_h + κ), as on the dynamic-pricing slide. Re-solve n*_h ∝ W_h σ_h/√p̂_h on the money left. Push p̂_h (n*_h − n_h)⁺ to each ad set: the cost of the respondents still missing, zero for strata already above their share. Step 3 is the textbook formula, applied to the remaining budget with the respondents already recruited counted in (strata already above their share get nothing new). Terracotta is the platform.
 
 Suggested speech: "Every two hours the system reads what was spent and who answered, updates its price estimate for each stratum, re-solves the allocation for the money that is left, and pushes new budgets to Meta. Nobody touches it."
 
 OPEN QUESTION: production runs every 2 hours; the thesis text says every four hours (body.tex 364).
 
 Source: adopt/budget.py get_budget_lookup.
+-->
+
+---
+
+<!-- _class: table -->
+
+## The benchmarks, and the samples compared to them
+
+<style scoped>
+table.reg.src { font-size: var(--fs-small); line-height: 1.3; margin-top: 4px; }
+table.reg.src th { text-align: left; font-size: var(--fs-small); padding: 10px 12px 10px; }
+table.reg.src th.num, table.reg.src td.num { text-align: right; white-space: nowrap; }
+table.reg.src td { text-align: left; padding: 12px 12px 11px; }
+table.reg.src th:first-child, table.reg.src td:first-child { padding-left: 0; }
+table.reg.src td small { font-size: var(--fs-note); margin-top: 2px; }
+table.reg.src td.out b { font-size: var(--fs-small); }
+table.reg.src td.sec { font-size: var(--fs-note); padding: 18px 0 0; letter-spacing: 0.02em; }
+table.reg.src tr.rule td.sec { padding-top: 18px; }
+table.reg.src td.out { width: 180px; }
+table.reg.src td.who { width: 330px; }
+table.reg.src tr.ours td.out b, table.reg.src tr.ours td.num b { color: var(--chp); }
+section.table p.note { margin-top: 12px; font-size: var(--fs-note); }
+</style>
+
+<table class="reg src">
+<tr><th>Source</th><th>Who / how</th><th>What it covers · how recruited</th><th class="num">n</th><th class="num">Fielded</th></tr>
+<tr><td colspan="5" class="sec">Benchmarks · the truth · official survey weights, US adults 18+</td></tr>
+<tr><td class="out"><b>GSS</b><small>General Social Survey</small></td><td class="who">NORC at the University of Chicago</td><td>Attitudes, trust, institutions, health, voting<small>11 items · 4 more from 2022 (not asked in 2024)</small></td><td class="num"><b>3,309</b><small>2022: 4,149</small></td><td class="num">2024<small>+ 2022</small></td></tr>
+<tr><td class="out"><b>CPS</b><small>Current Population Survey</small></td><td class="who">Census Bureau + BLS<small>basic monthly</small></td><td>Business ownership, class of worker, school<small>3 socioeconomic items</small></td><td class="num"><b>≈ 90,000</b><small>persons</small></td><td class="num">Apr 2024</td></tr>
+<tr><td class="out"><b>Pew ATP</b><small>American Trends Panel</small></td><td class="who">Pew Research Center<small>probability-based panel</small></td><td>Privacy: company data use<small>TikTok ban</small></td><td class="num"><b>5,101</b><small>TikTok: 3,576</small></td><td class="num">May 2023<small>TikTok: Mar 2023</small></td></tr>
+<tr class="rule"><td colspan="5" class="sec">Samples · compared to it</td></tr>
+<tr class="ours"><td class="out"><b>Meta</b><small>ours</small></td><td class="who">Facebook + Instagram ads → Messenger bot<small>$5 Amazon gift card · English and Spanish</small></td><td>72 cells: gender × age × educ. × settlement<small>2020 Census targets · budgets set by the loop</small></td><td class="num"><b>1,447</b><small>after cleaning</small></td><td class="num">May–Jun 2024</td></tr>
+<tr><td class="out"><b>Prolific</b><small>online panel</small></td><td class="who">Prolific participants</td><td>Quotas: age, gender, race (2020 Census)<small>nothing else at recruitment</small></td><td class="num"><b>1,197</b></td><td class="num">Jun–Jul 2025</td></tr>
+<tr><td class="out"><b>LLM twins</b><small>Twin-2K-500</small></td><td class="who">Toubia et al. (2025), <i>Marketing Science</i><small>twins of ~2,000 people, from 500+ answers each</small></td><td>Matched to Prolific's demographics<small>a similar number, all synthetic</small></td><td class="num"><b>1,198</b></td><td class="num">synthetic</td></tr>
+</table>
+
+<p class="note">All three samples answer the same 20 outcomes in 7 domains and are post-stratified the same way (age, gender, education, settlement, income, race, ethnicity, marital status)</p>
+
+<!--
+Say: "Two roles. The benchmarks are the truth: three probability surveys with their official weights. The samples are what we compare to them: our Meta sample, a Prolific sample, and LLM digital twins. Same 20 outcomes, same post-stratification, so the only difference is how the people were found."
+
+OPEN QUESTION: numbers marked are not in the thesis text (from defense/data/sample_sizes.md): GSS 2024 n ≈ 3,309; GSS 2022 n = 4,149; CPS April 2024 n ≈ 90,000 persons; Pew ATP May 2023 n = 5,101 (privacy); Pew ATP March 2023 n = 3,576 (TikTok); LLM twins n = 1,198. Keep, or drop?
+
+Sources: thesis/chapters/01-survey-sampling/body.tex lines 374–382 (Meta sample, benchmarks), 512–516 (Prolific, twins); defense/data/sample_sizes.md (the n not in the thesis).
+-->
+
+---
+
+
+<!-- _class: model -->
+
+<style scoped>
+div.defs { text-align: center; color: var(--mut); font-size: var(--fs-defs); margin: 0 0 30px; }
+div.defs p { margin: 0; }
+div.defs mjx-container { color: var(--ink); }
+div.outcomes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 32px; text-align: left; }
+div.outcomes > div { border-top: 1px solid var(--rule); padding-top: 8px; font-size: var(--fs-note); line-height: 1.45;
+  color: var(--ink); }
+div.outcomes b { display: block; font-size: var(--fs-small); margin-bottom: 2px; }
+div.outcomes i { font-style: normal; color: var(--mut); }
+div.outcomes div.total { border-top: 2px solid var(--ink); }
+div.outcomes div.total b { font-family: var(--serif); font-size: var(--fs-body); }
+</style>
+
+## The Measuring Stick
+
+$$
+\text{MAD} \;=\; \frac{1}{C} \sum_{c=1}^{C} \big|\, \bar z_c - z_c \,\big|
+$$
+
+<div class="defs">
+
+$\bar z_c$: the sample's share in answer category $c$ · $z_c$: the benchmark's share · $c$ runs over every answer category of the 20 outcomes
+
+</div>
+
+<div class="outcomes">
+<div><b>Socioeconomic status</b>household business<br>enrolled in school<br>any work last week <i>· CPS</i></div>
+<div><b>Social attitudes</b>family life and women's full-time work<br>affirmative action<br>immigrants and jobs <i>· GSS</i></div>
+<div><b>Internet use</b>web hours per week<br>health information online <i>· GSS</i></div>
+<div><b>Privacy</b>concern about company data use<br>support for a TikTok ban <i>· Pew</i></div>
+<div><b>Trust</b>interpersonal trust<br>confidence in major companies<br>confidence in the press <i>· GSS</i></div>
+<div><b>Life satisfaction</b>self-rated health · poorer service<br>financial satisfaction<br>layoff likely in 12 months <i>· GSS</i></div>
+<div><b>Past voting</b>voted in 2020<br>2020 vote choice<br>hypothetical 2020 choice <i>· GSS</i></div>
+<div class="total"><b>20 outcomes</b>in 7 domains: the same items, the same weighting, for Meta, Prolific and the twins</div>
+</div>
+
+<!--
+The definition behind every MAD number in this chapter (thesis eq. 1). Each categorical item becomes one 0/1 indicator per answer category ("Don't know" and missing dropped), so C counts categories, not questions: a three-option item contributes three terms. The one exception is internet minutes per day, kept continuous but min–max normalised to [0, 1]. MAD is then in percentage points: 6.1 means the sample's shares are off by 6.1 points on average.
+
+Pew uses it too (Mercer et al. 2017), which is why it is the standard yardstick here.
+
+Sources: 01-survey-sampling/body.tex 410–418 (definition, coding); appendix 751–954 (the 20 outcomes, their domains and benchmark sources).
 -->
 
 ---
@@ -252,34 +421,18 @@ Source: vlab API, pulled 2026-12-10 → data/derived/ch1_cell_costs.csv.
 ![](figs/s09-how-close-did-we-get.svg)
 
 <!--
-For each cell, the optimum is the cost-aware closed form n_h* ∝ W_h/√p_h (equal σ), using that cell's realized price (ad cost + $5 incentive, as the optimizer priced it) and the same total budget. 70 of 72 cells land within ±25% of the optimum; the realized allocation's variance is 1.1% above the optimum's, and an allocation that ignores price is 2.6% above.
+The same 72 cells, in the same places, as the previous slide: flip back and forth. There each cell was coloured by its price; here by how far the respondents we got are from the ideal number given that price. In each cell: the ideal (top), what we got (bold), and the difference (bottom). Darker = further off.
+
+The ideal is the cost-aware closed form n_h* ∝ W_h/√p_h (equal σ), using that cell's realized price (ad cost + $5 incentive, as the optimizer priced it) and the same budget; rounded to whole respondents. 70 of 72 cells land within 5 respondents of it. The realized allocation's variance is 1.1% above the optimum's; an allocation that ignores price is 2.6% above.
 
 Caveat for the committee: realized prices are partly a result of the allocation (cost rises as a cell is pushed), so this is a consistency check, not an independent benchmark.
 
-FLAG: "70 of 72 cells within ±25%" is not in the thesis text.
+FLAG: "70 of 72 cells within 5 respondents" and the variance figures are not in the thesis text.
 
-Source: survey-sampling-with-ads/us-production/optimum_vs_actual.py → data/derived/ch1_optimum_vs_actual.csv.
+Source: survey-sampling-with-ads/us-production/optimum_vs_actual.py → data/derived/ch1_optimum_vs_actual.csv; grid shared with slide 8 (gen/ch1grid.py).
 -->
-
 ---
 
-<!-- _class: figure -->
-
-## MAD falls as we recruit
-
-![](figs/s10-mad-falls-as-we-recruit.svg)
-
-<!--
-Combines the paper's Figure 2.4 (stratification and other demographic variables) and Figure B.10 (outcome MAD, weighted and unweighted) on one axis, in percentage points. The outcome line is the result, so it is the heaviest; the stratification line is labelled as what it is, a check that targeting worked.
-
-Talking line: MAD includes both bias and sampling variance, and we are working on decomposing the two; as an overall rule it keeps falling as we recruit. Unlike a fixed panel, online recruitment can keep going to whatever sample size is needed.
-
-OPEN QUESTION: the stratification line is slate (reads as "targeting worked"); proposed grey.
-
-Source: thesis Fig. B.10 (vector paths) and Fig. 2.4 (digitized, ±0.05 pp) → data/derived/ch1_mad_*.csv.
--->
-
----
 
 <!-- _class: figure -->
 
@@ -297,19 +450,43 @@ Source: 01-survey-sampling/body.tex §Comparison and the cost table → data/the
 
 ---
 
+
+
 <!-- _class: figure -->
 
-## By domain
+## MAD by domain
 
 ![](figs/s12-by-domain.svg)
 
 <!--
-MAD by domain for Meta, Prolific and LLM digital twins (thesis Figure 2.7, redrawn as a dot plot in percentage points). Meta is lowest or near-lowest in most domains; twins do well only on socioeconomic status, where employment status was built into the personas.
+MAD by domain for Meta, Prolific and LLM digital twins (thesis Figure 2.7, grouped bars as in the paper, in percentage points). Meta is lowest or near-lowest in most domains; twins do well only on socioeconomic status, where employment status was built into the personas.
 
 Source: 01-survey-sampling/body.tex 529, Figure 2.7 → data/thesis/ch1_by_domain.yaml.
 -->
 
 ---
+
+
+<!-- _class: figure -->
+
+## MAD falls as we recruit
+
+![](figs/s10-mad-falls-as-we-recruit.svg)
+
+<p class="note"><b>Stratification variables</b> (the 72 cells): gender, age, education, settlement type · <b>Other demographics</b>, not stratified on: income, race, country of birth, marital status · both unweighted · <b>Outcomes</b>: the 20 survey outcomes, weighted by raking on both sets</p>
+
+<!--
+Combines the paper's Figure 2.4 (stratification and other demographic variables) and Figure B.10 (outcome MAD, weighted and unweighted) on one axis, in percentage points. The outcome line is the result, so it is the heaviest; the stratification line is labelled as what it is, a check that targeting worked.
+
+Talking line: MAD includes both bias and sampling variance, and we are working on decomposing the two; as an overall rule it keeps falling as we recruit. Unlike a fixed panel, online recruitment can keep going to whatever sample size is needed.
+
+OPEN QUESTION: the stratification line is slate (reads as "targeting worked"); proposed grey.
+
+Source: thesis Fig. B.10 (vector paths) and Fig. 2.4 (digitized, ±0.05 pp) → data/derived/ch1_mad_*.csv.
+-->
+
+---
+
 
 <!-- _class: figure -->
 
@@ -331,33 +508,103 @@ Source: vlab.digital scripts/data/ad-cost.json, CLAIMS.md C-091 (read-only produ
 
 ## Future work
 
-- Learn the stratification variables live, instead of fixing them up front
-- <span class="todo">two more lines</span>
+- Learn the stratification variables live, instead of fixing them up front.
+- Learning price as a function of spend.
+- Identity verification without Meta.
 
-<!--
-Placeholder lines: the user's call.
--->
 
 ---
 
 <!-- _class: section -->
 
-# Malaria: a Facebook campaign
+# Facebook Ads vs. Malaria
 
-Chapter 2 · ecological validity: who is treated, with what
+Chapter 3 · natural experiments to maximize ecological validity
+
+---
+
+<!-- _class: text -->
+
+## Malaria in India
+
+<div class="stats">
+<div><b>4.1 M</b><span>estimated cases in 2020</span></div>
+<div><b>7,300</b><span>deaths in 2020</span></div>
+<div><b>1 in 22</b><span>cases officially recorded</span></div>
+<div><b>11 days</b><span>of work or school lost per episode</span></div>
+</div>
+
+<p class="lead">Bed nets are cheap, they cost $1.5–5, most people have them already. Now how do we get people to actually use them? </p>
+
+<p class="sub">What preventing one case costs by other routes</p>
+
+<div class="stats small">
+<div><b>$2.62</b><span>larviciding: killing mosquito larvae in standing water</span></div>
+<div><b>$5.85</b><span>bed nets, against no net</span></div>
+<div><b>$0.86–22.46</b><span>preventive malaria treatment for infants</span></div>
+<div><b>$121.50</b><span>seasonal chemoprevention: monthly antimalarials for children</span></div>
+</div>
+
+<p class="note">WHO World Malaria Report 2021 · days lost: Singh et al. (2019) · cost per case averted, 2018 USD: Conteh et al. (2021), Value in Health</p>
+
+<!--
+Set the stakes before the ads. Malaria has fallen a lot in India (19.9 cases per 1,000 at risk in 2000, 3.2 in 2020), but 93% of the population lives in at-risk areas, and it hits the poorer and rural hardest. Most cases are never recorded: about 186,000 of an estimated 4.1 million.
+
+The bottom row sets up the end of the chapter: those are the costs to beat. We come back to them on the cost-effectiveness slide.
+
+OPEN QUESTION: the four cost-per-case numbers (Conteh et al. 2021) are as transcribed for the brainstorm; not yet re-checked against the paper (same as on the cost-effectiveness slide). The one-line glosses of larviciding, infant preventive treatment and seasonal chemoprevention are mine.
+
+Sources: 02-malaria/body.tex 77 (burden; WHO World Malaria Report 2021; 11 days: Singh et al. 2019), 95 footnote (net cost $1.5–5); data/thesis/cost_effectiveness.yaml (Conteh et al. 2021).
+-->
+
+---
+
+<!-- _class: text -->
+
+## Bite Ko Mat Lo Lite
+
+<div class="cols">
+<div class="narrow">
+
+<p class="lead">"Don't take the bite lightly"</p>
+
+<ul class="pts">
+<li>Malaria No More, on Facebook and Instagram, with ad credits from Facebook</li>
+<li>Aug 2020 – Jan 2021, in 22 states: 86% of India's population</li>
+<li>Two asks: sleep under a bed net, and get tested early for fever</li>
+<li>Ads tailored to six personas, by age, gender and urban or rural</li>
+</ul>
+
+<p class="claim">Do ads like these change what people do?</p>
+
+</div>
+<div>
+
+![](figs/s14a-campaign-ads.svg)
+
+</div>
+</div>
+
+<!--
+Six of the campaign's own ads. Top: "24 hours: that's all you have to save your family from malaria"; "Getting them treated timely is as important as making them sleep on time"; "Maintain social distancing from mosquitoes and chill inside a bed net" (a COVID-era ad). Bottom: "Buri nazar se toh bacha loge, par malaria se?" ("You'll protect them from the evil eye, but from malaria?"); "When seasons change, keep a check on your temperature"; "For the sake of your child's safety, get tested within 24 hours of high fever".
+
+The evaluation team had no role in designing or running the campaign. Next: how we tested whether it worked.
+
+Sources: 02-malaria/body.tex 89-99 (the campaign), appendix figures Women, Covid, TopPerforming (the ads).
+-->
 
 ---
 
 <!-- _class: figure -->
 
-## Two designs, back to the ladder
+## Two natural field experiments
 
 ![](figs/s15-two-designs-back-to-the-ladder.svg)
 
 <!--
 Reuse the opening zoom exactly as the committee saw it, now as the map of this chapter. Say: "Two natural field experiments. In one the platform decides who is treated; in the other we do."
 
-Coming straight from Ch1, the committee is primed for "who is in the sample"; this slide turns that into "who is treated".
+Coming straight from Ch2, the committee is primed for "who is in the sample"; this slide turns that into "who is treated".
 
 Source: slide 3 (fig_s03 build c).
 -->
@@ -366,12 +613,12 @@ Source: slide 3 (fig_s03 build c).
 
 <!-- _class: figure -->
 
-## Campaign evaluation: three clicks
+## Recruitment map
 
 ![build](figs/s16-campaign-evaluation-three-clicks-{a,b,c}.svg)
 
 <!--
-Click 1: India, the 22 campaign states, 130M reached. Click 2: zoom to the three study states; control circles are holes cut out of the campaign. Click 3: the campaign outside the circles fades; treated circles keep it (solid), control circles are hollow. Say "this is not the study" at click 3: we compare only inside the circles.
+Click 1: India, the 22 campaign states, 130M reached; the control circles already show as holes. Click 2: zoom to the three study states, where the holes cut out of the campaign are visible. Click 3: the campaign outside the circles fades; treated circles keep it (solid), control circles are hollow. Say "this is not the study" at click 3: we compare only inside the circles.
 
 Source: circles cities.csv (399 circles, real lat/lng/radius); arm per district from individual-for-balance.csv (Balrampur dropped → 39/40); Esri India outline (illustrative); 130M, 22 states, 3.6: thesis ch2 → data/derived/mnm_*.
 -->
@@ -380,42 +627,12 @@ Source: circles cities.csv (399 circles, real lat/lng/radius); arm per district 
 
 <!-- _class: figure -->
 
-## Feed experiment: same circles, 1,542 people
-
-![](figs/s17-feed-experiment-same-circles-1-542-peopl.svg)
-
-<!--
-Same zoom and circles as the campaign map, but no wash: the campaign is over. Each dot is one person in the final feed sample; filled = shown ads, hollow = no ads, mixed inside every circle.
-
-Schematic: per-district counts are a proxy (baseline respondents rescaled to the real arm totals: 804 in control districts, 738 in treated districts, thesis Table B.13 extra), and positions and arms inside a district are random.
-
-Source: data/derived/mnm_circles.csv, mnm_district_n.csv; data/thesis/feed_sample.yaml.
--->
-
----
-
-<!-- _class: figure -->
-
-## (optional) Both side by side
-
-![](figs/s18-optional-both-side-by-side.svg)
-
-<!--
-Optional: the user may cut it. Strongest "same place, different design" read; the maps are small at slide size, so the numbers carry the scale. 130M is national while the map shows three states: the caption says "nationally", but a sharp examiner may still ask.
-
-Source: as slides 16 and 17.
--->
-
----
-
-<!-- _class: figure -->
-
-## The survey and where we ran it
+## Survey recruitment
 
 ![](figs/s19-the-survey-and-where-we-ran-it.svg)
 
 <!--
-What people saw, where they answered, where we looked. 79 districts, 8,253 respondents, about $0.85 of ads per completed survey. The recruitment ad comes from a neutral survey page, not from Malaria No More.
+What people saw, where they answered, where we looked. 79 districts; 8,253 people recruited in two samples: 5,201 longitudinal (recruited at baseline, before or at the start of the campaign) and 3,052 cross-sectional (recruited one to three months after it ended). Ad cost, if asked: about $0.85 per completed survey (thesis, district balance paragraph). The recruitment ad comes from a neutral survey page, not from Malaria No More.
 
 OPEN QUESTIONS: the screenshot shows the page "Virtual Lab"; the thesis says "Global Insights". The ad offers ₹300 of credit (≈ $4); the thesis text says $2.60–3.60.
 
@@ -431,9 +648,11 @@ Source: 02-malaria/figures (ad-mobile-credit-screenshot, payment-trimmed.gif); m
 ![](figs/s20-dwelling-type-as-a-risk-proxy.svg)
 
 <!--
-The actual chatbot question, then its correlation with past malaria (solid −0.056, semi-solid +0.031), then the resulting sample: about 55% in non- or semi-solid homes. It shows how cheap and simple the targeting lever is, which is the point.
+The baseline survey (Jul–Aug 2020). One cheap chatbot question, three answers. In every group of districts, households in non-solid homes (mud, tin, straw) report the most malaria in the last 2 weeks: 4.8% in the most malaria-prone quarter of districts, against 0.5–0.6% for solid homes in the least prone quarter, about 8×. Hence the lever: one question we can ask at recruitment, which tracks risk.
 
-Source: tables/malaria_correlates.tex; body.tex sample description → data/thesis/malaria_correlates.yaml.
+FLAG: these rates are not in the thesis. They are read off the project's Baseline Note chart ("Malaria incidence and dwelling type", ±0.05 pp); the note's text gives 4.8% and 0.6%, "an 8x increase in risk", and calls them preliminary. The thesis itself has only the pairwise correlations (tables/malaria_correlates.tex: solid −0.056, semi-solid +0.031 with malaria in the last 5 years, N = 7,548) and the sentence that solid homes had lower past and current incidence than non- and semi-solid homes (body.tex l. 152). If asked for a thesis number: a one-SD higher SES index goes with 2.2 pp less malaria in the last 5 years and 0.4 pp less in the last 2 weeks (body.tex l. 142; dwelling type loads most on the index: solid 0.66, semi-solid −0.60). Lower quarter, semi-solid 0.1% is a small cell (wide interval in the note's chart). 5-year version (household + neighbours) in the same YAML: same order, weaker gaps.
+
+Source: Baseline Note (Google Doc "Malaria No More IE: Baseline Note") → data/thesis/scoping_dwelling.yaml.
 -->
 
 ---
@@ -445,11 +664,11 @@ Source: tables/malaria_correlates.tex; body.tex sample description → data/thes
 ![](figs/s21-how-we-stratified.svg)
 
 <!--
-The ad set only shifts the odds; the respondent's own answer sets the stratum. That is exactly the Ch1 setup: strata defined by survey answers, prices learned per stratum, budget re-allocated. New here: a lookalike audience as a lever to make the expensive stratum cheaper.
+Every district gets its own ad set and its own budget. The chatbot's dwelling question puts each respondent in a stratum: solid or semi-solid, or non-solid. Where non-solid respondents fell short, we added a lookalike ad set built from the non-solid respondents we already had; a stratum that is full stops recruiting. Every round, the cost of a respondent in each stratum moves the budget toward what is still short: the Chapter 2 loop, with one new lever (the lookalike audience) to make the expensive stratum cheaper. The ad only shifts the odds; the answer sets the stratum.
 
-FLAG: the 70/30 quota comes from the cross-section configuration notebooks, not from the thesis.
+FLAG: the mechanism (one ad set and budget per district, lookalike audiences where a group is under-represented, over-represented groups excluded) is from the project's Baseline Note, "Dynamic Recruitment Optimization"; the thesis says only that recruitment was stratified by district and dwelling type, with more budget toward more vulnerable dwellings and composition monitored in real time (body.tex l. 152, 206). The 70/30 split is from the cross-section configuration notebook. If asked: the thesis text says budget went toward "non- and semi-solid" dwellings; the quota itself was 30% non-solid.
 
-Source: vlab-research/campaigns mnm-one-shot-make-strata.ipynb, mnm-ind-effect-make-strata.ipynb.
+Source: Baseline Note; vlab-research/campaigns mnm-one-shot-make-strata.ipynb, mnm-ind-effect-make-strata.ipynb.
 -->
 
 ---
@@ -461,7 +680,7 @@ Source: vlab-research/campaigns mnm-one-shot-make-strata.ipynb, mnm-ind-effect-m
 ![](figs/s22-price-and-dwelling-mix-per-district.svg)
 
 <!--
-Districts sorted by price, one column each. Beneath, each district's scoping dwelling mix against the 30% quota line; dark slate = lookalike added. The closest echo of Ch1's grid without faking per-cell prices.
+Districts sorted by price, one column each. Beneath, each district's scoping dwelling mix against the 30% quota line; dark slate = lookalike added. The closest echo of Ch2's grid without faking per-cell prices.
 
 Source: malaria-no-more analysis data/raw/ma.csv (80 districts as run) → data/derived/mnm_district_price_mix.csv.
 -->
@@ -475,7 +694,7 @@ Source: malaria-no-more analysis data/raw/ma.csv (80 districts as run) → data/
 ![](figs/s23-did-the-boost-work.svg)
 
 <!--
-July (no dwelling quotas) vs August (quotas on): the per-district non-solid share moves up and tightens. "The Ch1 method moved the sample where we wanted it."
+July (no dwelling quotas) vs August (quotas on): the per-district non-solid share moves up and tightens. "The Ch2 method moved the sample where we wanted it."
 
 FLAG: not in the thesis (commented out of the malaria chapter). Medians come from the raw baseline responses, before the thesis cleaning.
 
@@ -532,6 +751,22 @@ Source: body.tex §Empirical Specifications.
 
 <!-- _class: figure -->
 
+## What we asked
+
+![](figs/s25a-what-we-asked.svg)
+
+<!--
+The outcomes, in the chatbot's own words. During the campaign the panel asked every ~17 days; we average bednet use across a respondent's waves and take the maximum for fever and for timely care. After the campaign the cross-section asked once, with recall back to August 2020, when the campaign began. Clinic records, the objective check, get their own slide before the clinic results.
+
+Also asked, not on the slide: did you sleep under a net (respondent only); long sleeves and sprays; malaria in the last two weeks; tested for malaria; worry about malaria and COVID-19 next year; would you buy a net (non-owners).
+
+Source: body.tex Appendix B (question text verbatim), §Outcome Measures, §Survey Samples and Administrative Data.
+-->
+
+---
+
+<!-- _class: figure -->
+
 ## Survey outcomes
 
 ![](figs/s26-survey-outcomes.svg)
@@ -541,7 +776,7 @@ All four outcomes from the SES table, not just the two that move, with the poole
 
 Showing fever and retreatment too (one null, one weak) answers "did you pick the outcomes that moved?" before it is asked. The interaction column is the real evidence for heterogeneity, not the subgroup stars.
 
-Ch2 length: each result has a chart and a table; pick one per pair.
+Ch3 length: each result has a chart and a table; pick one per pair.
 
 Source: survey_outcomes_bySES, bednets_ols (col 3), fever_malaria_panel (col 1), malaria_xsection (cols 3, 4) → data/thesis/survey_outcomes.yaml.
 -->
@@ -558,6 +793,22 @@ Source: survey_outcomes_bySES, bednets_ols (col 3), fever_malaria_panel (col 1),
 The paper's Table B.10, rebuilt for a slide. Use as the main slide if the committee is table-first, or as the click after the chart. Bold: p < 0.05 for estimates; FDR p < 0.05 for the interactions.
 
 Source: data/thesis/survey_outcomes.yaml (same file as the chart).
+-->
+
+---
+
+<!-- _class: figure -->
+
+## Clinic records
+
+![](figs/s27a-clinic-records.svg)
+
+<!--
+The second data source, and the only one that does not depend on anyone answering a survey. India's Health Management Information System (HMIS) collects monthly reports from health facilities: how many malaria tests they ran and how many came back positive, with urban and rural facilities reported separately. We use it at the subdistrict level, from April 2020 to May 2021: five months before the campaign, nine after it started (post = September 2020 on).
+
+The benchmark sample is the 119 subdistricts (of 395 in our 79 districts) with at least half their population inside the study circles; 62 in treated districts, 57 in control; 65 have urban facilities, 116 rural (the thesis does not split those by arm). In a typical month there: about 21 recorded cases per million people (urban 9.5, rural 18.9), about 2,700 tests per million, 1.2% positive. Subdistricts rather than districts, so the records line up with the circles and control-district numbers don't pick up people who saw the campaign.
+
+Source: body.tex l. 217–260; tables/dd_sample.tex → data/thesis/clinic_sample.yaml.
 -->
 
 ---
@@ -584,8 +835,17 @@ Source: thesis Figure B.5 (incidence_dd_trends.pdf), digitized → data/thesis/c
 
 <!-- table: clinic_did -->
 
+<div class="stats small" style="margin-top: 22px; padding-right: 96px;">
+<div><b>≈30% in every version</b><span>the urban drop holds in all 8 sample definitions, and in log and Poisson models</span></div>
+<div><b>Testing unchanged</b><span>fewer positive cases found, not fewer people tested</span></div>
+</div>
+
 <!--
-All facilities, urban and rural, under the three specifications of Table B.11, so robustness reads down a column. Urban: −6.1 to −7.0 cases per million per month in every spec; rural and overall: negative, wide, never significant. Urban baseline is 18.8, so the urban effect is about a third.
+All facilities, urban and rural, under the three specifications of Table B.11, so robustness reads down a column. Urban: −6.1 to −7.0 cases per million per month in every spec; rural and overall: negative, wide, never significant. In the fully controlled spec the urban drop is 6.2 on a baseline of 18.8: about a third (the thesis's own "approximately 33%"). The % row is just that last row divided by the baseline mean: all facilities −14%, rural −8%, neither significant.
+
+Context, if asked: in cases, 54.9 recorded cases averted per million urban residents over Sep–May (28.1 overall). Robustness (Annex): about 30% of baseline urban incidence in all eight population thresholds (10–80%); log cases ≈ 30%, Poisson larger, both p < 0.05; pre-trend and placebo DiD on pre-campaign data small and not significant. Tests per million: no significant change (overall, urban or rural). Test positivity falls 1.7 pp overall, 2.2 pp urban.
+
+FLAG (check before the defense): the urban positivity effect (−0.022, reported as −2.2 pp) is larger than the benchmark sample's mean urban positivity (1.71%, dd_sample.tex). Either different samples/weights or a units slip between tests_dd.tex and dd_sample.tex. Positivity is kept off the slide until resolved.
 
 Source: tables/incidence_dd.tex; body.tex eq. 3 → data/thesis/clinic_did.yaml.
 -->
@@ -622,6 +882,38 @@ Source: data/thesis/ad_recall.yaml (same file as the chart).
 
 ---
 
+<!-- _class: model compact -->
+
+<style scoped>
+.claim { margin-bottom: 72px !important; }
+</style>
+
+## Why only the better-off?
+
+<p class="claim">The campaign moved <em>higher-SES</em>, urban households.<br>Why not the poorer, rural ones?</p>
+
+$$
+\underbrace{\mathbb{E}[\Delta y \mid \text{targeted}]}_{\text{what we measured}}
+\;=\;
+\underbrace{\mathbb{E}[\Delta y \mid \text{saw the ad}]}_{\substack{\text{the content}\\[2pt] \textit{did it persuade?}}}
+\;\times\;
+\underbrace{P(\text{saw the ad} \mid \text{targeted})}_{\substack{\text{exposure}\\[2pt] \textit{did it reach them?}}}
+$$
+
+<!--
+Open the question before the feed experiment. What we know: the effect differs by SES (bednet use +6.7 pp for higher-SES households during the campaign, lower-SES small and not significant; urban clinics −33% of pre-campaign incidence, rural nothing detectable). What we measured is the effect of being targeted (living in a treated district), and that is a product of two things: how much the ad moves someone who sees it, and how likely a targeted person was to see it. Either can be smaller for poorer households, and the campaign cannot tell them apart.
+
+Exposure: engagement-optimised delivery can favour users who click more; poorer, rural users may be harder or costlier to reach (recruitment CPM was lower in richer, more connected districts). Content: the personas and messages may have fit poorer, higher-risk households less well.
+
+Ad recall (previous slides) is a first, suggestive look at exposure: +4.7 pp recall for higher-SES, +1 pp (n.s.) for lower-SES. The feed experiment is the cleaner test: we choose who is treated and the ads reach about 90% of them, so P(saw the ad | targeted) is high and about the same for everyone.
+
+Targeted = lives in a treated district. Assumption behind the product: the campaign works only through seeing an ad (no effect through neighbours who saw it).
+
+Source: body.tex l. 30–45 ("do these patterns reflect lower effectiveness of the ad content, or lower exposure to the campaign?"); l. 572 (CPM).
+-->
+
+---
+
 <!-- _class: figure -->
 
 ## Feed experiment: what it is for
@@ -629,7 +921,9 @@ Source: data/thesis/ad_recall.yaml (same file as the chart).
 ![](figs/s32-feed-experiment-what-it-is-for.svg)
 
 <!--
-The phone (what a treated person sees), the firewall (how they got it without knowing why), and the three goals. The goals map onto the opening zoom: goal 1 is "who is treated", goal 2 is the stimulus, goal 3 is awareness.
+One person's path, left to right. Our ad brings them to our chatbot (baseline survey). We randomize, and hand Malaria No More only a list-based Custom Audience of the treated half (Meta matches the list to accounts; MNM never sees who is on it). MNM runs its own ads from its own page in their feed for two weeks. Two weeks later our chatbot asks the follow-up. The respondent only ever sees our page asking questions and MNM's page showing ads: nothing on either page mentions the other. So: we choose who is treated, the ad is a real ad in a real feed, and nobody knows they are in an experiment.
+
+The chat screenshots illustrate the bot (recruitment and the mobile-credit payment), not the follow-up questionnaire itself.
 
 Source: body.tex §Individual-level Feed Experiment.
 -->
@@ -701,7 +995,9 @@ Source: body.tex §Cost-effectiveness; Conteh et al. 2021 (Value in Health) → 
 ![](figs/s37-cost-effectiveness-vs-other-campaigns.svg)
 
 <!--
-Cost per extra outcome for digital and incentive campaigns: YouTube $1 and Meta $5.68 per COVID vaccination, lotteries $49–68, flu outreach $88–380, cash $400. Ours sits with the ad campaigns. Different outcomes, so orders of magnitude only; the thesis makes the same comparison in prose.
+Cost per extra outcome for digital and incentive campaigns: YouTube $1 and Meta $5.68 per COVID vaccination, lotteries $49–68, flu outreach $88–380, cash $400. Ours is shown both ways, as on the previous slide: per recorded case ($3.40–6.50, conservative) and per true case ($0.15–0.30, recorded × 22). Vaccinations are counted in full, so the true-case row is the matching basis; but the 22× is a national average and probably overstates under-reporting among the urban, connected households where the effect shows, so the truth lies between the two rows. Either way ours sits with the ad campaigns. Different outcomes, so orders of magnitude only; the thesis makes the same comparison in prose (recorded cases only).
+
+FLAG: "true cases $0.15–0.30" is $3.40–6.50 ÷ 22; the thesis says only "well below one dollar".
 
 FLAG: comparators not yet re-checked against Athey et al. 2023.
 
@@ -714,7 +1010,25 @@ Source: Athey et al. 2023 (PNAS), p. 2 → data/thesis/cost_effectiveness.yaml.
 
 # Bebbo: a parenting app
 
-Chapter 3 · ecological validity: would it be used
+Chapter 4 · ecological validity: would it be used
+
+---
+
+<!-- _class: figure -->
+
+## A Framed Field Experiment
+
+![](figs/s37b-zoom-into-framed.svg)
+
+<!--
+The same ladder as the opening, now zoomed into "Framed". Say: "Ch3 was natural because we could place real ads in people's own feeds. For an app, that was too expensive. So this is framed: people know they're in a study, but the app is real and nobody reminds them to use it. That makes usage the thing we can measure credibly."
+
+Walk the box top to bottom: real parents, the real public app (not a research build), used on their own phone and time, usage from the app's own logs. The one thing that isn't natural: they consented and were handed the app, so how parents find Bebbo in the wild is not part of this study.
+
+If asked "no reminders?": treatment was asked once, at the end of the baseline survey, to download Bebbo and use it regularly; nothing from us after that. The app's own push notifications are part of the real product.
+
+Source: 03-bebbo/body.tex l. 25, 66, 140, 162, 166, 180–198, 293; Attrition: Pooled table (5,077 → 1,894); 00-introduction.tex l. 84.
+-->
 
 ---
 
@@ -748,6 +1062,24 @@ Source: descriptives Treatment Takeup table → data/thesis/bebbo_funnel.yaml.
 
 ---
 
+<!-- _class: figure -->
+
+## What we asked
+
+![](figs/s40a-what-we-asked.svg)
+
+<!--
+The eight outcomes, in three domains, each with one of its questions as the parent saw it (the survey used the child's name). Same questions at baseline and endline; the outcome is the change. Multi-item outcomes are the mean of their items; activities is the count of six yes/no items. Vaccine knowledge and breastfed were asked only of parents of 0–2-year-olds, so they have about a third of the N.
+
+Also asked, not analysed: quiz-type true/false knowledge items (KIDI), dropped for low reliability.
+
+FLAG: the thesis (body.tex l.118) words the child-development items "I know how to monitor the … development of my child"; the instrument asks "I would be able to recognize if [child] lags behind in … development". The slide follows the instrument.
+
+Source: survey instrument English key (vlab-research/projects/bebbo/data/raw, Baseline sheet), construct mapping in code/data.R; body.tex §Measurement and key outcomes (l. 114–130).
+-->
+
+---
+
 <!-- _class: model -->
 
 ## The model
@@ -760,8 +1092,8 @@ $$
 
 | | |
 |--:|:--|
-| $\beta$ | ITT: the effect of the *invitation* (assignment, not use) |
-| $T_i$ | invited to Bebbo; control got a link to a parenting website |
+| $\beta$ | ITT: the effect of being *encouraged* (assignment, not use) |
+| $T_i$ | encouraged: invited to download Bebbo; control got a link to a parenting website |
 | $y_i - y^b_i$ | endline (4–9 weeks later) minus baseline, same person; 8 outcomes |
 | $X_i$ | 8 baseline demographics* + country |
 | <span class="mut">Inference</span> | classical SEs; FDR across the 8 outcomes (Benjamini–Hochberg) |
@@ -803,9 +1135,7 @@ Source: thesis Pooled OLS Endline tables, re-estimated at full precision by deri
 ![build](figs/s42-sanity-check-the-raw-data-{a,b}.svg)
 
 <!--
-Every outcome rescaled to 0–100% of its possible range, so all eight share one axis and one ceiling line. Everything sits between about 40% and 92% of the range. "% of range" needs one spoken sentence.
-
-FLAG: the pooled "encouraged" means are not printed in the thesis.
+Card B3-A4. One panel per outcome, all on one axis: each group mean as % of the outcome's possible range, so every panel shares the dashed ceiling at 100%. First click: control only. Its knowledge rises by 4–5 points with no app at all, which is priming or time. Second click: the encouraged groups. Those who used the app on 3 days or fewer move like control. The faint dashed group used it on more than 3 days, n = 29 (20–22 on the 0–2 items), so no CIs are drawn. Attitude and hostility are reverse-coded so that up is better everywhere. "% of range" needs one spoken sentence.
 
 Source: data/bebbo/pre_post_means.csv (Python port of bebbo/code/pre_post.R; matches the paper's Figs E5–E7).
 -->
@@ -910,7 +1240,7 @@ Placeholder: README §6. The user's call.
 
 <!-- _class: model compact -->
 
-## Ch1: the sample cap
+## Ch2: the sample cap
 
 $$
 \min_{n}\ \sum_h \frac{W_h^2\sigma_h^2}{n_h}

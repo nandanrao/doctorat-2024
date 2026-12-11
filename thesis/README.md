@@ -4,7 +4,7 @@ Compendium of three papers:
 
 1. **Adaptive Survey Sampling via Ad Platforms** (Donati & Rao, JMR submission Sept 2025)
 2. **Facebook Ads vs. Malaria** (Rao, Donati, Orozco-Olvera, Muñoz-Boudet)
-3. **Impact Evaluation of UNICEF's Bebbo Parenting App** (Rao & Kisbu)
+3. **Impact Evaluation of UNICEF's Bebbo Parenting App** (Rao)
 
 Plus an integrative introduction and conclusion.
 

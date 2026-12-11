@@ -3,7 +3,9 @@ Data: defense/data/bebbo/itt_tot.csv (Pooled, ITT rows), made by data/bebbo/itt_
 thesis tables "Pooled: OLS - Endline - {Knowledge and Awareness, Confidence and Attitudes, Practices}" and matches
 every coefficient, SE, N and FDR-adjusted p. Axis = SD of the endline - baseline change (est_sdchg, 95% CI).
 Kept on the canvas: estimate + CI, raw p, FDR p. Moved to notes / the table click: natural units, control mean, N.
-All rows ink: no SES / platform meaning here."""
+All rows ink: no SES / platform meaning here.
+Every outcome is scored so higher = better (bebbo code/functions.R likert_col puts the 'Correct' end at 4), hence
+"Rejects phys. punishment" and "Non-hostile practices": a positive effect means less support / less hostility."""
 import house
 from house import Fig, T, HAIR
 
@@ -12,9 +14,9 @@ R = {r['outcome']: r for r in house.read_csv('bebbo/itt_tot.csv', 'bebbo/itt_tot
 GROUPS = [['health_knw', 'dev_knw_recog'], ['confidence', 'attitude'],
           ['was_breastfed', 'practices_24', 'practices_agree', 'practices_hostility']]
 LAB = {'health_knw': 'Vaccine knowledge*', 'dev_knw_recog': 'Child dev. knowledge',
-       'confidence': 'Parenting confidence', 'attitude': 'Attitude to phys. punishment',
+       'confidence': 'Parenting confidence', 'attitude': 'Rejects phys. punishment',
        'was_breastfed': 'Breastfed*', 'practices_24': 'Activities, past 24h',
-       'practices_agree': 'Positive practices', 'practices_hostility': 'Hostile practices'}
+       'practices_agree': 'Positive practices', 'practices_hostility': 'Non-hostile practices'}
 
 f = Fig(grid=1.2)
 LX = 372                       # right edge of the row labels

@@ -12,7 +12,7 @@ DIST = defaultdict(list)
 for r in house.read_csv('bebbo/pre_post_means_dist.csv', 'bebbo/pre_post_means.py'):
     if r['group'] == 'all':
         DIST[(r['outcome'], int(r['wave']))].append((float(r['value']), float(r['share'])))
-ROWS = [('health_knw', 'Vaccine knowledge'), ('dev_knw_recog', 'Child dev. knowledge'),
+ROWS = [('health_knw', 'Vaccine knowledge*'), ('dev_knw_recog', 'Child dev. knowledge'),
         ('practices_24', 'Activities, past 24h'), ('confidence', 'Parenting confidence')]
 
 f = Fig(grid=1.2)
@@ -41,4 +41,5 @@ for i, (o, lab) in enumerate(ROWS):
         f.rect(x, y, BX1 - x, bh, fill=T.ink)
         f.text(BX1 - 10, y + bh / 2 + 9, f'{top_share * 100:.0f}%', size='label', weight='emph',
                color=T.bg, anchor='end')
+f.text(10, top + 8 + 4 * grp + 4, '* parents of 0–2-year-olds only', size='floor', color=T.mut)
 f.save('s43-the-ceiling-problem')
