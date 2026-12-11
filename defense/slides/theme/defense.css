@@ -210,6 +210,6 @@ section div.pair { display: flex; gap: 48px; justify-content: center; margin-top
 section div.pair > div { flex: 0 1 520px; text-align: center; }
 section div.pair p { margin: 0; }
 section div.pair .head { font-weight: var(--w-strong); }
-section div.pair .sub { color: var(--mut); font-size: var(--fs-small); }
+section div.pair .sub { color: var(--mut); font-size: var(--fs-small); padding-bottom: 14px; }
 section div.pair mjx-container[display="true"] { font-size: var(--fs-math); margin: 14px 0 0; }
 section.model .note { text-align: center; margin-top: 36px; }
