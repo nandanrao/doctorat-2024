@@ -8,6 +8,7 @@ Outlined cells: cheapest and priciest."""
 import math
 import house
 from house import Fig, T
+from ch1grid import CW, CH, grid
 
 P = {}
 for r in house.read_csv('derived/ch1_cell_costs.csv', 'ch1_cells.py'):
@@ -23,34 +24,19 @@ def col(p):
     return T.ramp_at(T.chp_ramp, t(p))
 
 
-AGES = ['18-29', '30-44', '45-64', '65+']
-EDUS = [('low', 'low edu'), ('medium', 'mid edu'), ('high', 'high edu')]
-LOCS = ['urban', 'suburban', 'rural']
 mn, mx = min(P, key=P.get), max(P, key=P.get)
 
 f = Fig(grid=1.2)
-CW, CH, G, EG, GG = 41, 54, 3, 14, 34
-X0, Y0 = 84, 92
-EW = 3 * CW + 2 * G                       # one education group
-BW = 3 * EW + 2 * EG                      # one gender block
-for gi, (g, glab) in enumerate((('men', 'Men'), ('women', 'Women'))):
-    bx = X0 + gi * (BW + GG)
-    f.text(bx + BW / 2, 26, glab, size='label', weight='emph', anchor='mid')
-    for e, (ed, elab) in enumerate(EDUS):
-        ex = bx + e * (EW + EG)
-        f.text(ex + EW / 2, 62, elab, size='tick', color=T.mut, anchor='mid')
-        for k, l in enumerate(LOCS):
-            x = ex + k * (CW + G)
-            f.text(x + CW / 2, Y0 + 4 * (CH + G) + 18, l[0].upper(), size='floor', color=T.mut, anchor='mid')
-            for a, ag in enumerate(AGES):
-                y = Y0 + a * (CH + G)
-                key = (g, ag, ed, l); p = P[key]
-                ext = key in (mn, mx)
-                f.rect(x, y, CW, CH, fill=col(p), stroke=T.ink if ext else None, sw=4 if ext else 0)
-                f.text(x + CW / 2, y + CH / 2 + 8, f'{p:.0f}', size='tick',
-                       color=T.white if t(p) > .5 else T.ink, anchor='mid')
-for a, ag in enumerate(AGES):
-    f.text(X0 - 12, Y0 + a * (CH + G) + CH / 2 + 8, ag.replace('-', '–'), size='tick', anchor='end')
+
+
+def cell(x, y, key):
+    p = P[key]
+    ext = key in (mn, mx)
+    f.rect(x, y, CW, CH, fill=col(p), stroke=T.ink if ext else None, sw=4 if ext else 0)
+    f.text(x + CW / 2, y + CH / 2 + 8, f'{p:.0f}', size='tick', color=T.white if t(p) > .5 else T.ink, anchor='mid')
+
+
+grid(f, cell)
 
 # legend: ramp + the spread
 ly = 400
