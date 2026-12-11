@@ -11,32 +11,32 @@ A = house.load_json('derived/vlab_ad_cost.json', 'vlab_ad_cost.py')
 p, lo, hi, n = A['percentiles'], A['min'], A['max'], A['n_studies']
 US = house.load_yaml('thesis/ch1_comparison.yaml')['us_ad_cost']['mean']
 
-f = Fig(grid=1.2)
+f = Fig(h=430, grid=1.2)
 x0, x1 = 30, 930
 X = Fig.scale(0, 9, x0, x1)
-yc, bh = 210, 96                          # box centre and height
-ya = 330                                  # axis
+yt, ya = 100, 230                         # top of the grid lines, axis
+yc, bh = 170, 40                          # box centre and height
 for v in range(10):
-    f.line(X(v), 90, X(v), ya, color=T.rule, sw=1.5)
-    f.text(X(v), ya + 30, f'${v}', size='tick', color=T.mut, anchor='mid')
+    f.line(X(v), yt, X(v), ya, color=T.rule, sw=1)
+    f.text(X(v), ya + 26, f'${v}', size='tick', color=T.mut, anchor='mid')
 # min-max hairline, p10-p90 whisker, IQR box, median
-f.line(X(lo), yc, X(hi), yc, color=T.neu, sw=2)
-f.line(X(p['p10']), yc, X(p['p90']), yc, color=T.ink, sw=4)
+f.line(X(lo), yc, X(hi), yc, color=T.neu, sw=1.5)
+f.line(X(p['p10']), yc, X(p['p90']), yc, color=T.ink, sw=2.5)
 for v in (p['p10'], p['p90']):
-    f.line(X(v), yc - 18, X(v), yc + 18, color=T.ink, sw=4)
-f.rect(X(p['p25']), yc - bh / 2, X(p['p75']) - X(p['p25']), bh, fill=T.neu_tint, stroke=T.ink, sw=2.5)
-f.line(X(p['median']), yc - bh / 2 - 14, X(p['median']), yc + bh / 2 + 14, color=T.ink, sw=6)
-f.text(X(p['median']), 54, f'median ${p["median"]:.2f}', size='big', weight='bold', anchor='start')
-f.text(X(p['median']) - 4, yc + bh / 2 + 44, f'middle half ${p["p25"]:.2f}–{p["p75"]:.2f}', size='tick',
-       color=T.mut, anchor='start')
-f.text(X(p['p90']) + 10, yc - 14, f'9 in 10 under ${p["p90"]:.2f}', size='tick', color=T.mut)
-f.text(X(hi), yc - 14, f'max ${hi:.2f}', size='tick', color=T.mut, anchor='end')
+    f.line(X(v), yc - 10, X(v), yc + 10, color=T.ink, sw=2.5)
+f.rect(X(p['p25']), yc - bh / 2, X(p['p75']) - X(p['p25']), bh, fill=T.neu_tint, stroke=T.ink, sw=1.5)
+f.line(X(p['median']), yc - bh / 2 - 8, X(p['median']), yc + bh / 2 + 8, color=T.ink, sw=3.5)
+f.text(X(p['median']), yc - bh / 2 - 18, f'median ${p["median"]:.2f}', size='label', weight='bold', anchor='mid')
+f.text(X(p['median']), yc + bh / 2 + 30, f'middle half ${p["p25"]:.2f}–{p["p75"]:.2f}', size='tick',
+       color=T.mut, anchor='mid')
+f.text(X(p['p90']) + 10, yc - 10, f'9 in 10 under ${p["p90"]:.2f}', size='tick', color=T.mut)
+f.text(X(hi), yc - 10, f'max ${hi:.2f}', size='tick', color=T.mut, anchor='end')
 # our US study
-f.line(X(US), 90, X(US), ya, color=T.ink, sw=5)
-f.text(X(US) - 12, 116, f'our US study ${US:.2f}', size='label', weight='emph', anchor='end')
-f.text(X(US) - 12, 144, '72 cells, US market', size='tick', color=T.mut, anchor='end')
+f.line(X(US), yt, X(US), ya, color=T.ink, sw=3)
+f.text(X(US) - 10, yt + 22, f'our US study ${US:.2f}', size='tick', weight='emph', anchor='end')
+f.text(X(US) - 10, yt + 44, '72 cells, US market', size='tick', color=T.mut, anchor='end')
 f.text(0, ya + 72, f'Ad cost per newly recruited respondent, {n} studies with 200+ new respondents each.',
        size='floor', color=T.mut)
-f.text(0, ya + 98, 'Advertising only: no incentives, no fees. Virtual Lab production database, Aug 2026.',
+f.text(0, ya + 92, 'Advertising only: no incentives, no fees. Virtual Lab production database, Aug 2026.',
        size='floor', color=T.mut)
 f.save('s13-what-a-respondent-costs-44-studies')
