@@ -173,6 +173,13 @@
    "data/thesis/survey_outcomes.yaml"
   ]
  },
+ "s27a-clinic-records": {
+  "script": "gen/fig_s27a_clinic_records.py",
+  "data": [
+   "data/thesis/ch2_design.yaml",
+   "data/thesis/clinic_sample.yaml"
+  ]
+ },
  "s28-clinic-records-event-study": {
   "script": "gen/fig_s28_clinic_records_event_study.py",
   "data": [
@@ -218,6 +225,10 @@
   "data": [
    "data/thesis/cost_effectiveness.yaml"
   ]
+ },
+ "s37b-zoom-into-framed": {
+  "script": "gen/fig_s37b_zoom_into_framed.py",
+  "data": []
  },
  "s38-the-encouragement-design": {
   "script": "gen/fig_s38_the_encouragement_design.py",
