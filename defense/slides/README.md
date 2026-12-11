@@ -86,6 +86,7 @@ from house import Fig, T
 d = house.load_yaml('thesis/bebbo_funnel.yaml')      # records the dependency
 f = Fig()                                             # 1152 x 560 px, 1:1 with the slide
 f.text(40, 40, 'label', size='label')                # note/tick/label/head/big; under 12 px raises
+f.math(300, 40, r'\hat p_h = \frac{B_h}{n_h}', size='body')  # MathJax, as on the slides; baseline at y
 f.save('s99-my-figure')                               # → figs/s99-my-figure.svg
 ```
 

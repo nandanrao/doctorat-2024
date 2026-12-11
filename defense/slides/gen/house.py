@@ -40,6 +40,8 @@ import csv
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from xml.sax.saxutils import escape, unescape
 
@@ -198,6 +200,28 @@ class Fig:
         self.texts.append((plain, w, italic))
         self.parts.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" style="{st}" {extra}>{body}</text>')
         return self
+
+    def math(self, x, y, tex, size='math', color=None, anchor='mid', valign='baseline'):
+        """TeX typeset by MathJax (the same as the slides' maths), embedded as paths. (x, y) is the baseline.
+        valign='middle' puts the box's vertical middle at y instead.
+        size: a slide_sizes key ('math' = 30 px, as display maths on a slide) or px. Colour a part with
+        {\\color{#RRGGBB} ...} using a token hex (\\color is a switch: keep it inside braces). Returns the rendered width in drawing units."""
+        px = T.slide_sizes.get(size, size) if isinstance(size, str) else size
+        assert px >= FLOOR, f'maths size {px}px is below the {FLOOR}px floor'
+        node = shutil.which('node') or os.path.expanduser('~/.nvm/versions/node/v24.21.0/bin/node')
+        out = subprocess.run([node, os.path.join(HERE, 'tex2svg.cjs'), tex], capture_output=True, text=True,
+                             check=True).stdout
+        assert 'merror' not in out, f'MathJax could not typeset {tex!r}: {re.findall(r"data-mjx-error=.([^\"]+)", out)}'
+        vx, vy, vw, vh = (float(v) for v in re.search(r'viewBox="([^"]+)"', out).group(1).split())
+        inner = re.search(r'<svg[^>]*>(.*)</svg>', out, re.S).group(1)
+        k = px / self.k / 1000                       # MathJax units are 1/1000 em
+        w = vw * k
+        x0 = {'start': x, 'mid': x - w / 2, 'middle': x - w / 2, 'end': x - w}[anchor]
+        if valign == 'middle':
+            y = y - (vy + vh / 2) * k
+        self.parts.append(f'<g style="color:{color or T.ink}" transform="translate({x0:.2f},{y:.2f}) '
+                          f'scale({k:.5f}) translate({-vx:.1f},0)">{inner}</g>')
+        return w
 
     def rect(self, x, y, w, h, fill=None, stroke=None, sw=HAIR, rx=0, extra=''):
         self.parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 0):.1f}" height="{max(h, 0):.1f}" rx="{rx}" '
