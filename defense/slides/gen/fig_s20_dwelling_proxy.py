@@ -2,8 +2,7 @@
 
 Left: the chatbot question and its three answers (quick-reply chips), coloured as the bars on the right.
 Right: share of households with malaria in the last 2 weeks, by dwelling type, within three groups of districts
-(top quarter / middle half / bottom quarter of district malaria incidence). Scoping survey, Jul-Aug 2020, i.e.
-before any stratification: this is why we stratified, not what it produced.
+(top quarter / middle half / bottom quarter of district malaria incidence). Baseline survey, Jul-Aug 2020.
 Colour: non-solid (the group we then over-sampled) = T.tgt, semi-solid = a lighter step of the same ramp,
 solid = T.neu.
 
@@ -34,7 +33,7 @@ for k in ('non_solid', 'semi_solid', 'solid'):
     f.text(BX + 50 + w / 2, y + 30, LAB[k], size='tick', color=TXT[k], anchor='mid', weight='emph')
     y += 56
 f.text(BX + 50, y + 22, 'non-solid: mud, tin or straw', size='floor', color=T.mut)
-f.text(BX, 447, 'Scoping survey, Jul–Aug 2020, before we stratified', size='floor', color=T.mut)
+f.text(BX, 447, 'Baseline survey, Jul–Aug 2020', size='floor', color=T.mut)
 
 # ---------------------------------------------------------------- what the answer predicts
 RX = 470
