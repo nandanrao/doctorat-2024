@@ -1,57 +1,61 @@
-"""Slide 20 · Dwelling type as a risk proxy (card m3 · A · one question, three answers).
+"""Slide 20 · Dwelling type as a risk proxy (one question, three answers, and what they predict).
 
-Left: the chatbot question and its three answers (as quick-reply chips). Below: the pairwise correlation of each
-dwelling answer with "any household member had malaria in the last 5 years". Right: the resulting sample mix.
-Colour: solid = higher SES (T.chp); semi-solid and non-solid = lower SES (T.tgt). Non-solid has no bar because the
-thesis table reports only the solid and semi-solid rows.
+Left: the chatbot question and its three answers (quick-reply chips), coloured as the bars on the right.
+Right: share of households with malaria in the last 2 weeks, by dwelling type, within three groups of districts
+(top quarter / middle half / bottom quarter of district malaria incidence). Scoping survey, Jul-Aug 2020, i.e.
+before any stratification: this is why we stratified, not what it produced.
+Colour: non-solid (the group we then over-sampled) = T.tgt, semi-solid = a lighter step of the same ramp,
+solid = T.neu.
 
-Data: thesis ch2 tables/malaria_correlates.tex, column (1): solid -0.056***, semi-solid +0.031***; N = 7,548 scoping
-respondents (Jul 23 - Aug 19, 2020). "approximately 55% reside in non- or semi-solid dwellings" (both samples):
-body.tex, sample description. Dwelling categories: body.tex footnote (DHS: non-solid = mud, tin, straw).
+Data: data/thesis/scoping_dwelling.yaml, read off the Baseline Note's "Malaria incidence and dwelling type"
+chart (2-week incidence). NOT in the thesis: the thesis has only pairwise correlations (malaria_correlates.tex)
+and the sentence that solid homes had lower incidence (body.tex l. 152). Flagged in the speaker notes only.
 """
 import house
-from house import Fig, T, fmt
+from house import Fig, T
 
-C = house.load_yaml('thesis/malaria_correlates.yaml')
+D = house.load_yaml('thesis/scoping_dwelling.yaml')
+V = D['week2_pct']
+
+COL = {'non_solid': T.tgt, 'semi_solid': T.tgt_ramp[2], 'solid': T.neu}
+TXT = {'non_solid': T.bg, 'semi_solid': T.ink, 'solid': T.bg}
+LAB = {'non_solid': 'Non-solid', 'semi_solid': 'Semi-solid', 'solid': 'Solid'}
 
 f = Fig(grid=1.2)
 # ---------------------------------------------------------------- the question
-BX, BY = 30, 22
+BX, BY = 30, 40
 f.circle(BX + 20, BY + 30, 18, fill=T.neu_tint)
-f.rect(BX + 50, BY, 390, 58, fill=T.neu_tint, rx=29)
+f.rect(BX + 50, BY, 330, 58, fill=T.neu_tint, rx=29)
 f.text(BX + 72, BY + 38, 'What is your house made of?', size='label')
-chips = [('Solid', T.chp_tint, T.chp_dark), ('Semi-solid', T.tgt_tint, T.tgt_dark), ('Non-solid', T.tgt_tint, T.tgt_dark)]
-x = BX + 50
-for lab, fill, ink in chips:
-    w = len(lab) * 12.6 + 34
-    f.rect(x, BY + 80, w, 44, fill=fill, rx=22)
-    f.text(x + w / 2, BY + 110, lab, size='tick', color=ink, anchor='mid', weight='emph')
-    x += w + 14
+y = BY + 84
+for k in ('non_solid', 'semi_solid', 'solid'):
+    w = len(LAB[k]) * 12.6 + 34
+    f.rect(BX + 50, y, w, 44, fill=COL[k], rx=22)
+    f.text(BX + 50 + w / 2, y + 30, LAB[k], size='tick', color=TXT[k], anchor='mid', weight='emph')
+    y += 56
+f.text(BX + 50, y + 22, 'non-solid: mud, tin or straw', size='floor', color=T.mut)
+f.text(BX, 447, 'Scoping survey, Jul–Aug 2020, before we stratified', size='floor', color=T.mut)
 
-# ---------------------------------------------------------------- correlations
-f.text(BX, 232, 'Correlation with malaria in the household, last 5 years', size='tick', color=T.mut)
-X0 = 410                    # zero line
-sx = 2600                   # px per unit of r
-rows = [('Solid', C['solid']['r'], T.chp), ('Semi-solid', C['semi_solid']['r'], T.tgt)]
-for i, (lab, r, col) in enumerate(rows):
-    y = 256 + i * 62
-    f.text(150, y + 26, lab, size='label', anchor='end')
-    x0, x1 = sorted((X0, X0 + r * sx))
-    f.rect(x0, y, x1 - x0, 36, fill=col)
-    s = fmt(r, 3) if r < 0 else '+' + fmt(r, 3)
-    if r < 0:
-        f.text(x0 - 10, y + 26, s, size='label', weight='emph', color=col, anchor='end')
-    else:
-        f.text(x1 + 10, y + 26, s, size='label', weight='emph', color=col)
-f.line(X0, 246, X0, 384, color=T.ink, sw=2)
-f.text(BX, 447, f"Scoping survey, Jul–Aug 2020, N = {fmt(C['n']['value'])}; both p < 0.01", size='floor', color=T.mut)
-
-# ---------------------------------------------------------------- the sample
-RX = 660
-f.line(RX - 40, 30, RX - 40, 420, color=T.rule, sw=1.5)
-f.text(RX, 200, f"≈{100 * C['share_non_or_semi_solid']['value']:.0f}%", size='big', weight='emph', color=T.tgt)
-f.text(RX, 240, 'of respondents live in', size='label')
-f.text(RX, 274, 'non- or semi-solid', size='label', color=T.tgt, weight='emph')
-f.text(RX, 308, 'homes', size='label')
-f.text(RX, 350, 'both survey samples', size='tick', color=T.mut)
+# ---------------------------------------------------------------- what the answer predicts
+RX = 470
+f.line(RX - 40, 30, RX - 40, 440, color=T.rule, sw=1.5)
+f.text(RX, 40, 'Household had malaria in the last 2 weeks', size='label', weight='emph')
+SX = 340 / 5.0               # px per percentage point
+BH, BG = 24, 5
+groups = [('upper', 'Districts with the most malaria (top quarter)'),
+          ('inter', 'Middle half of districts'),
+          ('lower', 'Districts with the least malaria (bottom quarter)')]
+y = 76
+for g, head in groups:
+    f.text(RX, y + 14, head, size='tick', color=T.mut)
+    y += 26
+    y0 = y
+    for k in ('non_solid', 'semi_solid', 'solid'):
+        v = V[g][k]
+        f.rect(RX, y, max(v * SX, 1.5), BH, fill=COL[k])
+        f.text(RX + v * SX + 8, y + 18, f'{v:.1f}%', size='tick',
+               color=T.tgt if k == 'non_solid' else T.ink, weight='emph' if k == 'non_solid' else 'normal')
+        y += BH + BG
+    f.line(RX, y0 - 3, RX, y - BG + 3, color=T.ink, sw=1.5)
+    y += 22
 f.save('s20-dwelling-type-as-a-risk-proxy')
