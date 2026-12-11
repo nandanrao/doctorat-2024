@@ -1,64 +1,72 @@
-"""Slide 32 · Feed experiment: what it is for (card m7 · BC, phone + firewall + three goals, merged into one figure).
-Schematic. Content: thesis ch2 body.tex §Individual-level Feed Experiment (l. 527-536): respondents of our survey
-chatbot are randomized; an anonymous Custom Audience goes to Malaria No More, which runs its own best ads from its own
-page in real feeds for two weeks; participants never learn the ads were linked to the survey.
-Replaces the stopgap pair s32-...-a (phone) / -b (firewall): one figure, -a only; delete -b from the frame."""
+"""Slide 32 · Feed experiment: what it is for. One person's path, four screens, two pages that never meet.
+
+1 our recruitment ad (assets/s19-ad.jpg = thesis figures/ad-mobile-credit-screenshot.png)
+2 our chatbot, baseline (assets/s32-chat-baseline.png: thesis figures/payment.gif frame 36, cropped below the page
+  header, which names a real person)
+3 Malaria No More's ad in the same person's feed, treated half only (assets/s32-mnm-phone.jpg, cropped from thesis
+  figures/mnm-phone-edited.jpg: "Malaria No More India · Sponsored")
+4 our chatbot again, follow-up two weeks later (assets/s32-chat-followup.png: payment.gif frame 106)
+Between 2 and 3 the only thing that crosses: an anonymous list of the treated half.
+Page chips under each screen: ours (ink) vs MNM's (T.chp, the platform/campaign side).
+Content: thesis ch2 body.tex §Individual-level Feed Experiment (l. 42, 527-536): randomized respondents of our
+survey chatbot; Meta Custom Audience -> MNM remarketing campaign on Facebook and Instagram, two weeks; follow-up
+two weeks later. The chat screenshots illustrate the bot, not the follow-up questionnaire itself (schematic).
+"""
+import base64, os
+import house
 from house import Fig, T
 
+ASSETS = os.path.join(house.SLIDES, 'assets')
 f = Fig(grid=1.2)
-FW = 330                                   # the firewall
-PX_C = 712 + 118                           # phone centre
-# ---- column heads
-f.text(20, 30, 'Research side', size='tick', weight='emph', color=T.mut)
-f.text(FW + 30, 30, 'NGO side', size='tick', weight='emph', color=T.mut)
-f.text(PX_C, 30, 'The feed', size='tick', weight='emph', color=T.mut, anchor='mid')
-f.line(FW, 14, FW, 300, color=T.ink, sw=2.5, dash='9 7')
 
-# ---- research side: chatbot, randomize
-f.rect(20, 52, 250, 92, fill=T.bg, stroke=T.ink, sw=2.5, rx=8)
-f.text(145, 92, 'Survey chatbot', size='label', weight='emph', anchor='mid')
-f.text(145, 124, 'randomize respondents', size='tick', color=T.mut, anchor='mid')
 
-# ---- NGO side
-f.rect(FW + 30, 52, 260, 92, fill=T.bg, stroke=T.ink, sw=2.5, rx=8)
-f.text(FW + 160, 92, 'Malaria No More', size='label', weight='emph', anchor='mid')
-f.text(FW + 160, 124, 'own page, best ads', size='tick', color=T.mut, anchor='mid')
+def image(name, mime, x, y, w, h, frame=T.rule):
+    data = base64.b64encode(open(os.path.join(ASSETS, name), 'rb').read()).decode()
+    f.raw(f'<image x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" preserveAspectRatio="xMidYMid slice" '
+          f'href="data:{mime};base64,{data}"/>')
+    f.rect(x, y, w, h, stroke=frame, sw=1.5)
 
-# ---- the only thing that crosses: an anonymous list (treated half)
-f.arrow(270, 98, FW + 26, 98, sw=3)
-f.text(FW - 6, 180, 'anonymous', size='tick', anchor='end', color=T.mut)
-f.text(FW - 6, 204, 'list of treated', size='tick', anchor='end', color=T.mut)
-f.line(FW - 30, 162, FW - 6, 106, color=T.mut, sw=1.5)
 
-# ---- phone with feed
-PX, PY, PW, PH = 712, 44, 236, 300
-f.rect(PX, PY, PW, PH, fill=T.bg, stroke=T.ink, sw=3, rx=22)
-cards = [('friend\'s post', None), ('Malaria No More', 'ad'), ('shop · Sponsored', None), ('friend\'s post', None)]
-cy = PY + 22
-for lab, kind in cards:
-    h = 74 if kind else 52
-    if kind:
-        f.rect(PX + 14, cy, PW - 28, h, fill=T.ink, rx=6)
-        f.text(PX + PW / 2, cy + 31, lab, size='tick', weight='emph', color=T.bg, anchor='mid')
-        f.text(PX + PW / 2, cy + 57, 'Sponsored', size='floor', color=T.bg, anchor='mid')
-    else:
-        f.rect(PX + 14, cy, PW - 28, h, fill=T.neu_tint, rx=6)
-        f.text(PX + PW / 2, cy + 33, lab, size='floor', color=T.mut, anchor='mid')
-    cy += h + 10
-ad_y = PY + 22 + 52 + 10 + 37
-f.arrow(FW + 290, 98, PX + 12, ad_y, sw=3)
-f.text(FW + 160, 180, 'real auction,', size='tick', color=T.mut, anchor='mid')
-f.text(FW + 160, 204, 'among other ads', size='tick', color=T.mut, anchor='mid')
+CY = 214                     # centre line of the screens
+PANELS = [  # file, mime, width, height, step, what, page
+    ('s19-ad.jpg', 'image/jpeg', 150, 150 * 497 / 286, 'Sees our ad', 'and clicks', 'ours'),
+    ('s32-chat-baseline.png', 'image/png', 200, 200 * 295 / 356, 'Answers our chatbot', 'baseline survey', 'ours'),
+    ('s32-mnm-phone.jpg', 'image/jpeg', 194, 260, 'Sees MNM’s ads', 'in their feed, two weeks', 'mnm'),
+    ('s32-chat-followup.png', 'image/png', 200, 200 * 335 / 356, 'Answers our chatbot', 'two weeks later', 'ours'),
+]
+GAPS = [44, 122, 44]
+x = (960 - sum(p[2] for p in PANELS) - sum(GAPS)) / 2
+xs = []
+for i, (fn, mime, w, h, step, what, page) in enumerate(PANELS):
+    cx = x + w / 2
+    xs.append((x, w))
+    f.text(cx, 34, f'{i + 1}  {step}', size='label', weight='emph', anchor='mid')
+    f.text(cx, 60, what, size='tick', color=T.mut, anchor='mid')
+    image(fn, mime, x, CY - h / 2, w, h, frame=T.chp if page == 'mnm' else T.rule)
+    # page chip
+    lab, fill, ink = (('Malaria No More’s page', T.chp, T.bg) if page == 'mnm' else ('our page', T.neu_tint, T.ink))
+    cw = len(lab) * 7.6 + 28
+    f.rect(cx - cw / 2, 362, cw, 30, fill=fill, rx=15)
+    f.text(cx, 382, lab, size='tick', color=ink, anchor='mid', weight='emph' if page == 'mnm' else 'normal')
+    x += w + (GAPS[i] if i < len(GAPS) else 0)
 
-# ---- the survey reaches the same person on a separate channel
-f.path(f'M145,144 L145,300 Q145,320 165,320 L{PX - 10},320', stroke=T.neu, sw=3, extra='stroke-dasharray="2 7"')
-f.arrow(PX - 30, 320, PX - 4, 320, color=T.neu, sw=3)
-f.text(165, 310, 'survey chat (Messenger)', size='tick', color=T.mut)
+# arrows between screens
+for i in range(3):
+    x0 = xs[i][0] + xs[i][1] + 8
+    x1 = xs[i + 1][0] - 8
+    f.arrow(x0, CY, x1, CY, color=T.ink, sw=2.5)
 
-# ---- the three goals, under the part of the picture that delivers each
-for x, l1, l2 in [(145, 'We choose', 'who is treated'), (FW + 135, 'Participants never', 'see the link'),
-                  (PX_C, 'A real ad in', 'a real feed')]:
-    f.text(x, 392, l1, size='label', weight='emph', anchor='mid')
-    f.text(x, 424, l2, size='label', weight='emph', anchor='mid')
-f.tag_schematic()
+# the anonymous list, on the arrow from 2 to 3
+mx = (xs[1][0] + xs[1][1] + xs[2][0]) / 2
+CW, CH = 52, 48
+f.rect(mx - CW / 2, CY - CH / 2, CW, CH, fill=T.bg, stroke=T.ink, sw=2, rx=5)
+for k in range(3):
+    f.line(mx - CW / 2 + 10, CY - 12 + k * 12, mx + CW / 2 - 10, CY - 12 + k * 12, color=T.neu, sw=2.5)
+f.text(mx, CY + CH / 2 + 24, 'anonymous', size='tick', anchor='mid')
+f.text(mx, CY + CH / 2 + 46, 'list', size='tick', anchor='mid')
+f.text(mx, CY - CH / 2 - 34, 'treated', size='tick', color=T.mut, anchor='mid')
+f.text(mx, CY - CH / 2 - 12, 'half only', size='tick', color=T.mut, anchor='mid')
+
+f.text(480, 440, 'Two pages that never mention each other: nothing tells them the ads and the survey are linked.',
+       size='tick', color=T.mut, anchor='mid')
 f.save('s32-feed-experiment-what-it-is-for')
