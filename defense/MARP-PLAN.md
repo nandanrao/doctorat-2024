@@ -304,7 +304,7 @@ Slide numbers follow `SLIDES.md`. Current generators are in `deck/gen/` (moving 
 | 16 | Campaign evaluation: three clicks | figure ×3 | fig_s16 -a/-b/-c | `mnm_circles.csv`, `mnm_states.geojson` | campaign = terracotta wash; treated = solid chp circles; control = hollow neu |
 | 17 | Feed experiment: same circles, 1,542 people | figure | fig_s17 | same + YAML counts | "positions schematic" |
 | 18 | (optional) Both side by side | figure | fig_s18 | same | user may cut |
-| 19 | The survey and where we ran it | figure | fig_s19 (embeds `assets/s19-ad.jpg`, `s19-chatbot.png`) | `mnm_circles.csv` | **the chatbot screenshot shows a full phone number: blur it** (user decision pending; default: blur). "Virtual Lab" vs "Global Insights" page name and ₹300 vs $2.60–3.60: open questions |
+| 19 | The survey and where we ran it | figure | fig_s19 (embeds `assets/s19-ad.jpg`, `s19-chatbot.png`) | `mnm_circles.csv` | "Virtual Lab" vs "Global Insights" page name and ₹300 vs $2.60–3.60: open questions |
 | 20 | Dwelling type as a risk proxy | figure | fig_s20 | `malaria_correlates.yaml` | |
 | 21 | How we stratified | figure | fig_s21 | explainer + config numbers | 70/30 from the cross-section config, not the thesis: **flag** |
 | 22 | Price and dwelling mix per district | figure | fig_s22 | `mnm_district_price_mix.csv` | |
@@ -474,7 +474,6 @@ Data and wording discrepancies found while redrawing. The figures currently show
 3. **Slide 19.**
    - The ad screenshot shows the page "Virtual Lab"; the thesis says "Global Insights".
    - The ad offers ₹300 of credit (≈$4); the thesis text says $2.60–3.60.
-   - The chatbot screenshot shows a full phone number: blur it?
 4. **Numbers not in the thesis text:**
    - "70 of 72 cells within ±25%" (slides 9, 45)
    - "true cases $0.15–0.30" (slide 36)
@@ -507,7 +506,7 @@ Data and wording discrepancies found while redrawing. The figures currently show
 - **Figure scripts:**
   - `fig_s23` caches its aggregate when pandas is present and otherwise reads the cache. Replace this with
     the derive script.
-  - `fig_s19` embeds the screenshots as base64. Blur the phone number in `assets/` itself, not in the figure.
+  - `fig_s19` embeds the screenshots as base64. The phone number in the chatbot screenshot is the team's own test entry; the user said to leave it as is.
   - `fig_s15` imports `build('c')` from `fig_s03`. Keep them identical.
   - `ch2map.py` caches an ogr2ogr dissolve in the system temp dir. Replace this with `mnm_states.geojson` from the derive script.
 - **The brainstorm page (`viz-brainstorm/index.html`):** do not re-run its generators. They rewrite the page.
