@@ -42,4 +42,8 @@ for i, (lab, b, se, st, c, e) in enumerate(ROWS):
     f.text(750, y, f"{100 * e['control_mean']:.1f}%", size='label', anchor='mid')
     f.text(850, y, f"+{100 * b / e['control_mean']:.0f}%", size='label', weight='emph', color=c, anchor='mid')
     f.text(925, y, fmt(e['n']), size='label', anchor='mid')
+f.text(x0 - 150, 446, 'OLS (linear probability), state fixed effects only, SE clustered by district · endline survey, '
+       'Dec 15, 2020 – Jan 31, 2021', size='floor', color=T.mut)
+f.text(x0 - 150, 464, 'High / Low SES: the same regression on each half; difference: T × High SES in the pooled regression',
+       size='floor', color=T.mut)
 f.save('s30-ad-recall')
