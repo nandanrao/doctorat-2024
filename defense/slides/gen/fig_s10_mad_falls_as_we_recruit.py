@@ -42,8 +42,12 @@ f.circle(X(100), Y(SER['w'][0]), 7, fill=T.ink).circle(X(1500), Y(SER['w'][-1]),
 f.text(X(100) + 16, Y(SER['w'][0]) + 8, f'{SER["w"][0]:.1f}', size='label', weight='emph')
 
 lx = x1 + 18
-f.text(lx, Y(SER['d'][-1]) - 18, 'Other demographics', size='tick', color=T.mut)
-f.text(lx, Y(SER['u'][-1]) + 2, 'Outcomes, unweighted', size='tick', color=T.mut)
+# the two grey lines end close together: a line-style key in front of each label says which is which
+yd, yu = Y(SER['d'][-1]) - 18, Y(SER['u'][-1]) + 6
+f.line(lx, yd - 5, lx + 26, yd - 5, color=T.neu, sw=2.5)
+f.text(lx + 34, yd, 'Other demographics', size='tick', color=T.mut)
+f.line(lx, yu - 5, lx + 26, yu - 5, color=T.neu, sw=2.5, dash='8 6')
+f.text(lx + 34, yu, 'Outcomes, unweighted', size='tick', color=T.mut)
 f.text(lx, Y(SER['w'][-1]) + 34, f'Outcomes, weighted {SER["w"][-1]:.1f}', size='label', weight='emph')
 f.text(lx, Y(SER['s'][-1]) + 2, 'Stratification', size='label', weight='emph', color=T.tgt)
 f.text(lx, Y(SER['s'][-1]) + 30, 'variables (targeting check)', size='tick', color=T.tgt)
