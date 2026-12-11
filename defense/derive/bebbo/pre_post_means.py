@@ -230,3 +230,11 @@ for o in CONSTRUCTS:
             for v, sh in vc.items():
                 dist.append(dict(outcome=o, group=tk, wave=int(wv), value=v, share=sh, n=len(g)))
 pd.DataFrame(dist).to_csv(OUT.replace('.csv', '_dist.csv'), index=False, float_format='%.4f')
+
+# sidecars: source + date (defense/derive/_common.py)
+import sys  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from _common import meta  # noqa: E402
+for _n in ('pre_post_means.csv', 'pre_post_means_change.csv', 'pre_post_means_dist.csv'):
+    meta('../bebbo/' + _n, __file__, [PROJ], sum(1 for _ in open(OUT.replace('pre_post_means.csv', _n))) - 1,
+         'group x wave aggregates; no user IDs')

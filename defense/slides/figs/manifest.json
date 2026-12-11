@@ -29,7 +29,9 @@
  },
  "s06-price-as-a-posterior": {
   "script": "gen/fig_s06_price_as_a_posterior.py",
-  "data": []
+  "data": [
+   "data/thesis/price_posterior_sim.yaml"
+  ]
  },
  "s07-the-loop-every-2-hours": {
   "script": "gen/fig_s07_the_loop_every_2_hours.py",
@@ -37,27 +39,41 @@
  },
  "s08-us-design-72-cells-real-prices": {
   "script": "gen/fig_s08_us_design_72_cells_real_prices.py",
-  "data": []
+  "data": [
+   "data/derived/ch1_cell_costs.csv"
+  ]
  },
  "s09-how-close-did-we-get": {
   "script": "gen/fig_s09_how_close_did_we_get.py",
-  "data": []
+  "data": [
+   "data/derived/ch1_optimum_vs_actual.csv"
+  ]
  },
  "s10-mad-falls-as-we-recruit": {
   "script": "gen/fig_s10_mad_falls_as_we_recruit.py",
-  "data": []
+  "data": [
+   "data/derived/ch1_mad_outcome.csv",
+   "data/derived/ch1_mad_strata_demo.csv"
+  ]
  },
  "s11-meta-vs-prolific-vs-llm-twins": {
   "script": "gen/fig_s11_meta_vs_prolific_vs_llm_twins.py",
-  "data": []
+  "data": [
+   "data/thesis/ch1_comparison.yaml"
+  ]
  },
  "s12-by-domain": {
   "script": "gen/fig_s12_by_domain.py",
-  "data": []
+  "data": [
+   "data/thesis/ch1_by_domain.yaml"
+  ]
  },
  "s13-what-a-respondent-costs-44-studies": {
   "script": "gen/fig_s13_what_a_respondent_costs_44_studies.py",
-  "data": []
+  "data": [
+   "data/derived/vlab_ad_cost.json",
+   "data/thesis/ch1_comparison.yaml"
+  ]
  },
  "s15-two-designs-back-to-the-ladder": {
   "script": "gen/fig_s15_two_designs_back_to_the_ladder.py",
@@ -65,31 +81,60 @@
  },
  "s16-campaign-evaluation-three-clicks-a": {
   "script": "gen/fig_s16_campaign_evaluation.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_circles.csv",
+   "data/derived/mnm_states.geojson",
+   "data/thesis/ch2_design.yaml"
+  ]
  },
  "s16-campaign-evaluation-three-clicks-b": {
   "script": "gen/fig_s16_campaign_evaluation.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_circles.csv",
+   "data/derived/mnm_states.geojson",
+   "data/thesis/ch2_design.yaml"
+  ]
  },
  "s16-campaign-evaluation-three-clicks-c": {
   "script": "gen/fig_s16_campaign_evaluation.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_circles.csv",
+   "data/derived/mnm_states.geojson",
+   "data/thesis/ch2_design.yaml"
+  ]
  },
  "s17-feed-experiment-same-circles-1-542-peopl": {
   "script": "gen/fig_s17_feed_experiment_map.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_circles.csv",
+   "data/derived/mnm_district_n.csv",
+   "data/derived/mnm_states.geojson",
+   "data/thesis/feed_sample.yaml"
+  ]
  },
  "s18-optional-both-side-by-side": {
   "script": "gen/fig_s18_both_designs_map.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_circles.csv",
+   "data/derived/mnm_district_n.csv",
+   "data/derived/mnm_states.geojson",
+   "data/thesis/ch2_design.yaml",
+   "data/thesis/feed_sample.yaml"
+  ]
  },
  "s19-the-survey-and-where-we-ran-it": {
   "script": "gen/fig_s19_survey_and_where.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_circles.csv",
+   "data/derived/mnm_states.geojson",
+   "data/thesis/ch2_design.yaml"
+  ]
  },
  "s20-dwelling-type-as-a-risk-proxy": {
   "script": "gen/fig_s20_dwelling_proxy.py",
-  "data": []
+  "data": [
+   "data/thesis/malaria_correlates.yaml"
+  ]
  },
  "s21-how-we-stratified": {
   "script": "gen/fig_s21_how_we_stratified.py",
@@ -97,27 +142,40 @@
  },
  "s22-price-and-dwelling-mix-per-district": {
   "script": "gen/fig_s22_price_dwelling_mix.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_district_price_mix.csv"
+  ]
  },
  "s23-did-the-boost-work": {
   "script": "gen/fig_s23_did_the_boost_work.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_kutcha_by_district_month.csv"
+  ]
  },
  "s24-the-waves-against-the-ads": {
   "script": "gen/fig_s24_the_waves_against_the_ads.py",
-  "data": []
+  "data": [
+   "data/derived/mnm_wave_dates.csv",
+   "data/thesis/ch2_design.yaml"
+  ]
  },
  "s26-survey-outcomes": {
   "script": "gen/fig_s26_survey_outcomes.py",
-  "data": []
+  "data": [
+   "data/thesis/survey_outcomes.yaml"
+  ]
  },
  "s28-clinic-records-event-study": {
   "script": "gen/fig_s28_clinic_records_event_study.py",
-  "data": []
+  "data": [
+   "data/thesis/clinic_event_study.yaml"
+  ]
  },
  "s30-ad-recall": {
   "script": "gen/fig_s30_ad_recall.py",
-  "data": []
+  "data": [
+   "data/thesis/ad_recall.yaml"
+  ]
  },
  "s32-feed-experiment-what-it-is-for": {
   "script": "gen/fig_s32_feed_experiment_what_it_is_for.py",
@@ -137,15 +195,21 @@
  },
  "s34-feed-experiment-results": {
   "script": "gen/fig_s34_feed_experiment_results.py",
-  "data": []
+  "data": [
+   "data/thesis/feed_experiment.yaml"
+  ]
  },
  "s36-cost-effectiveness-vs-malaria-interventi": {
   "script": "gen/fig_s36_cost_effectiveness_vs_malaria_interventions.py",
-  "data": []
+  "data": [
+   "data/thesis/cost_effectiveness.yaml"
+  ]
  },
  "s37-cost-effectiveness-vs-other-campaigns": {
   "script": "gen/fig_s37_cost_effectiveness_vs_other_campaigns.py",
-  "data": []
+  "data": [
+   "data/thesis/cost_effectiveness.yaml"
+  ]
  },
  "s38-the-encouragement-design": {
   "script": "gen/fig_s38_the_encouragement_design.py",
@@ -153,27 +217,39 @@
  },
  "s39-who-used-the-app": {
   "script": "gen/fig_s39_who_used_the_app.py",
-  "data": []
+  "data": [
+   "data/thesis/bebbo_funnel.yaml"
+  ]
  },
  "s41-results-no-detectable-effect": {
   "script": "gen/fig_s41_results_no_detectable_effect.py",
-  "data": []
+  "data": [
+   "data/bebbo/itt_tot.csv"
+  ]
  },
  "s42-sanity-check-the-raw-data-a": {
   "script": "gen/fig_s42_sanity_check_the_raw_data.py",
-  "data": []
+  "data": [
+   "data/bebbo/pre_post_means.csv"
+  ]
  },
  "s42-sanity-check-the-raw-data-b": {
   "script": "gen/fig_s42_sanity_check_the_raw_data.py",
-  "data": []
+  "data": [
+   "data/bebbo/pre_post_means.csv"
+  ]
  },
  "s43-the-ceiling-problem": {
   "script": "gen/fig_s43_the_ceiling_problem.py",
-  "data": []
+  "data": [
+   "data/bebbo/pre_post_means_dist.csv"
+  ]
  },
  "s44-retention-our-users-vs-the-wild": {
   "script": "gen/fig_s44_retention_our_users_vs_the_wild.py",
-  "data": []
+  "data": [
+   "data/thesis/bebbo_retention.yaml"
+  ]
  },
  "s45-what-the-three-studies-add": {
   "script": "gen/fig_s45_what_the_three_studies_add.py",

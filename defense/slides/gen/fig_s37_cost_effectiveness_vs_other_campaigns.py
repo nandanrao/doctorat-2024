@@ -1,23 +1,21 @@
 """Slide 37 · Cost-effectiveness vs other campaigns (card m10 · G3). Outcomes differ: orders of magnitude only.
-Ours: thesis ch2 body.tex §Cost-effectiveness, $3.40-6.50 per recorded malaria case averted (ad spend only).
+Data: data/thesis/cost_effectiveness.yaml. Ours: thesis ch2 body.tex §Cost-effectiveness, $3.40-6.50 per recorded malaria case averted (ad spend only).
 Comparators quoted exactly as in viz-brainstorm/gen/m10b.py, as summarized in Athey et al. (2023, PNAS), p. 2, cost per
 extra COVID/flu vaccination: YouTube ads $1 (Larsen et al.); Meta ads $5.68 (Athey et al.: $3.41 per influenced person x
 survey-to-vaccination bridge); Vax-a-Million lottery, Ohio $49-68 (2 studies); flu outreach to US seniors $88-380
 (Krieger et al.); cash for COVID vaccination, Sweden $400 (Campos-Mercade et al.). Same log ruler as slide 36.
 Ours = ink, comparators = grey."""
 import math
+import house
 from house import Fig, T, HAIR
 
 f = Fig(grid=1.2)
 LX, A, B, LO, HI = 344, 366, 870, 0.1, 1000
 X = lambda v: A + (B - A) * (math.log10(v) - math.log10(LO)) / (math.log10(HI) - math.log10(LO))
-ROWS = [('Ours: malaria ads', 'per recorded case averted', 3.4, 6.5, True),
-        None,
-        ('YouTube ads', 'COVID vaccine', 1, 1, False),
-        ('Meta ads', 'COVID vaccine', 5.68, 5.68, False),
-        ('Vaccine lottery', 'Ohio, 2 studies', 49, 68, False),
-        ('Flu outreach', 'US seniors', 88, 380, False),
-        ('Cash for vaccination', 'Sweden', 400, 400, False)]
+CE = house.load_yaml('thesis/cost_effectiveness.yaml')
+O = CE['ours']
+ROWS = [('Ours: malaria ads', 'per recorded case averted', O['per_recorded_case']['lo'], O['per_recorded_case']['hi'], True)] + [None] + \
+    [(r['name'], r['sub'], r['lo'], r['hi'], False) for r in CE['campaigns']['rows']]
 money = lambda v: f'${v:.2f}' if v < 10 and v != int(v) else f'${v:g}'
 y, top = 40, 22
 ys = []

@@ -1,5 +1,5 @@
 """Slide 44 · Retention: our users vs the wild (card b4 · B4-A2, after-the-fact Bebbo app analytics).
-Data (numbers as on the brainstorm card, viz-brainstorm/gen/b4a2.py): thesis tables "App Engagement (30 days)" and
+Data: data/thesis/bebbo_retention.yaml (numbers as on the brainstorm card, viz-brainstorm/gen/b4a2.py): thesis tables "App Engagement (30 days)" and
 "App Retention Funnel (Non Study)", body.tex l.290-296; Bebbo BigQuery export bq-results-retention-funnel-2024-04.csv.
   Left  (first 30 days, % of downloaders): our study n = 561: 100 / 54.4 / 23.4 / 5.2;
                                            the wild n = 42,281: 100 / 26.8 / 13.8 / 5.2.
@@ -7,11 +7,13 @@ Data (numbers as on the brainstorm card, viz-brainstorm/gen/b4a2.py): thesis tab
         The card's "downloaded 100" and "used 29.1" points are cut: "used" here (ever) differs from the left
         panel's "used" (within 30 days, 26.8) and would invite a comparison the definitions do not support.
 Colour: our study = ink, the wild = grey dashed. Neither is SES nor the ad platform, so no semantic hue."""
+import house
 from house import Fig, T, HAIR
 
-OURS = [100, 54.4, 23.4, 5.2]
-WILD = [100, 26.8, 13.8, 5.2]
-RET = [(1, 20.3), (30, 16.1), (60, 13.6), (90, 11.5)]
+BR = house.load_yaml('thesis/bebbo_retention.yaml')
+OURS = BR['first30']['ours']['pct']
+WILD = BR['first30']['wild']['pct']
+RET = list(zip(BR['retention_wild']['days'], BR['retention_wild']['pct']))
 
 f = Fig(grid=1.2)
 yt, yb = 56, 396

@@ -2,12 +2,10 @@
 dot plot, in percentage points. Values are the thesis's own, stated in the text (01-survey-sampling/body.tex 529)
 and printed on the bars of Figure 2.7 (viz-brainstorm/paper/f_mad_dom.png); MAD x 100.
 Encoding as on slide 11: Meta = filled ink, Prolific = filled grey, LLM twins = hollow grey."""
+import house
 from house import Fig, T
 
-ROWS = [('Past voting', .033, .093, .095), ('Privacy concerns', .041, .057, .105),
-        ('Life satisfaction', .049, .064, .156), ('Socioeconomic status', .050, .059, .032),
-        ('Social attitudes', .070, .062, .115), ('Internet use', .088, .067, .100),
-        ('Trust', .105, .107, .126)]
+ROWS = [(r['domain'], r['meta'], r['prolific'], r['twins']) for r in house.load_yaml('thesis/ch1_by_domain.yaml')['rows']]
 f = Fig(grid=1.2)
 x0, x1, top, step = 304, 940, 76, 46
 X = Fig.scale(0, 16, x0, x1)

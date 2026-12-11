@@ -3,18 +3,21 @@ restored to its original layout and proportions: one column of outcome blocks, r
 High − Low and control mean as table columns on the right, small type and generous space.
 
 Canvas 1152 x 560 = the content area of a 1280 x 720 Marp slide, drawn 1:1 (1 px = 1 slide px).
-Numbers: thesis tables (95% CI = b ± 1.96 SE).
+Numbers: data/thesis/survey_outcomes.yaml (thesis tables; the slide-27 table reads the same file). 95% CI = b ± 1.96 SE.
 """
+import house
 from house import Fig, T
 
-O = [  # name, sub, All, High, Low (b, se, stars), (T x High, FDR p), control mean, scale (pp at the band edge), ticks
-    ('Bednet use', 'share of HH members', (0.025, 0.017, ''), (0.067, 0.024, '***'), (-0.016, 0.019, ''), (0.084, 0.006), 0.661, 13, (-10, 0, 10)),
-    ('Fever', 'any HH member', (0.007, 0.017, ''), (0.003, 0.020, ''), (0.011, 0.022, ''), (-0.006, 0.820), 0.202, 6.5, (-5, 0, 5)),
-    ('Malaria', 'share of HH members', (-0.002, 0.003, ''), (-0.009, 0.004, '**'), (0.005, 0.005, ''), (-0.014, 0.022), 0.016, 1.7, (-1, 0, 1)),
-    ('Net retreated', 'any bednet', (0.051, 0.027, '*'), (0.082, 0.036, '**'), (0.021, 0.035, ''), (0.062, 0.249), 0.409, 16, (-10, 0, 10)),
-]
+SO = house.load_yaml('thesis/survey_outcomes.yaml')
+# display only: x-scale (pp at the band edge) and ticks per outcome
+SCALE = {'bednet': (13, (-10, 0, 10)), 'fever': (6.5, (-5, 0, 5)), 'malaria': (1.7, (-1, 0, 1)),
+         'retreated': (16, (-10, 0, 10))}
+est = lambda e: (e['b'], e['se'], e['stars'])
+O = [(o['name'], o['sub'], est(o['all']), est(o['high']), est(o['low']), (o['inter']['b'], o['inter']['p_fdr']),
+      o['all']['control_mean'], *SCALE[o['key']]) for o in SO['outcomes']]
 ROWS = [('All', T.ink), ('High SES', T.chp), ('Low SES', T.tgt)]
-PERIOD = {0: 'During the campaign · panel', 2: 'After the campaign · cross-section'}
+PERIOD = {i: SO['periods'][o['period']]['short'] for i, o in enumerate(SO['outcomes'])
+          if i == 0 or o['period'] != SO['outcomes'][i - 1]['period']}
 
 f = Fig(1152, 560)
 NAME_X, LAB_X, ZERO, HALF = 0, 268, 500, 190

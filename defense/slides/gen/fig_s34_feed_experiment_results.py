@@ -6,15 +6,24 @@ Data (= slide 35's table and the thesis):
   feed:     tables/bednets_careseeking_individual.tex cols (1)-(3) (Table B.13): 0.069** / 0.074* / 0.077**;
             T x High -0.006, p 0.911 (conventional); robust SE. Outcome: respondent's own use, HH owns a net.
 CI = b +/- 1.96 SE. Moved to notes: the two outcomes differ slightly; care-seeking (backup)."""
+import house
 from house import Fig, T, HAIR
 
 # label, b, se, stars, control mean, N
-CAMP = [('All', .025, .017, '', .661, 3900), ('High SES', .067, .024, '***', .614, 1929),
-        ('Low SES', -.016, .019, '', .707, 1971)]
-FEED = [('All', .069, .029, '**', .654, 1043), ('High SES', .074, .043, '*', .599, 520),
-        ('Low SES', .077, .038, '**', .704, 523)]
-PANELS = [('Campaign evaluation', 'HH share, during · reference', CAMP, (+8.4, 'FDR p = 0.006'), True),
-          ('Feed experiment', 'own use, HH owns a net', FEED, (-0.6, 'p = 0.911'), False)]
+FE = house.load_yaml('thesis/feed_experiment.yaml')
+
+
+def _rows(d):
+    return [(lab, d[k]['b'], d[k]['se'], d[k]['stars'], d[k]['control_mean'], d[k]['n'])
+            for lab, k in (('All', 'all'), ('High SES', 'high'), ('Low SES', 'low'))]
+
+
+def _p(d):
+    return ('FDR p' if d['inter']['p_kind'] == 'FDR' else 'p') + f" = {d['inter']['p']:.3f}"
+
+
+PANELS = [(d['name'], d['sub'] + (' · reference' if d['reference'] else ''), _rows(d),
+           (round(100 * d['inter']['b'], 1), _p(d)), d['reference']) for d in FE['designs']]
 
 f = Fig(grid=1.2)
 LX, PX0, PX1 = 196, 214, 530

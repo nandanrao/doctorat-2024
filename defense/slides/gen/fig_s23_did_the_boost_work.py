@@ -2,44 +2,17 @@
 (02-malaria/figures/Optimization.png, from vlab-research/campaigns/descriptives.ipynb cell 185).
 Redrawn from the response data as the SLIDES.md note asks: July vs August ONLY (the notebook's "optimized" curve was
 cumulative July-August).
-Data: ~/Documents/malaria-no-more/analysis/analysis/data/final/responses/malaria-no-more.csv (baseline wave 0, one row
+Data: malaria-no-more/analysis/analysis/data/final/responses/malaria-no-more.csv (baseline wave 0, one row
 per respondent, first response kept), restricted to the 80 study districts in data/raw/final-clusters.csv.
 Kutcha = dwelling answer "Kutcha (made of mud, tin, straw)". July = started Jul 23-31 2020 (no dwelling quotas);
-August = started Aug 1-31 2020 (quotas on). Per-district shares are cached in defense/data/malaria/
-s23_kutcha_by_district.csv, so `make figs` (plain python3, no pandas) can redraw; the cache is rebuilt when pandas and
-the source CSV are both available.
+August = started Aug 1-31 2020 (quotas on). Per-district shares: data/derived/mnm_kutcha_by_district_month.csv, written by derive/mnm_districts.py.
 Not in the thesis (commented out of the malaria chapter); numbers are from the raw baseline responses, before the
 thesis's cleaning, so they are close to but not identical to the notebook's (which used its own cleaned frame)."""
-import csv, os, statistics
+import statistics
+import house
 from house import Fig, T
 
-SRC = os.path.expanduser('~/Documents/malaria-no-more/analysis/analysis/data')
-CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'malaria',
-                     's23_kutcha_by_district.csv')
-
-
-def rebuild():
-    import pandas as pd
-    d = pd.read_csv(os.path.join(SRC, 'final/responses/malaria-no-more.csv'), low_memory=False)
-    fc = set(pd.read_csv(os.path.join(SRC, 'raw/final-clusters.csv')).disthash)
-    d['t'] = pd.to_datetime(d.survey_start_time, utc=True, format='mixed')
-    b = d[(d.wave == 0) & d.clusterid.isin(fc)].dropna(subset=['dwelling'])
-    b = b.sort_values('t').drop_duplicates('userid')
-    b['kutcha'] = b.dwelling.str.startswith('Kutcha')
-    b['period'] = None
-    b.loc[b.t < '2020-08-01', 'period'] = 'jul'
-    b.loc[(b.t >= '2020-08-01') & (b.t < '2020-09-01'), 'period'] = 'aug'
-    g = b.dropna(subset=['period']).groupby(['period', 'clusterid']).kutcha.agg(['mean', 'size']).reset_index()
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-    g.rename(columns={'clusterid': 'district', 'mean': 'kutcha_share', 'size': 'n'}).to_csv(CACHE, index=False)
-
-
-try:
-    if os.path.exists(os.path.join(SRC, 'final/responses/malaria-no-more.csv')):
-        rebuild()
-except ImportError:
-    pass
-rows = list(csv.DictReader(open(CACHE)))
+rows = house.read_csv('derived/mnm_kutcha_by_district_month.csv', 'mnm_districts.py')
 S = {p: sorted(float(r['kutcha_share']) for r in rows if r['period'] == p) for p in ('jul', 'aug')}
 N = {p: sum(int(r['n']) for r in rows if r['period'] == p) for p in ('jul', 'aug')}
 

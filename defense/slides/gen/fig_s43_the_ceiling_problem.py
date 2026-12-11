@@ -4,13 +4,12 @@ respondents, pooled Serbia + Bulgaria. One bar per outcome x wave: the score dis
 share at the maximum possible score, lighter grey = further below the maximum.
 Cut to notes: what "max" means per outcome, the control-only shares, the sample sizes.
 No group is compared, so no semantic hue: ink + teal-grey ramp only."""
-import csv, os
+import house
 from collections import defaultdict
 from house import Fig, T
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = defaultdict(list)
-for r in csv.DictReader(open(os.path.join(HERE, '..', '..', 'data', 'bebbo', 'pre_post_means_dist.csv'))):
+for r in house.read_csv('bebbo/pre_post_means_dist.csv', 'bebbo/pre_post_means.py'):
     if r['group'] == 'all':
         DIST[(r['outcome'], int(r['wave']))].append((float(r['value']), float(r['share'])))
 ROWS = [('health_knw', 'Vaccine knowledge'), ('dev_knw_recog', 'Child dev. knowledge'),

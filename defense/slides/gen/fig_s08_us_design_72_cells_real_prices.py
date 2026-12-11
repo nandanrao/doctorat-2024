@@ -1,16 +1,16 @@
 """Slide 8 · US design: 72 cells, real prices (card f4 · A2, the heat map).
-Data: ~/Documents/survey-sampling-with-ads/us-production/data/derived/cell_costs.csv: realized ad cost per respondent
+Data: data/derived/ch1_cell_costs.csv (derive/ch1_cells.py, from survey-sampling-with-ads us-production cell_costs.csv): realized ad cost per respondent
 per cell = ad spend / raw respondents, both US waves pooled ($9,120 over 1,534; before the cleaning to 1,447).
 Colour: T.chp_ramp, interpolated in OKLab on a log-price scale. Price is a quantity, so a sequential ramp; the
 terracotta ramp rather than T.seq_ink because tokens.py reserves it for prices and costs (T.seq = chp_ramp) and the
 price p is terracotta in the slides before (s04-s06), so darker = pricier reads as "more p".
 Outlined cells: cheapest and priciest."""
-import csv, math, os
+import math
+import house
 from house import Fig, T
 
-D = os.path.expanduser('~/Documents/survey-sampling-with-ads/us-production/data/derived/cell_costs.csv')
 P = {}
-for r in csv.DictReader(open(D)):
+for r in house.read_csv('derived/ch1_cell_costs.csv', 'ch1_cells.py'):
     P[(r['gender'], r['age'], r['education'], r['location'])] = float(r['ad_spend_usd']) / int(r['respondents_raw'])
 LO, HI = math.log(0.9), math.log(20)
 

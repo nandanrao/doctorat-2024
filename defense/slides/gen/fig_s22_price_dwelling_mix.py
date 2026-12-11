@@ -5,17 +5,17 @@ there are no per-stratum prices). Bottom: the same district's non-solid share in
 dark slate = a lookalike ad set was added there. Colour: price = the platform's side (T.chp); non-solid = the
 low-SES side (T.tgt ramp).
 
-Data: ~/Documents/malaria-no-more/analysis/analysis/data/raw/ma.csv (80 districts as run; the thesis analyses 79),
+Data: data/derived/mnm_district_price_mix.csv (derive/mnm_districts.py, from malaria-no-more raw/ma.csv; 80 districts as run; the thesis analyses 79),
 columns cost_per_completion (INR, Aug 2020 scoping), kutchas (non-solid share), audienced (lookalike added; agrees
 with cities.csv include_audience for 80/80). Quota 30%: mnm-one-shot-make-strata.ipynb. Same data as
 viz-brainstorm/gen/m9brain.py ladder().
 """
-import csv, math, os
+import math
+import house
 from house import Fig, T
 
-MA = os.path.expanduser('~/Documents/malaria-no-more/analysis/analysis/data/raw/ma.csv')
 D = [dict(k=float(r['kutchas']), c=float(r['cost_per_completion']), aud=r['audienced'] == 'True')
-     for r in csv.DictReader(open(MA))]
+     for r in house.read_csv('derived/mnm_district_price_mix.csv', 'mnm_districts.py')]
 assert len(D) == 80
 D.sort(key=lambda d: d['c'])
 Q = 0.30

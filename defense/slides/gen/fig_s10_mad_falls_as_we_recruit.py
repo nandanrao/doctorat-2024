@@ -1,14 +1,13 @@
 """Slide 10 · MAD falls as we recruit (card f5 · E). The thesis's Figure 2.4 (stratification and other demographic
 variables) and Figure B.10 (outcome MAD, weighted and unweighted) on one axis, in percentage points.
-Data: defense/data/mad/outcome_mad_by_n.csv (B.10, read exactly from its vector paths) and
+Data: defense/data/derived/ch1_mad_outcome.csv (derive/ch1_mad.py, from data/mad/outcome_mad_by_n.csv) (B.10, read exactly from its vector paths) and
 strata_demo_mad_by_n.csv (2.4, digitized from the PNG, +-0.05 pp). The weighted outcome line is the result
 (heaviest, ink); the stratification line is a targeting check (slate = target); the rest is grey context."""
-import csv, os
+import house
 from house import Fig, T
 
-M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'mad')
-O = list(csv.DictReader(open(os.path.join(M, 'outcome_mad_by_n.csv'))))
-S = list(csv.DictReader(open(os.path.join(M, 'strata_demo_mad_by_n.csv'))))
+O = house.read_csv('derived/ch1_mad_outcome.csv', 'ch1_mad.py')
+S = house.read_csv('derived/ch1_mad_strata_demo.csv', 'ch1_mad.py')
 N = [int(r['n']) for r in O]
 assert N == [int(r['n']) for r in S]
 SER = {

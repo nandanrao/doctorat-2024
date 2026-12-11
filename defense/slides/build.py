@@ -82,6 +82,16 @@ def check_toolchain():
     log('chrome:', v)
 
 
+def check_thesis_yaml():
+    sys.path.insert(0, os.path.join(HERE, 'checks'))
+    import thesis_yaml
+    errs = thesis_yaml.check(DATA)
+    if errs:
+        print('\n'.join(errs), file=sys.stderr)
+        fail('data/thesis/*.yaml: numbers without source/status (see checks/thesis_yaml.py)')
+    log('thesis YAML: ok')
+
+
 # ------------------------------------------------------------------ 1. tokens
 def build_tokens():
     subprocess.run([sys.executable, os.path.join(BRAND, 'build_tokens_css.py')], check=True, cwd=DEFENSE)
@@ -345,6 +355,7 @@ def main():
     check_toolchain()
     if a.watch:
         return watch()
+    check_thesis_yaml()
     build_tokens()
     build_figures(force=a.all)
     build_tables()

@@ -1,14 +1,14 @@
 """Slide 9 · How close did we get? (card f4 · E · actual vs optimal, 72 cells).
-Data: ~/Documents/survey-sampling-with-ads/us-production/data/derived/optimum_vs_actual.csv (optimum_vs_actual.py),
+Data: data/derived/ch1_optimum_vs_actual.csv (derive/ch1_cells.py, from us-production optimum_vs_actual.py),
 rows with price_incl_incentive = True (ad cost + $5 incentive, as the optimizer priced it). Optimum = cost-aware
 closed form n* proportional to W / sqrt(p) (equal sigma), same total. Key numbers are recomputed here:
 cells within +-25% of the optimum, and the variance (sum W^2 / n) of the actual and of the price-blind
 (proportional) allocation relative to the optimum's. Dot shade = the cell's price (T.chp_ramp, as on slide 8)."""
-import csv, math, os
+import math
+import house
 from house import Fig, T
 
-D = os.path.expanduser('~/Documents/survey-sampling-with-ads/us-production/data/derived/optimum_vs_actual.csv')
-R = [r for r in csv.DictReader(open(D)) if r['price_incl_incentive'] == 'True']
+R = [r for r in house.read_csv('derived/ch1_optimum_vs_actual.csv', 'ch1_cells.py') if r['price_incl_incentive'] == 'True']
 W = [float(r['W']) for r in R]
 
 

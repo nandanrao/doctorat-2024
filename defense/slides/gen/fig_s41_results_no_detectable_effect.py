@@ -4,11 +4,10 @@ thesis tables "Pooled: OLS - Endline - {Knowledge and Awareness, Confidence and 
 every coefficient, SE, N and FDR-adjusted p. Axis = SD of the endline - baseline change (est_sdchg, 95% CI).
 Kept on the canvas: estimate + CI, raw p, FDR p. Moved to notes / the table click: natural units, control mean, N.
 All rows ink: no SES / platform meaning here."""
-import csv, os
+import house
 from house import Fig, T, HAIR
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-R = {r['outcome']: r for r in csv.DictReader(open(os.path.join(HERE, '..', '..', 'data', 'bebbo', 'itt_tot.csv')))
+R = {r['outcome']: r for r in house.read_csv('bebbo/itt_tot.csv', 'bebbo/itt_tot.py')
      if r['sample'] == 'Pooled' and r['model'] == 'ITT'}
 GROUPS = [['health_knw', 'dev_knw_recog'], ['confidence', 'attitude'],
           ['was_breastfed', 'practices_24', 'practices_agree', 'practices_hostility']]

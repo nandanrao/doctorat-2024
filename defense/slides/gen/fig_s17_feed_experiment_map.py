@@ -4,18 +4,20 @@ Same zoom, projection and placement as s16 frames -b/-c, so the slide reads as "
 No campaign wash (it is over). Circles are the place (neutral tint); each dot is one person in the final feed sample:
 filled ink = shown MNM ads (treated), hollow grey = no ads (control). Carries the "schematic" tag.
 
-Data: circles and districts as in ch2map.py. Dots: 1,542 = final feed sample (thesis ch2 feed section;
-tables/bednets_careseeking_individual_extra.tex gives 804 in campaign-treated districts, 738 in control districts).
-Per-district counts are a PROXY: 804 / 738 split proportional to each district's Jul-Sep 2020 baseline respondents in
-individual-for-balance.csv (not the feed sample), then across a district's circles by area. Individual ads / no-ads
+Data: circles and districts as in ch2map.py. Dots: 1,542 = final feed sample, data/thesis/feed_sample.yaml
+(tables/bednets_careseeking_individual_extra.tex cols 7-8: 804 in CONTROL districts, 738 in campaign-TREATED districts;
+the Beamer version of this script had the two swapped). Per-district counts are a PROXY: each arm's total split
+proportional to the district's Jul-Sep 2020 baseline respondents (data/derived/mnm_district_n.csv, from
+individual-for-balance.csv; not the feed sample), then across a district's circles by area. Individual ads / no-ads
 inside each district: random ~50/50 (schematic; the real per-district split is not available). Positions: random
 inside the circle, then relaxed apart (dots spill beyond small circles). Same allocation as viz-brainstorm m00feed.py.
 """
-import csv, os
 import numpy as np
+import house
 from house import Fig, T
 import ch2map as M
 
+FS = house.load_yaml('thesis/feed_sample.yaml')
 TX = 590
 ZOOM = (74.9, 18.6, 90.1, 30.8)
 DOT_R = 2.0
@@ -31,16 +33,13 @@ def people(P, seed=7):
     """x, y, treated for 1,542 dots (see docstring: proxy counts, schematic arms and positions)."""
     rng = np.random.default_rng(seed)
     circles, arm = M.load_circles()
-    n = {}
-    with open(os.path.join(M.CAMP, 'individual-for-balance.csv')) as f:
-        for row in csv.DictReader(f):
-            n[row['clusterid']] = n.get(row['clusterid'], 0) + 1
+    n = {r['disthash']: int(r['n_balance']) for r in house.read_csv('derived/mnm_district_n.csv', 'mnm_geography.py')}
     hs = sorted(n)
     feed = {}
-    for t, tot in ((1, 804), (0, 738)):
+    for t, tot in ((1, FS['treated_districts']), (0, FS['control_districts'])):
         g = [h for h in hs if arm[h] == t]
         feed.update(zip(g, lr_alloc(tot, [n[h] for h in g])))
-    assert sum(feed.values()) == 1542
+    assert sum(feed.values()) == FS['total']
     X, Y, TR, AX, AY, AR = [], [], [], [], [], []
     for h in hs:
         cs = [c for c in circles if c['disthash'] == h]
@@ -98,7 +97,7 @@ if __name__ == '__main__':
     f = Fig(grid=1.2)
     P = M.Proj(*ZOOM, 0, 0, 457)
     draw_map(f, P, 's17', states)
-    f.text(TX, 70, '1,542', size='big', weight='emph')
+    f.text(TX, 70, house.fmt(FS['total']), size='big', weight='emph')
     f.text(TX, 108, 'people · Mar–Apr 2021', size='label')
     f.circle(TX + 12, 152, 7, fill=T.ink)
     f.text(TX + 30, 160, 'shown MNM ads, 2 weeks', size='tick')

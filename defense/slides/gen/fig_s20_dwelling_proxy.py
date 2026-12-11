@@ -9,7 +9,10 @@ Data: thesis ch2 tables/malaria_correlates.tex, column (1): solid -0.056***, sem
 respondents (Jul 23 - Aug 19, 2020). "approximately 55% reside in non- or semi-solid dwellings" (both samples):
 body.tex, sample description. Dwelling categories: body.tex footnote (DHS: non-solid = mud, tin, straw).
 """
+import house
 from house import Fig, T, fmt
+
+C = house.load_yaml('thesis/malaria_correlates.yaml')
 
 f = Fig(grid=1.2)
 # ---------------------------------------------------------------- the question
@@ -29,7 +32,7 @@ for lab, fill, ink in chips:
 f.text(BX, 232, 'Correlation with malaria in the household, last 5 years', size='tick', color=T.mut)
 X0 = 410                    # zero line
 sx = 2600                   # px per unit of r
-rows = [('Solid', -0.056, T.chp), ('Semi-solid', 0.031, T.tgt)]
+rows = [('Solid', C['solid']['r'], T.chp), ('Semi-solid', C['semi_solid']['r'], T.tgt)]
 for i, (lab, r, col) in enumerate(rows):
     y = 256 + i * 62
     f.text(150, y + 26, lab, size='label', anchor='end')
@@ -41,12 +44,12 @@ for i, (lab, r, col) in enumerate(rows):
     else:
         f.text(x1 + 10, y + 26, s, size='label', weight='emph', color=col)
 f.line(X0, 246, X0, 384, color=T.ink, sw=2)
-f.text(BX, 447, 'Scoping survey, Jul–Aug 2020, N = 7,548; both p < 0.01', size='floor', color=T.mut)
+f.text(BX, 447, f"Scoping survey, Jul–Aug 2020, N = {fmt(C['n']['value'])}; both p < 0.01", size='floor', color=T.mut)
 
 # ---------------------------------------------------------------- the sample
 RX = 660
 f.line(RX - 40, 30, RX - 40, 420, color=T.rule, sw=1.5)
-f.text(RX, 200, '≈55%', size='big', weight='emph', color=T.tgt)
+f.text(RX, 200, f"≈{100 * C['share_non_or_semi_solid']['value']:.0f}%", size='big', weight='emph', color=T.tgt)
 f.text(RX, 240, 'of respondents live in', size='label')
 f.text(RX, 274, 'non- or semi-solid', size='label', color=T.tgt, weight='emph')
 f.text(RX, 308, 'homes', size='label')

@@ -1,15 +1,15 @@
 """Slide 13 · What a respondent costs, 44 studies (card f8 · D), redesigned for the full canvas.
-Data: ~/Documents/vlab-research/vlab.digital/scripts/data/ad-cost.json (CLAIMS.md C-091, VERIFIED, read-only
+Data: data/derived/vlab_ad_cost.json (derive/vlab_ad_cost.py, from vlab.digital scripts/data/ad-cost.json; CLAIMS.md C-091, VERIFIED, read-only
 production DB, as of 2026-08-25): advertising cost per newly recruited respondent, one value per study,
 44 studies with 200+ new respondents. Only percentiles, min and max are stored (no per-study values), so this is a
 box drawn from them. US validation study: $6.30 of advertising per participant (thesis ch. 1, C-014).
 Advertising only: vlab.digital's rule is that this is never presented as a price."""
-import json, os
+import house
 from house import Fig, T
 
-A = json.load(open(os.path.expanduser('~/Documents/vlab-research/vlab.digital/scripts/data/ad-cost.json')))
-p, lo, hi, n = A['percentiles'], A['min'], A['max'], A['population']['n_studies']
-US = 6.30
+A = house.load_json('derived/vlab_ad_cost.json', 'vlab_ad_cost.py')
+p, lo, hi, n = A['percentiles'], A['min'], A['max'], A['n_studies']
+US = house.load_yaml('thesis/ch1_comparison.yaml')['us_ad_cost']['mean']
 
 f = Fig(grid=1.2)
 x0, x1 = 30, 930

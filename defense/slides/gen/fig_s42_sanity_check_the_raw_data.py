@@ -7,12 +7,11 @@ endline respondents, pooled Serbia + Bulgaria. "Encouraged" = the two treated ta
 (treated-low-takeup + treated-high-takeup) pooled, i.e. their n-weighted mean per wave: the randomized arm.
 The thesis figures show the two take-up groups separately; the 29 high-take-up users are cut here (see notes).
 Colour: control = grey, encouraged = ink (the deck's treated = ink / control = grey rule); no SES/platform hue."""
-import csv, os
+import house
 from house import Fig, T, HAIR
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 M = {(r['outcome'], r['group'], int(r['wave'])): r
-     for r in csv.DictReader(open(os.path.join(HERE, '..', '..', 'data', 'bebbo', 'pre_post_means.csv')))}
+     for r in house.read_csv('bebbo/pre_post_means.csv', 'bebbo/pre_post_means.py')}
 OUT = ['health_knw', 'dev_knw_recog', 'confidence', 'attitude',
        'was_breastfed', 'practices_24', 'practices_agree', 'practices_hostility']
 LAB = {'health_knw': 'Vaccine knowledge', 'dev_knw_recog': 'Child dev. knowledge',

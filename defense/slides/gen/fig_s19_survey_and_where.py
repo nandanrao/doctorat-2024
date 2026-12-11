@@ -13,7 +13,9 @@ Numbers: thesis ch2 body.tex: 79 districts (Study Design), 8,253 respondents (5,
 """
 import base64, os
 import house
-from house import Fig, T
+from house import Fig, T, fmt
+
+CD = house.load_yaml('thesis/ch2_design.yaml')
 import ch2map as M
 
 ASSETS = os.path.join(house.SLIDES, 'assets')
@@ -47,9 +49,9 @@ f.path(M.path([s for s in states if s['properties']['statename'] in M.STUDY], P,
 f.raw(''.join(M.circle_svg(c, P, fill=T.ink, rmin=1.6) for c in circles if c['grp'] != 'drop'))
 
 # ---------------------------------------------------------------- headers and numbers
-for x, w, head, num, sub in [(x1, w1, 'What people saw', '≈$0.85', 'ad cost per survey'),
-                             (x2, w2, 'Where they answered', '8,253', 'respondents'),
-                             (x3, P.w, 'Where we looked', '79', 'districts')]:
+for x, w, head, num, sub in [(x1, w1, 'What people saw', f"≈${CD['ad_cost_per_survey_usd']['value']:.2f}", 'ad cost per survey'),
+                             (x2, w2, 'Where they answered', fmt(CD['samples']['total']['value']), 'respondents'),
+                             (x3, P.w, 'Where we looked', str(CD['districts']['total']), 'districts')]:
     cx = x + w / 2
     f.text(cx, 28, head, size='tick', color=T.mut, anchor='mid')
     f.text(cx, 414, num, size='label', weight='emph', anchor='mid')

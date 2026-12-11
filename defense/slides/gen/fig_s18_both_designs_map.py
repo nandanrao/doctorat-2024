@@ -9,7 +9,8 @@ allocation, schematic positions and arms). 130M reached is national (thesis ch2)
 """
 from house import Fig, T
 import ch2map as M
-from fig_s17_feed_experiment_map import draw_map
+from fig_s17_feed_experiment_map import draw_map, FS
+import house
 
 circles, _ = M.load_circles()
 states = M.load_states(0.02)
@@ -36,7 +37,7 @@ f.text(LX + 26, 112, 'campaign', size='tick', color=T.chp, weight='emph')
 f.text(LX + 26, 136, 'kept', size='tick', color=T.chp, weight='emph')
 f.circle(LX + 9, 168, 9, fill=T.bg, stroke=T.neu, sw=1.8)
 f.text(LX + 26, 176, 'cut out', size='tick')
-f.text(10, 385, '≈130M', size='big', weight='emph', color=T.chp)
+f.text(10, 385, house.load_yaml('thesis/ch2_design.yaml')['campaign']['reached']['label'], size='big', weight='emph', color=T.chp)
 f.text(140, 385, 'reached nationally', size='tick', color=T.mut)
 f.text(10, 422, 'The platform chose who saw the ads.', size='label', weight='emph', color=T.chp)
 
@@ -48,7 +49,7 @@ f.circle(RX + 9, 104, 6, fill=T.ink)
 f.text(RX + 26, 112, 'ads', size='tick')
 f.circle(RX + 9, 140, 5.4, fill=T.bg, stroke=T.neu, sw=1.6)
 f.text(RX + 26, 148, 'no ads', size='tick')
-f.text(490, 385, '1,542', size='big', weight='emph')
+f.text(490, 385, house.fmt(FS['total']), size='big', weight='emph')
 f.text(590, 385, 'people', size='tick', color=T.mut)
 f.text(490, 422, 'We chose who saw the ads.', size='label', weight='emph')
 

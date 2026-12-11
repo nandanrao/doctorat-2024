@@ -13,8 +13,11 @@ Data: see ch2map.py (cities.csv circles, individual-for-balance.csv arm per clus
 Esri India state outline, illustrative). 130M, 22 states, 3.6 impressions per user, Aug 2020 - Jan 2021:
 thesis ch2 introduction / campaign section. Same projection and placement for -b and -c so the overlay is seamless.
 """
+import house
 from house import Fig, T
 import ch2map as M
+
+CD = house.load_yaml('thesis/ch2_design.yaml')['campaign']
 
 circles, _ = M.load_circles()
 states = M.load_states(0.02)
@@ -56,11 +59,11 @@ def frame_a():
     # where the next click zooms to
     x0, y0 = P(ZOOM[0], ZOOM[3]); x1, y1 = P(ZOOM[2], ZOOM[1])
     f.rect(x0, y0, x1 - x0, y1 - y0, stroke=T.ink, sw=2, extra='stroke-dasharray="6 4"')
-    f.text(TX, 150, '≈130M', size='big', weight='emph', color=T.chp)
+    f.text(TX, 150, CD['reached']['label'], size='big', weight='emph', color=T.chp)
     f.text(TX, 190, 'people reached', size='label')
-    f.text(TX, 240, '22 states', size='tick', color=T.mut)
-    f.text(TX, 270, 'Aug 2020 – Jan 2021', size='tick', color=T.mut)
-    f.text(TX, 300, '3.6 impressions per person', size='tick', color=T.mut)
+    f.text(TX, 240, f"{CD['states']['value']} states", size='tick', color=T.mut)
+    f.text(TX, 270, f"{CD['start']:%b %Y} – {CD['end']:%b %Y}", size='tick', color=T.mut)
+    f.text(TX, 300, f"{CD['impressions_per_user']['value']} impressions per person", size='tick', color=T.mut)
     note(f, 'boundaries illustrative')
     f.save('s16-campaign-evaluation-three-clicks-a')
 

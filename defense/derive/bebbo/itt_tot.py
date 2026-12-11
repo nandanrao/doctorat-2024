@@ -165,3 +165,8 @@ print(f'{bad} mismatches vs thesis tables', file=sys.stderr)
 res.to_csv(os.path.join(HERE, '..', '..', 'data', 'bebbo', 'itt_tot.csv'), index=False, float_format='%.5f')
 pd.set_option('display.width', 250)
 print(res[res['sample'] == 'Pooled'][['outcome', 'model', 'est', 'se', 'lo95', 'hi95', 'p_raw', 'p_bh', 'n', 'control_mean_endline', 'sd_change', 'est_sdchg', 'lo95_sdchg', 'hi95_sdchg', 'mde80_sdchg', 'first_stage']].to_string())
+
+# sidecar: source + date (defense/derive/_common.py)
+sys.path.insert(0, os.path.join(HERE, '..'))
+from _common import meta  # noqa: E402
+meta('../bebbo/itt_tot.csv', __file__, [G['PROJ']], len(res), 'ITT / TOT re-estimated per outcome; aggregates only')

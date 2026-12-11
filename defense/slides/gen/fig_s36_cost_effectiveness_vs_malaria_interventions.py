@@ -1,23 +1,23 @@
 """Slide 36 · Cost-effectiveness vs malaria interventions (card m10 · D3).
-Ours: thesis ch2 body.tex §Cost-effectiveness: US$202,000 ad spend / 30,888-60,390 recorded cases averted (extrapolated
+Data: data/thesis/cost_effectiveness.yaml. Ours: thesis ch2 body.tex §Cost-effectiveness: US$202,000 ad spend / 30,888-60,390 recorded cases averted (extrapolated
 to 22 states) = $3.40-6.50 per recorded case; true incidence ~22x recorded (World Malaria Report) -> $0.15-0.30.
 Benchmarks quoted exactly as in viz-brainstorm/gen/m10b.py from Conteh et al. (2021, Value in Health), cost per
 case/episode averted, 2018 USD: ITN vs none $5.85 (1 study); larviciding, Tanzania, societal $2.62; IPTi $0.86-22.46
 (2 studies); SMC, Ghana, median $121.5. Same log ruler ($0.1-$1,000) as slide 37.
 Ours = ink (no SES / platform meaning), benchmarks = grey."""
 import math
+import house
 from house import Fig, T, HAIR
 
 f = Fig(grid=1.2)
 LX, A, B, LO, HI = 344, 366, 870, 0.1, 1000
 X = lambda v: A + (B - A) * (math.log10(v) - math.log10(LO)) / (math.log10(HI) - math.log10(LO))
-ROWS = [('Ours, recorded cases', 'clinic records', 3.4, 6.5, True),
-        ('Ours, true cases', 'recorded × 22 under-reporting', 0.15, 0.30, True),
-        None,
-        ('Bednets', 'vs no net', 5.85, 5.85, False),
-        ('Larviciding', 'Tanzania, societal', 2.62, 2.62, False),
-        ('IPT in infants', '2 studies', 0.86, 22.46, False),
-        ('Seasonal chemoprevention', 'Ghana, median', 121.5, 121.5, False)]
+CE = house.load_yaml('thesis/cost_effectiveness.yaml')
+O = CE['ours']
+ROWS = [('Ours, recorded cases', 'clinic records', O['per_recorded_case']['lo'], O['per_recorded_case']['hi'], True),
+        ('Ours, true cases', f"recorded × {O['underreporting_factor']['value']} under-reporting",
+         O['per_true_case']['lo'], O['per_true_case']['hi'], True)] + [None] + \
+    [(r['name'], r['sub'], r['lo'], r['hi'], False) for r in CE['malaria_interventions']['rows']]
 money = lambda v: f'${v:.2f}' if v < 10 and v not in (1,) else f'${v:g}'
 y, top = 40, 22
 ys = []
