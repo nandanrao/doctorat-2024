@@ -42,13 +42,18 @@ f.circle(X(100), Y(SER['w'][0]), 7, fill=T.ink).circle(X(1500), Y(SER['w'][-1]),
 f.text(X(100) + 16, Y(SER['w'][0]) + 8, f'{SER["w"][0]:.1f}', size='label', weight='emph')
 
 lx = x1 + 18
-# the two grey lines end close together: a line-style key in front of each label says which is which
-yd, yu = Y(SER['d'][-1]) - 18, Y(SER['u'][-1]) + 6
-f.line(lx, yd - 5, lx + 26, yd - 5, color=T.neu, sw=2.5)
-f.text(lx + 34, yd, 'Other demographics', size='tick', color=T.mut)
-f.line(lx, yu - 5, lx + 26, yu - 5, color=T.neu, sw=2.5, dash='8 6')
-f.text(lx + 34, yu, 'Outcomes, unweighted', size='tick', color=T.mut)
-f.text(lx, Y(SER['w'][-1]) + 34, f'Outcomes, weighted {SER["w"][-1]:.1f}', size='label', weight='emph')
-f.text(lx, Y(SER['s'][-1]) + 2, 'Stratification', size='label', weight='emph', color=T.tgt)
-f.text(lx, Y(SER['s'][-1]) + 30, 'variables (targeting check)', size='tick', color=T.tgt)
+KW, KG = 26, 8          # line-style key: length, gap to the label
+
+
+def key(y, label, color, sw, size='tick', weight='normal', text_color=None, dash=None):
+    """A short sample of the line, then its label: the same for every series, so each is unambiguous."""
+    f.line(lx, y - 5, lx + KW, y - 5, color=color, sw=sw, dash=dash)
+    f.text(lx + KW + KG, y, label, size=size, weight=weight, color=text_color or color)
+
+
+key(Y(SER['d'][-1]) - 18, 'Other demographics', T.neu, 2.5, text_color=T.mut)
+key(Y(SER['u'][-1]) + 6, 'Outcomes, unweighted', T.neu, 2.5, text_color=T.mut, dash='8 6')
+key(Y(SER['w'][-1]) + 34, f'Outcomes, weighted {SER["w"][-1]:.1f}', T.ink, 5, size='label', weight='emph')
+key(Y(SER['s'][-1]) + 2, 'Stratification', T.tgt, 3.5, size='label', weight='emph')
+f.text(lx + KW + KG, Y(SER['s'][-1]) + 30, 'variables (targeting check)', size='tick', color=T.tgt)
 f.save('s10-mad-falls-as-we-recruit')
