@@ -1,7 +1,7 @@
 """Slide 16 · Campaign evaluation: three clicks (card m01 · B · three-frame build).
 
 Three overlay frames, each filling the canvas:
-  -a  India: the 22 campaign states as a terracotta (T.chp family) area + 130M reached.
+  -a  India: the 22 campaign states as a terracotta (T.chp family) area with the control circles as holes + 130M reached.
   -b  Zoom to the three study states, legacy look: campaign everywhere, control circles cut out as holes.
   -c  Same zoom: the campaign outside the circles fades to a faint wash; treated circles keep the campaign
       (solid T.chp), control circles are hollow holes (T.neu ring). "We compare only inside the circles."
@@ -55,6 +55,7 @@ def frame_a():
     M.clip(f, P, 's16a')
     f.path(M.path(other, P, 1), fill=T.neu_tint, stroke=T.bg, sw=0.8)
     f.path(M.path(camp, P, 1), fill=WASH, stroke=T.bg, sw=0.8)
+    f.raw(''.join(M.circle_svg(c, P, fill=T.bg) for c in Cc))   # the holes, as in -b
     f.raw('</g>')
     # where the next click zooms to
     x0, y0 = P(ZOOM[0], ZOOM[3]); x1, y1 = P(ZOOM[2], ZOOM[1])
