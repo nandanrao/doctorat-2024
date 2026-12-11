@@ -137,7 +137,7 @@
  "s20-dwelling-type-as-a-risk-proxy": {
   "script": "gen/fig_s20_dwelling_proxy.py",
   "data": [
-   "data/thesis/malaria_correlates.yaml"
+   "data/thesis/scoping_dwelling.yaml"
   ]
  },
  "s21-how-we-stratified": {
@@ -162,6 +162,10 @@
    "data/derived/mnm_wave_dates.csv",
    "data/thesis/ch2_design.yaml"
   ]
+ },
+ "s25a-what-we-asked": {
+  "script": "gen/fig_s25a_what_we_asked.py",
+  "data": []
  },
  "s26-survey-outcomes": {
   "script": "gen/fig_s26_survey_outcomes.py",
