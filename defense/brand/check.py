@@ -1,4 +1,4 @@
-"""Validate the defense palettes (tokens.py + defense-colors.sty).
+"""Validate the defense palettes (tokens.py, and the slides' generated tokens.css).
 
     python3 brand/check.py                 # full table for the ACTIVE option/bg,
                                            # then a summary of every option x background
@@ -8,7 +8,7 @@
 Needs numpy only.
 
 Checks
-  sync    every colour in defense-colors.sty equals its tokens.py value
+  sync    every colour in slides/theme/tokens.css equals its tokens.py value
   wcag    WCAG 2.x contrast: text colours on bg >= 4.5, text on fills >= 4.5,
           grey graphic marks >= 3.0 (WCAG 1.4.11 non-text)
   dE      CIEDE2000 between adjacent ramp steps (>= 7), and between the two
@@ -190,21 +190,17 @@ def run(opt, bgname):
 
 
 def sync_rows():
-    sty = open(os.path.join(HERE, 'defense-colors.sty')).read()
-    got = {k: v.upper() for k, v in re.findall(r'\\definecolor\{(\w+)\}\{HTML\}\{([0-9A-Fa-f]{6})\}', sty)}
-    exp = {'ink': T.ink, 'mut': T.mut, 'neu': T.neu, 'neuTint': T.neu_tint, 'rule': T.rule}
-    exp.update({f'bg{k}': v for k, v in T.BGS.items()})
-    exp.update({f'seqInk{i}': c for i, c in enumerate(T.seq_ink)})
-    for k, o in T.OPTIONS.items():
-        exp.update({f'chpR{i}{k}': c for i, c in enumerate(o['chp_ramp'])})
-        exp.update({f'tgtR{i}{k}': c for i, c in enumerate(o['tgt_ramp'])})
-        exp.update({f'div{i}{k}': c for i, c in enumerate(o['div'])})
-    bad = [k for k, v in exp.items() if got.get(k) != v.lstrip('#').upper()]
-    dflt = re.search(r'\\def\\dc@option\{(\w+)\}', sty).group(1), re.search(r'\\def\\dc@bg\{(\w+)\}', sty).group(1)
-    return [('sync', f'{len(exp)} colours in .sty == tokens.py', f'{len(bad)} diff', '== 0',
-             'PASS' if not bad else 'FAIL ' + ','.join(bad[:6])),
-            ('sync', '.sty default == ACTIVE/ACTIVE_BG', '/'.join(dflt), f'{T.ACTIVE}/{T.ACTIVE_BG}',
-             'PASS' if dflt == (T.ACTIVE, T.ACTIVE_BG) else 'FAIL (run build_palettes.py)')]
+    """The slides' generated tokens.css must hold the current tokens.py values (run build_tokens_css.py)."""
+    p = os.path.join(os.path.dirname(HERE), 'slides', 'theme', 'tokens.css')
+    if not os.path.exists(p):
+        return [('sync', 'slides/theme/tokens.css exists', 'missing', 'present', 'FAIL (run build_tokens_css.py)')]
+    got = {k: v.upper() for k, v in re.findall(r'--([\w-]+):\s*(#[0-9A-Fa-f]{6})', open(p).read())}
+    exp = {k.replace('_', '-'): v.upper() for k, v in T.NAMED.items()}
+    for name in ('chp_ramp', 'tgt_ramp', 'seq_ink', 'div'):
+        exp.update({f'{name.replace("_", "-")}-{i}': c.upper() for i, c in enumerate(getattr(T, name))})
+    bad = [k for k, v in exp.items() if got.get(k) != v]
+    return [('sync', f'{len(exp)} colours in tokens.css == tokens.py', f'{len(bad)} diff', '== 0',
+             'PASS' if not bad else 'FAIL ' + ','.join(bad[:6]))]
 
 
 def summary(opt, bgname):

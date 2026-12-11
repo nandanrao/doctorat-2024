@@ -36,8 +36,10 @@ This folder holds everything decided so far for Nandan Rao's PhD defense on **ex
 - **Multiple testing:** say "FDR" everywhere. Benjamini–Hochberg is named once, in the model line. Never write "BH".
 - **Only numbers from the thesis, or from papers the thesis cites.** No invented comparisons.
 - **Builds/clicks** are described in each card's notes (for example, the campaign map is a three-click build).
-- Fonts: serif for slide titles, sans for everything else (CSS variables `--serif`, `--ink`, `--mut`, `--neu`, `--card`, `--rule` in the page's `<style>`).
-- Slides that currently render **too small at 16:9** and need re-laying out: Ch1 "What a respondent costs, 44 studies"; Ch1 "Future work" (just one line of text); Ch2 "The model" (M4-D); the Ch2 regression tables (survey, recall).
+- Fonts: **Source Serif 4** for slide titles, **IBM Plex Sans** for everything else. Smallest text on a slide: 12 px at 1280×720.
+- Colours, fonts and sizes come only from [`brand/tokens.py`](brand/tokens.py) (palette D, slate + terracotta, on warm paper). No hex values in slides or figures.
+- The deck is Marp: source, build and how-tos in [`slides/README.md`](slides/README.md). (Beamer is retired; its last state is git `410252c`.)
+- (Brainstorm-era note, now handled in the Marp deck) Slides that rendered **too small at 16:9**: Ch1 "What a respondent costs, 44 studies"; Ch1 "Future work" (just one line of text); Ch2 "The model" (M4-D); the Ch2 regression tables (survey, recall).
 
 ## 4. Terminology (decided; use exactly)
 
