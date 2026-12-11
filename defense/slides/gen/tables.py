@@ -83,9 +83,13 @@ def clinic_did():
         rows.append(f'<tr><td class="out">{esc(sp["label"])}</td>' + ''.join(est(e, 2) for e in sp['est']) + '</tr>')
     rows.append('<tr class="rule"><td class="lab">Baseline mean</td>'
                 + ''.join(f'<td class="ctl">{v:.1f}</td>' for v in d['baseline_mean']['value']) + '</tr>')
-    rows.append('<tr><td class="lab">Subdistrict-months</td>'
-                + ''.join(f'<td class="ctl">{house.fmt(v)}</td>' for v in d['n']['value']) + '</tr>')
-    return out('clinic_did', rows, d['note'], d['caption'])
+    last, base = d['specs'][-1]['est'], d['baseline_mean']['value']
+    pct = [e['b'] / b * 100 for e, b in zip(last, base)]
+    rows.append('<tr><td class="lab">Full controls, % of baseline</td>'
+                + ''.join(f'<td>{"<span class=\"s\">" if e["stars"].count("*") >= 2 else ""}{num(v, 0)}%'
+                          f'{"</span>" if e["stars"].count("*") >= 2 else ""}</td>' for v, e in zip(pct, last)) + '</tr>')
+    note = d['note'] + ' · subdistrict-months: ' + ' / '.join(house.fmt(v) for v in d['n']['value']) + '.'
+    return out('clinic_did', rows, note, d['caption'])
 
 
 def ad_recall():
