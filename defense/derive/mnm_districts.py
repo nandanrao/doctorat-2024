@@ -9,7 +9,9 @@ Reads (read-only), under ~/Documents/malaria-no-more/analysis/analysis/data/:
                                       per-wave first-response dates are written
   final/responses/MNM.csv             INDIVIDUAL-LEVEL cross-section responses: first-response date per form only
 Writes data/derived/:
-  mnm_district_price_mix.csv          disthash, cost_per_completion (INR, scoping), kutchas (non-solid share), audienced
+  mnm_district_price_mix.csv          disthash, cost_per_completion (INR, scoping), kutchas (non-solid share), audienced,
+                                      malaria / malaria_now (scoping: share reporting household malaria in the
+                                      last 5 years / 2 weeks; thesis Table districts_balance)
   mnm_kutcha_by_district_month.csv    period (jul / aug 2020), district, kutcha_share, n  (baseline wave 0, first
                                       response per respondent; raw, before the thesis cleaning; status derived-raw)
   mnm_wave_dates.csv                  source, wave_or_form, first_response (UTC date), n_responses
@@ -25,7 +27,7 @@ FC = need(os.path.join(SRC, 'raw/final-clusters.csv'))
 PANEL = need(os.path.join(SRC, 'final/responses/malaria-no-more.csv'))
 XS = need(os.path.join(SRC, 'final/responses/MNM.csv'))
 
-ma = pd.read_csv(MA)[['disthash', 'cost_per_completion', 'kutchas', 'audienced']]
+ma = pd.read_csv(MA)[['disthash', 'cost_per_completion', 'kutchas', 'audienced', 'malaria', 'malaria_now']]
 assert len(ma) == 80
 ma.to_csv(out('mnm_district_price_mix.csv'), index=False)
 meta('mnm_district_price_mix.csv', __file__, [MA], len(ma), 'district-level columns only')

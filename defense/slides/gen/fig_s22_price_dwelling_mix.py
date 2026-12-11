@@ -1,9 +1,10 @@
-"""Slide 22 · Price and dwelling mix per district (card m9 · D1 · price ladder with the dwelling mix underneath).
+"""Slide 22 · Price and malaria per district (price ladder with each district's malaria share underneath).
 
 Districts sorted by price, one column each. Top: cost per completed scoping survey (log; one price per district:
-there are no per-stratum prices). Bottom: the same district's non-solid share in scoping against the 30% quota;
-dark slate = a lookalike ad set was added there. Colour: price = the platform's side (T.chp); non-solid = the
-low-SES side (T.tgt ramp).
+there are no per-stratum prices). Bottom: the same district's share of scoping
+respondents reporting household malaria in the last 5 years (ma.csv `malaria`; mean 0.186 over the 80, thesis
+Table districts_balance 0.190 / 0.184 treated / control over 79). Colour: price = the platform's side (T.chp);
+malaria = the target side (T.tgt).
 
 Data: data/derived/mnm_district_price_mix.csv (derive/mnm_districts.py, from malaria-no-more raw/ma.csv; 80 districts as run; the thesis analyses 79),
 columns cost_per_completion (INR, Aug 2020 scoping), kutchas (non-solid share), audienced (lookalike added; agrees
@@ -14,11 +15,10 @@ import math
 import house
 from house import Fig, T
 
-D = [dict(k=float(r['kutchas']), c=float(r['cost_per_completion']), aud=r['audienced'] == 'True')
+D = [dict(k=float(r['kutchas']), c=float(r['cost_per_completion']), aud=r['audienced'] == 'True', m=float(r['malaria']))
      for r in house.read_csv('derived/mnm_district_price_mix.csv', 'mnm_districts.py')]
 assert len(D) == 80
 D.sort(key=lambda d: d['c'])
-Q = 0.30
 
 f = Fig(grid=1.2)
 X0, X1 = 150, 945
@@ -37,21 +37,22 @@ for i, d in enumerate(D):
     f.rect(x + .8, py(d['c']), cw - 1.6, PY1 - py(d['c']), fill=T.chp)
 f.text(X0, 22, 'Cost per completed survey, one per district (log)', size='tick', color=T.chp, weight='emph')
 
-# ---------------------------------------------------------------- bottom: non-solid share
-BY0, BY1 = 262, 400                      # 0..50%
-by = lambda s: BY1 - s / 0.5 * (BY1 - BY0)
+# ---------------------------------------------------------------- bottom: malaria, scoping survey
+BY0, BY1 = 262, 400                      # 0..60%
+TOP = 0.6
+assert max(d['m'] for d in D) < TOP
+by = lambda s: BY1 - s / TOP * (BY1 - BY0)
+for v in (0.2, 0.4):
+    f.line(X0, by(v), X1, by(v), color=T.rule, sw=1.5)
+    f.text(X0 - 10, by(v) + 8, f'{v:.0%}', size='tick', color=T.mut, anchor='end')
 for i, d in enumerate(D):
     x = X0 + i * cw
-    f.rect(x + .8, by(d['k']), cw - 1.6, BY1 - by(d['k']), fill=T.tgt_dark if d['aud'] else T.tgt_ramp[2])
+    f.rect(x + .8, by(d['m']), cw - 1.6, BY1 - by(d['m']), fill=T.tgt)
 f.line(X0, BY1, X1, BY1, color=T.ink, sw=1.5)
 f.text(X0 - 10, BY1 + 8, '0%', size='tick', color=T.mut, anchor='end')
-f.line(X0, by(Q), X1, by(Q), color=T.ink, sw=2, dash='7 5')
-f.text(X0 - 10, by(Q) + 8, '30%', size='tick', color=T.ink, anchor='end', weight='emph')
-f.text(X0, 244, 'Non-solid share in scoping, vs the 30% quota', size='tick', color=T.tgt, weight='emph')
-f.rect(640, 228, 18, 18, fill=T.tgt_dark)
-f.text(666, 245, 'lookalike ad set added', size='tick', color=T.tgt_dark, weight='emph')
+f.text(X0, 244, 'Households with malaria in the last 5 years, same district', size='tick', color=T.tgt, weight='emph')
 
 f.text(X0, 440, '← cheaper', size='tick', color=T.mut)
 f.text(X1, 440, 'dearer →', size='tick', color=T.mut, anchor='end')
-f.text((X0 + X1) / 2, 440, '80 districts as run (thesis analyses 79), Aug 2020', size='floor', color=T.mut, anchor='mid')
+f.text((X0 + X1) / 2, 440, 'Scoping survey, Jul–Aug 2020 · 80 districts as run (thesis analyses 79)', size='floor', color=T.mut, anchor='mid')
 f.save('s22-price-and-dwelling-mix-per-district')
