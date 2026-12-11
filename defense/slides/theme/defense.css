@@ -151,6 +151,7 @@ section.text li::marker { color: var(--chp); }
 /* ------------------------------------------------ figure slides */
 section.figure { justify-content: flex-start; }
 section.figure div.fig + .note { margin-top: 4px; }
+section.figure .note { padding-right: 96px; }   /* clear of the page number */
 section.figure:has(.note) div.fig svg { max-height: 500px; width: auto; }   /* leave room for a source line */
 
 /* ------------------------------------------------ two columns (slide 6: maths left, figure right) */
