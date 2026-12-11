@@ -88,36 +88,39 @@ def build_tokens():
 
 
 # ------------------------------------------------------------------ 2. figures (only stale ones)
-def fig_inputs(script):
-    """The script, house.py, tokens.py, and every data file the script declares in a line `# data: a, b`."""
-    deps = [script, os.path.join(GEN, 'house.py'), os.path.join(BRAND, 'tokens.py')]
-    src = open(script, encoding='utf-8').read()
-    for m in re.finditer(r'^# (?:data|deps):\s*(.+)$', src, re.M):
-        for p in m.group(1).split(','):
-            p = p.strip()
-            if p:
-                deps.append(os.path.join(DEFENSE, p) if not p.startswith('gen/') else os.path.join(HERE, p))
-    return deps
-
-
-def fig_outputs(script):
-    src = open(script, encoding='utf-8').read()
-    m = re.search(r'^# out:\s*(.+)$', src, re.M)
-    if not m:
-        return []
-    return [os.path.join(FIGS, o.strip() + '.svg') for o in m.group(1).split(',') if o.strip()]
+def _local_imports(script, seen=None):
+    """gen/*.py modules a script imports (house, ch2map, fig_s03 ...), recursively."""
+    seen = seen if seen is not None else set()
+    for m in re.finditer(r'^\s*(?:from|import)\s+(\w+)', open(script, encoding='utf-8').read(), re.M):
+        p = os.path.join(GEN, m.group(1) + '.py')
+        if os.path.exists(p) and p not in seen:
+            seen.add(p)
+            _local_imports(p, seen)
+    return seen
 
 
 def build_figures(force=False):
+    """Run each gen/fig_*.py whose outputs (figs/manifest.json) are missing or older than the script, the
+    modules it imports, brand/tokens.py, or the data files it read last time."""
+    import json
+    man_p = os.path.join(FIGS, 'manifest.json')
+    man = json.load(open(man_p)) if os.path.exists(man_p) else {}
     scripts = sorted(glob.glob(os.path.join(GEN, 'fig_*.py')))
     ran = 0
     for s in scripts:
-        outs = fig_outputs(s)
-        deps = fig_inputs(s)
-        stale = force or not outs or any(not os.path.exists(o) for o in outs)
+        rel = os.path.relpath(s, HERE)
+        outs = {n: e for n, e in man.items() if e['script'] == rel}
+        stale = force or not outs
         if not stale:
-            newest_dep = max(os.path.getmtime(d) for d in deps if os.path.exists(d))
-            stale = newest_dep > min(os.path.getmtime(o) for o in outs)
+            deps = {s, os.path.join(BRAND, 'tokens.py')} | _local_imports(s)
+            deps |= {os.path.join(DEFENSE, d) for e in outs.values() for d in e['data']}
+            missing = [d for d in deps if not os.path.exists(d)]
+            if missing:
+                fail(f'{rel} depends on missing file(s): {", ".join(map(os.path.relpath, missing))}. '
+                     'See defense/data/README.md / DATA.md.')
+            svgs = [os.path.join(FIGS, n + '.svg') for n in outs]
+            stale = any(not os.path.exists(o) for o in svgs) or \
+                max(os.path.getmtime(d) for d in deps) > min(os.path.getmtime(o) for o in svgs)
         if stale:
             r = subprocess.run([sys.executable, s], cwd=GEN, capture_output=True, text=True)
             if r.returncode:

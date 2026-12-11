@@ -1,0 +1,186 @@
+{
+ "s01-what-external-validity-means-here": {
+  "script": "gen/fig_s01_what_external_validity_means_here.py",
+  "data": []
+ },
+ "s02-the-harrison-list-ladder": {
+  "script": "gen/fig_s02_the_harrison_list_ladder.py",
+  "data": []
+ },
+ "s03-zoom-into-natural-a": {
+  "script": "gen/fig_s03_zoom_into_natural.py",
+  "data": []
+ },
+ "s03-zoom-into-natural-b": {
+  "script": "gen/fig_s03_zoom_into_natural.py",
+  "data": []
+ },
+ "s03-zoom-into-natural-c": {
+  "script": "gen/fig_s03_zoom_into_natural.py",
+  "data": []
+ },
+ "s05-toy-example-a": {
+  "script": "gen/fig_s05_toy_example.py",
+  "data": []
+ },
+ "s05-toy-example-b": {
+  "script": "gen/fig_s05_toy_example.py",
+  "data": []
+ },
+ "s06-price-as-a-posterior": {
+  "script": "gen/fig_s06_price_as_a_posterior.py",
+  "data": []
+ },
+ "s07-the-loop-every-2-hours": {
+  "script": "gen/fig_s07_the_loop_every_2_hours.py",
+  "data": []
+ },
+ "s08-us-design-72-cells-real-prices": {
+  "script": "gen/fig_s08_us_design_72_cells_real_prices.py",
+  "data": []
+ },
+ "s09-how-close-did-we-get": {
+  "script": "gen/fig_s09_how_close_did_we_get.py",
+  "data": []
+ },
+ "s10-mad-falls-as-we-recruit": {
+  "script": "gen/fig_s10_mad_falls_as_we_recruit.py",
+  "data": []
+ },
+ "s11-meta-vs-prolific-vs-llm-twins": {
+  "script": "gen/fig_s11_meta_vs_prolific_vs_llm_twins.py",
+  "data": []
+ },
+ "s12-by-domain": {
+  "script": "gen/fig_s12_by_domain.py",
+  "data": []
+ },
+ "s13-what-a-respondent-costs-44-studies": {
+  "script": "gen/fig_s13_what_a_respondent_costs_44_studies.py",
+  "data": []
+ },
+ "s15-two-designs-back-to-the-ladder": {
+  "script": "gen/fig_s15_two_designs_back_to_the_ladder.py",
+  "data": []
+ },
+ "s16-campaign-evaluation-three-clicks-a": {
+  "script": "gen/fig_s16_campaign_evaluation.py",
+  "data": []
+ },
+ "s16-campaign-evaluation-three-clicks-b": {
+  "script": "gen/fig_s16_campaign_evaluation.py",
+  "data": []
+ },
+ "s16-campaign-evaluation-three-clicks-c": {
+  "script": "gen/fig_s16_campaign_evaluation.py",
+  "data": []
+ },
+ "s17-feed-experiment-same-circles-1-542-peopl": {
+  "script": "gen/fig_s17_feed_experiment_map.py",
+  "data": []
+ },
+ "s18-optional-both-side-by-side": {
+  "script": "gen/fig_s18_both_designs_map.py",
+  "data": []
+ },
+ "s19-the-survey-and-where-we-ran-it": {
+  "script": "gen/fig_s19_survey_and_where.py",
+  "data": []
+ },
+ "s20-dwelling-type-as-a-risk-proxy": {
+  "script": "gen/fig_s20_dwelling_proxy.py",
+  "data": []
+ },
+ "s21-how-we-stratified": {
+  "script": "gen/fig_s21_how_we_stratified.py",
+  "data": []
+ },
+ "s22-price-and-dwelling-mix-per-district": {
+  "script": "gen/fig_s22_price_dwelling_mix.py",
+  "data": []
+ },
+ "s23-did-the-boost-work": {
+  "script": "gen/fig_s23_did_the_boost_work.py",
+  "data": []
+ },
+ "s24-the-waves-against-the-ads": {
+  "script": "gen/fig_s24_the_waves_against_the_ads.py",
+  "data": []
+ },
+ "s26-survey-outcomes": {
+  "script": "gen/fig_s26_survey_outcomes.py",
+  "data": []
+ },
+ "s28-clinic-records-event-study": {
+  "script": "gen/fig_s28_clinic_records_event_study.py",
+  "data": []
+ },
+ "s30-ad-recall": {
+  "script": "gen/fig_s30_ad_recall.py",
+  "data": []
+ },
+ "s32-feed-experiment-what-it-is-for": {
+  "script": "gen/fig_s32_feed_experiment_what_it_is_for.py",
+  "data": []
+ },
+ "s33-feed-experiment-timeline-a": {
+  "script": "gen/fig_s33_feed_experiment_timeline.py",
+  "data": []
+ },
+ "s33-feed-experiment-timeline-b": {
+  "script": "gen/fig_s33_feed_experiment_timeline.py",
+  "data": []
+ },
+ "s33-feed-experiment-timeline-c": {
+  "script": "gen/fig_s33_feed_experiment_timeline.py",
+  "data": []
+ },
+ "s34-feed-experiment-results": {
+  "script": "gen/fig_s34_feed_experiment_results.py",
+  "data": []
+ },
+ "s36-cost-effectiveness-vs-malaria-interventi": {
+  "script": "gen/fig_s36_cost_effectiveness_vs_malaria_interventions.py",
+  "data": []
+ },
+ "s37-cost-effectiveness-vs-other-campaigns": {
+  "script": "gen/fig_s37_cost_effectiveness_vs_other_campaigns.py",
+  "data": []
+ },
+ "s38-the-encouragement-design": {
+  "script": "gen/fig_s38_the_encouragement_design.py",
+  "data": []
+ },
+ "s39-who-used-the-app": {
+  "script": "gen/fig_s39_who_used_the_app.py",
+  "data": []
+ },
+ "s41-results-no-detectable-effect": {
+  "script": "gen/fig_s41_results_no_detectable_effect.py",
+  "data": []
+ },
+ "s42-sanity-check-the-raw-data-a": {
+  "script": "gen/fig_s42_sanity_check_the_raw_data.py",
+  "data": []
+ },
+ "s42-sanity-check-the-raw-data-b": {
+  "script": "gen/fig_s42_sanity_check_the_raw_data.py",
+  "data": []
+ },
+ "s43-the-ceiling-problem": {
+  "script": "gen/fig_s43_the_ceiling_problem.py",
+  "data": []
+ },
+ "s44-retention-our-users-vs-the-wild": {
+  "script": "gen/fig_s44_retention_our_users_vs_the_wild.py",
+  "data": []
+ },
+ "s45-what-the-three-studies-add": {
+  "script": "gen/fig_s45_what_the_three_studies_add.py",
+  "data": []
+ },
+ "s46-future-the-feed-experiment-replicated": {
+  "script": "gen/fig_s46_future_the_feed_experiment_replicated.py",
+  "data": []
+ }
+}
