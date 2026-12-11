@@ -1,0 +1,114 @@
+% Palette test deck. Build from brand/:
+%   FONTCONFIG_FILE=... python3 palette_test_figs.py && xelatex palette-test.tex
+\documentclass[aspectratio=169]{beamer}
+\usetheme[progressbar=frametitle]{metropolis}
+\usepackage{defense-colors}
+\usepackage{tikz}
+
+\title{External validity in digital field experiments}
+\subtitle{Palette test: colours in context}
+\author{Palette check}
+\date{December 2026}
+
+% A figure fills the measured content area (398.3 x 189.6 pt), keeping aspect.
+\newcommand{\fig}[1]{\centering\includegraphics[width=\textwidth,height=186pt,keepaspectratio]{#1}}
+
+% swatch: colour name, label
+\newcommand{\sw}[3][1.55]{%
+  \begin{tikzpicture}[baseline=0pt]
+    \fill[#2] (0,0) rectangle (#1,0.62);
+    \node[anchor=north west, inner sep=0pt, font=\scriptsize, text=ink, align=left] at (0,-0.08) {\strut #3};
+  \end{tikzpicture}}
+\newcommand{\ramp}[2]{% prefix, count-1
+  \begin{tikzpicture}[baseline=0pt]
+    \foreach \i in {0,...,#2} {
+      \fill[#1\i] (\i*0.62,0) rectangle +(0.56,0.42);
+      \node[font=\tiny, text=mut] at (\i*0.62+0.28,-0.2) {\i};
+    }
+  \end{tikzpicture}}
+
+\begin{document}
+\maketitle
+
+\section{Survey sampling with ads}
+
+% ---------------------------------------------------------------- (b) swatches
+\begin{frame}{Swatches: two meanings, everything else ink or grey}
+  \sw{chpDark}{chp\_dark\\\#943B12}\hfill
+  \sw{chp}{chp\\\#C15109}\hfill
+  \sw{chpTint}{chp\_tint\\\#FCCDA8}\hfill\hspace{4mm}
+  \sw{tgtDark}{tgt\_dark\\\#1E539E}\hfill
+  \sw{tgt}{tgt\\\#2370CD}\hfill
+  \sw{tgtTint}{tgt\_tint\\\#B8D8F7}
+
+  \vspace{6mm}
+  \sw{ink}{ink\\\#23373B}\hfill
+  \sw{mut}{mut\\\#586669}\hfill
+  \sw{neu}{neu\\\#879395}\hfill
+  \sw{neuTint}{neu\_tint\\\#CFD6D7}\hfill
+  \sw{rule}{rule\\\#C4CCCE}\hfill
+  \begin{tikzpicture}[baseline=0pt]
+    \draw[rule] (0,0) rectangle (1.55,0.62);
+    \node[anchor=north west, inner sep=0pt, font=\scriptsize, text=ink, align=left] at (0,-0.08) {\strut bg\\\#FAFAFA};
+  \end{tikzpicture}
+
+  \vspace{6mm}
+  {\scriptsize\color{mut}chp\_ramp = seq}\hspace{2mm}\ramp{chpR}{6}\hfill
+  {\scriptsize\color{mut}tgt\_ramp}\hspace{2mm}\ramp{tgtR}{6}
+
+  \vspace{3mm}
+  {\scriptsize\color{mut}seq\_ink}\hspace{2mm}\ramp{seqInk}{6}\hfill
+  {\scriptsize\color{mut}div}\hspace{2mm}\ramp{div}{8}
+\end{frame}
+
+% ---------------------------------------------------------------- (c) forest plot
+\begin{frame}{Effect on two outcomes, by SES}
+  \fig{palette-test-figs/forest.pdf}
+\end{frame}
+
+\section{Malaria campaign}
+
+% ---------------------------------------------------------------- (d) ladder
+\begin{frame}{Price and dwelling mix per district}
+  \fig{palette-test-figs/ladder.pdf}
+\end{frame}
+
+% ---------------------------------------------------------------- (e) grids
+\begin{frame}{Sequential and diverging scales on a map-like grid}
+  \fig{palette-test-figs/grids.pdf}
+\end{frame}
+
+\section{Bebbo}
+
+% ---------------------------------------------------------------- (f) text
+\begin{frame}{Text in the two meanings}
+  Ads reach the \chp{connected, high-SES} respondents cheaply; the
+  \tgt{target, low-SES} respondents cost more per survey.
+
+  \medskip
+  \alert{An alerted phrase} uses the same orange as the data and the progress bar.
+  Body text stays ink; \mut{sources and the word ``schematic'' are muted.}
+
+  \medskip
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Block}Ink title, ink body.\end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{alertblock}{Alert block}Title in chp.\end{alertblock}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{exampleblock}{Example block}Title in ink, not green.\end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \medskip
+  {\footnotesize\color{mut} Stock Metropolis orange as text, for comparison:
+  {\color{mLightBrown} mLightBrown \#EB811B is 2.6:1 on the background};
+  {\color{chp} chp \#C15109 is 4.5:1}.}
+\end{frame}
+
+\begin{frame}[standout]
+  Questions?
+\end{frame}
+\end{document}

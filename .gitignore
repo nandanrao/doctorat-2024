@@ -5,3 +5,15 @@ defense/viz-brainstorm/gen/preview/
 defense/**/*.csv
 defense/**/*.dta
 defense/**/*.zip
+# defense: LaTeX / Python build artefacts
+defense/**/*.aux
+defense/**/*.log
+defense/**/*.nav
+defense/**/*.snm
+defense/**/*.toc
+defense/**/*.out
+defense/**/*.fls
+defense/**/*.fdb_latexmk
+defense/**/*.xdv
+defense/**/*.vrb
+defense/**/__pycache__/

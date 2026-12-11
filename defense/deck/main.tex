@@ -1,0 +1,393 @@
+% PhD defense deck. Metropolis, 16:9, palette D on warm paper (defense/brand/).
+% Build: make        (figures: make figs; see README.md)
+\documentclass[aspectratio=169]{beamer}
+\usetheme[progressbar=frametitle]{metropolis}
+\usepackage{defense-colors}          % ../brand, via TEXINPUTS in the Makefile
+
+% Typography (trial, to match the Marp version and the brainstorm page):
+% IBM Plex Sans for text, Source Serif 4 for titles. Fonts live in ../marp/fonts.
+\newcommand{\deckfontpath}{../marp/fonts/}
+\setsansfont{IBMPlexSans-400}[Path=\deckfontpath, Extension=.ttf, Ligatures=TeX,
+  BoldFont=IBMPlexSans-600, ItalicFont=IBMPlexSans-400i, FontFace={l}{n}{IBMPlexSans-300}]
+\newfontfamily\titlefont{SourceSerif4-600}[Path=\deckfontpath, Extension=.ttf, Ligatures=TeX]
+\setbeamerfont{frametitle}{family=\titlefont}
+\setbeamerfont{title}{family=\titlefont}
+\setbeamerfont{section title}{family=\titlefont}
+\setbeamerfont{standout}{family=\titlefont}
+\usepackage{booktabs,amsmath}
+\usepackage{regtables}       % house regression tables (./regtables.sty)
+\usepackage{graphicx}
+
+\title{Representativity and Ecological Validity in Online Studies}
+\subtitle{PhD defense}
+\author{Nandan Rao}
+\institute{Universitat Aut\`onoma de Barcelona $\cdot$ Advisor: Caterina Calsamiglia}
+\date{}
+
+% ---------------------------------------------------------------- house macros
+% A figure fills the content area below the frame title (398 x 190 pt), keeping aspect.
+\newcommand{\fig}[1]{\centering\includegraphics[width=\textwidth,height=186pt,keepaspectratio]{#1}}
+% Colour carries two meanings only: \hi = platform / high SES (chp), \lo = target / low SES (tgt).
+\newcommand{\hi}[1]{\textcolor{chp}{#1}}
+\newcommand{\lo}[1]{\textcolor{tgt}{#1}}
+% Tables: standard errors and sub-labels in grey, significance stars, a note line underneath.
+\newcommand{\se}[1]{{\footnotesize\textcolor{mut}{#1}}}
+\newcommand{\sym}[1]{\rlap{$^{#1}$}}
+\newcommand{\tabnote}[1]{\par\vspace{4pt}\parbox{\textwidth}{\scriptsize\color{mut}\raggedright #1}}
+
+% Work-in-progress markers. Set \draftfalse to hide both before the defense.
+\newif\ifdraft \drafttrue
+\newcommand{\todo}[1]{\ifdraft{\color{chp}[#1]}\fi}
+% Corner tag on each frame: "stopgap" = recoloured brainstorm SVG, not yet redrawn at slide size.
+\newcommand{\status}[1]{\ifdraft\only<1>{\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south east,font=\tiny,text=mut,inner sep=3pt] at ([xshift=-14mm]current page.south east) {#1};\end{tikzpicture}}\fi}
+\usepackage{tikz}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Outline}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% ======================================================================
+\section[Opening]{Opening}
+% --- opening hook: undecided (../README.md §2; options O0-A/B/C in the brainstorm)
+\begin{frame}{\todo{Opening hook}}
+\end{frame}
+
+% --- slide 1 · SLIDES.md §1
+\begin{frame}{What external validity means here}
+  \fig{figs/s01-what-external-validity-means-here}
+\end{frame}
+% --- slide 2 · SLIDES.md §2
+\begin{frame}{The Harrison–List ladder}
+  \fig{figs/s02-the-harrison-list-ladder}
+\end{frame}
+% --- slide 3 · SLIDES.md §3
+\begin{frame}{Zoom into ``natural''}
+  \only<1>{\fig{figs/s03-zoom-into-natural-a}}%
+  \only<2>{\fig{figs/s03-zoom-into-natural-b}}%
+  \only<3>{\fig{figs/s03-zoom-into-natural-c}}
+\end{frame}
+
+% ======================================================================
+\section[Ch1]{Survey sampling with ads}
+% --- slide 4 · SLIDES.md §4
+\begin{frame}{Two textbook problems}
+  \centering
+  {\color{mut}\small variance of the stratified mean}\\[2pt]
+  $\displaystyle V[\bar y] \;=\; \sum_h \frac{W_h^2\,\sigma_h^2}{n_h}$
+  \vspace{8pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}\centering
+      \textbf{Neyman (1934)}\\[-1pt]{\small\color{mut}every respondent costs the same}
+      \[ \min_{n}\ \sum_h \frac{W_h^2\sigma_h^2}{n_h} \quad\text{s.t.}\quad \sum_h n_h = n \]
+      \[ \Longrightarrow\quad n_h \propto W_h\,\sigma_h \vphantom{\frac{W_h}{\sqrt{p_h}}} \]
+    \end{column}
+    \begin{column}{0.47\textwidth}\centering
+      \textbf{With a budget (Cochran 1977)}\\[-1pt]{\small\color{mut}respondents cost different amounts}
+      \[ \min_{n}\ \sum_h \frac{W_h^2\sigma_h^2}{n_h} \quad\text{s.t.}\quad \sum_h \hi{p_h}\, n_h \le B \]
+      \[ \Longrightarrow\quad n_h \propto \frac{W_h\,\sigma_h}{\sqrt{\hi{p_h}}} \]
+    \end{column}
+  \end{columns}
+  \vfill
+  {\scriptsize\color{mut} $W_h$ population share \quad $\sigma_h$ outcome spread in stratum $h$ \quad \hi{$p_h$} price per respondent, set by the platform}
+\end{frame}
+% --- slide 5 · SLIDES.md §5
+\begin{frame}{Toy example}
+  \only<1>{\fig{figs/s05-toy-example-a}}%
+  \only<2>{\fig{figs/s05-toy-example-b}}
+\end{frame}
+% --- slide 6 · SLIDES.md §6
+\begin{frame}{Price as a posterior}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      {\small\color{mut} people per dollar in stratum $h$}\\
+      $\lambda_h \sim \mathrm{Gamma}(\kappa,\beta)$\\[6pt]
+      {\small\color{mut} respondents after spending $B_h$}\\
+      $n_h \sim \mathrm{Poisson}(\lambda_h B_h)$\\[6pt]
+      {\small\color{mut} posterior estimate of the price}
+      \[ \hi{\hat p_h} = \frac{B_h+\beta}{n_h+\kappa} \]
+      {\small dollars spent over people found, plus a small prior ({\color{mut}$\kappa=\tfrac12$, $\beta=\$1$})}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \includegraphics[width=\linewidth]{figs/s06-price-as-a-posterior}
+    \end{column}
+  \end{columns}
+\end{frame}
+% --- slide 7 · SLIDES.md §7
+\begin{frame}{The loop, every 2 hours}
+  \fig{figs/s07-the-loop-every-2-hours}
+\end{frame}
+% --- slide 8 · SLIDES.md §8
+\begin{frame}{US design: 72 cells, real prices}
+  \fig{figs/s08-us-design-72-cells-real-prices}
+\end{frame}
+% --- slide 9 · SLIDES.md §9
+\begin{frame}{How close did we get?}
+  \fig{figs/s09-how-close-did-we-get}
+\end{frame}
+% --- slide 10 · SLIDES.md §10
+\begin{frame}{MAD falls as we recruit}
+  \fig{figs/s10-mad-falls-as-we-recruit}
+\end{frame}
+% --- slide 11 · SLIDES.md §11
+\begin{frame}{Meta vs Prolific vs LLM twins}
+  \fig{figs/s11-meta-vs-prolific-vs-llm-twins}
+\end{frame}
+% --- slide 12 · SLIDES.md §12
+\begin{frame}{By domain}
+  \fig{figs/s12-by-domain}
+\end{frame}
+% --- slide 13 · SLIDES.md §13
+\begin{frame}{What a respondent costs, 44 studies}
+  \fig{figs/s13-what-a-respondent-costs-44-studies}
+\end{frame}
+% --- slide 14 · SLIDES.md §14
+\begin{frame}{Future work}
+  \begin{itemize}
+    \item Learn the stratification variables live, instead of fixing them up front
+    \item \todo{two more lines}
+  \end{itemize}
+\end{frame}
+
+% ======================================================================
+\section[Ch2]{Malaria: a Facebook campaign}
+% --- slide 15 · SLIDES.md §15
+\begin{frame}{Two designs, back to the ladder}
+  \fig{figs/s15-two-designs-back-to-the-ladder}
+\end{frame}
+% --- slide 16 · SLIDES.md §16
+\begin{frame}{Campaign evaluation: three clicks}
+  \only<1>{\fig{figs/s16-campaign-evaluation-three-clicks-a}}%
+  \only<2>{\fig{figs/s16-campaign-evaluation-three-clicks-b}}%
+  \only<3>{\fig{figs/s16-campaign-evaluation-three-clicks-c}}
+\end{frame}
+% --- slide 17 · SLIDES.md §17
+\begin{frame}{Feed experiment: same circles, 1,542 people}
+  \fig{figs/s17-feed-experiment-same-circles-1-542-peopl}
+\end{frame}
+% --- slide 18 · SLIDES.md §18
+\begin{frame}{(optional) Both side by side}
+  \fig{figs/s18-optional-both-side-by-side}
+\end{frame}
+% --- slide 19 · SLIDES.md §19
+\begin{frame}{The survey and where we ran it}
+  \fig{figs/s19-the-survey-and-where-we-ran-it}
+\end{frame}
+% --- slide 20 · SLIDES.md §20
+\begin{frame}{Dwelling type as a risk proxy}
+  \fig{figs/s20-dwelling-type-as-a-risk-proxy}
+\end{frame}
+% --- slide 21 · SLIDES.md §21
+\begin{frame}{How we stratified}
+  \fig{figs/s21-how-we-stratified}
+\end{frame}
+% --- slide 22 · SLIDES.md §22
+\begin{frame}{Price and dwelling mix per district}
+  \fig{figs/s22-price-and-dwelling-mix-per-district}
+\end{frame}
+% --- slide 23 · SLIDES.md §23
+\begin{frame}{Did the boost work?}
+  \fig{figs/s23-did-the-boost-work}
+\end{frame}
+% --- slide 24 · SLIDES.md §24
+\begin{frame}{The waves, against the ads}
+  \fig{figs/s24-the-waves-against-the-ads}
+\end{frame}
+% --- slide 25 · SLIDES.md §25
+\begin{frame}{The model}
+  \centering
+  {\Large\[ y_{idz} \;=\; \alpha \;+\; \beta\, T_{dz} \;+\; \theta_z \;+\; \varepsilon_{idz} \]}
+  \medskip
+  \begin{tabular}{@{}r@{\quad}l@{}}
+    $\beta$             & ITT: the district's assignment, not seeing an ad \\
+    $T_{dz}$            & 1 if district $d$ is one of the 39 treated (of 79) \\
+    $\theta_z$          & state fixed effects (3 states) \\
+    $\varepsilon_{idz}$ & clustered by district (79 clusters) \\
+    \addlinespace[6pt]
+    \textcolor{mut}{Estimator} & OLS; linear probability for 0/1 outcomes \\
+    \textcolor{mut}{SES split} & \hi{High} / \lo{Low}: median split of a PCA index (post hoc) \\
+    \textcolor{mut}{Testing}   & FDR (Benjamini--Hochberg) across outcomes \\
+  \end{tabular}
+\end{frame}
+% --- slide 26 · SLIDES.md §26
+\begin{frame}{Survey outcomes}
+  \fig{figs/s26-survey-outcomes}
+\end{frame}
+% --- slide 27 · SLIDES.md §27
+\begin{frame}{Survey outcomes: the table}
+  \begin{regtable}{l ccccc}
+    \rthead{\h{Outcome} & \h{All} & \h{\hi{High SES}} & \h{\lo{Low SES}} & \h{T × High SES} & \h{Control mean}}
+    \rtsection{6}{During the campaign · panel (Sep 2020 – Jan 2021)}
+    \outcome{Bednet use}{share of HH members} & \est{0.025}{}{(0.017)} & \sig{0.067}{***}{(0.024)} & \est{−0.016}{}{(0.019)} & \sig{+0.084}{}{$p_\text{FDR}$ = 0.006} & \ctl{0.661}{N = 3,900} \\ \rtgap
+    \outcome{Fever}{any HH member} & \est{0.007}{}{(0.017)} & \est{0.003}{}{(0.020)} & \est{0.011}{}{(0.022)} & \est{−0.006}{}{$p_\text{FDR}$ = 0.820} & \ctl{0.202}{N = 5,158} \\
+    \rtsectionrule{6}{After the campaign · cross-section (Jan – Mar 2021)}
+    \outcome{Malaria}{share of HH members} & \est{−0.002}{}{(0.003)} & \sig{−0.009}{**}{(0.004)} & \est{0.005}{}{(0.005)} & \sig{−0.014}{}{$p_\text{FDR}$ = 0.022} & \ctl{0.016}{N = 3,052} \\ \rtgap
+    \outcome{Net retreated}{any bednet} & \est{0.051}{*}{(0.027)} & \sig{0.082}{**}{(0.036)} & \est{0.021}{}{(0.035)} & \est{+0.062}{}{$p_\text{FDR}$ = 0.249} & \ctl{0.409}{N = 2,017}
+  \end{regtable}
+
+  \tabnote{ITT · OLS · state FE · SE by district · SES: PCA median split · FDR over 12 tests · * $p<.1$, ** $p<.05$, *** $p<.01$}
+\end{frame}
+% --- slide 28 · SLIDES.md §28
+\begin{frame}{Clinic records: event study}
+  \fig{figs/s28-clinic-records-event-study}
+\end{frame}
+% --- slide 29 · SLIDES.md §29
+\begin{frame}{Clinic records: the DiD table}
+  \centering\footnotesize\setlength{\tabcolsep}{5pt}
+  {\small\textcolor{mut}{Malaria cases per million per month, T $\times$ Post}}\par\medskip
+  \begin{tabular}{@{}l rrr@{}}
+    \toprule
+    Specification & All facilities & Urban & Rural \\
+    \midrule
+    Subdistrict + month FE        & $-$3.28 & $-$6.10\sym{*}  & $+$0.99 \\
+                                  & \se{(6.34)} & \se{(3.41)} & \se{(6.02)} \\
+    + district controls $\times$ Post    & $-$5.80 & $-$6.96\sym{**} & $-$1.47 \\
+                                  & \se{(6.23)} & \se{(2.92)} & \se{(6.37)} \\
+    + subdistrict controls $\times$ Post & $-$4.88 & $-$6.21\sym{**} & $-$2.24 \\
+                                  & \se{(5.31)} & \se{(2.86)} & \se{(5.79)} \\
+    \midrule
+    Baseline mean      & 35.0  & 18.8 \se{($-$33\%)} & 27.8 \\
+    Subdistrict-months & 1,499 & 791  & 1,338 \\
+    \bottomrule
+  \end{tabular}
+
+  \tabnote{HMIS, Apr 2020 -- May 2021, Post = Sep 2020 on. 119 subdistricts with $\geq$50\% of population inside the study circles.
+  State FE $\times$ Post in all. SE clustered by district. * $p<0.1$, ** $p<0.05$.}
+\end{frame}
+% --- slide 30 · SLIDES.md §30
+\begin{frame}{Ad recall}
+  \fig{figs/s30-ad-recall}
+\end{frame}
+% --- slide 31 · SLIDES.md §31
+\begin{frame}{Ad recall: the table}
+  \centering{\small\color{mut}Recalls seeing a Malaria No More ad on Facebook (endline, Dec 15 – Jan 31)}\par\medskip
+  \begin{regtable}{l cccc}
+    \rthead{ & \h{All} & \h{\hi{High SES}} & \h{\lo{Low SES}} & \h{T × High SES}}
+    \outcome{Treated}{district shown the campaign} & \sig{+0.030}{**}{(0.014)} & \sig{+0.047}{**}{(0.022)} & \est{+0.010}{}{(0.021)} & \est{+0.039}{}{$p$ = 0.253} \\ \rtgap
+    \lab{Control mean} & \one{0.114} & \one{0.111} & \one{0.117} & \\ \rtgap
+    \lab{N} & \one{1,492} & \one{744} & \one{748} &
+  \end{regtable}
+
+  \tabnote{ITT · OLS (LPM) · state FE · SE clustered by district. Logit (full sample): marginal effect 0.030**.
+  +3.0 pp on 11.4\% = +26\%. ** $p<0.05$.}
+\end{frame}
+% --- slide 32 · SLIDES.md §32
+\begin{frame}{Feed experiment: what it is for}
+  \fig{figs/s32-feed-experiment-what-it-is-for}
+\end{frame}
+% --- slide 33 · SLIDES.md §33
+\begin{frame}{Feed experiment: timeline}
+  \only<1>{\fig{figs/s33-feed-experiment-timeline-a}}%
+  \only<2>{\fig{figs/s33-feed-experiment-timeline-b}}%
+  \only<3>{\fig{figs/s33-feed-experiment-timeline-c}}
+\end{frame}
+% --- slide 34 · SLIDES.md §34
+\begin{frame}{Feed experiment: results}
+  \fig{figs/s34-feed-experiment-results}
+\end{frame}
+% --- slide 35 · SLIDES.md §35
+\begin{frame}{Feed experiment: the table}
+  \centering\footnotesize\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}l rrr r r@{}}
+    \toprule
+    Bednet use & All & \hi{High SES} & \lo{Low SES} & T $\times$ High & Control mean \\
+    \midrule
+    Campaign evaluation \se{(reference)} & 0.025 & 0.067\sym{***} & $-$0.016 & $+$0.084 & 0.661 \\
+    \se{HH share, during}  & \se{(0.017)} & \se{(0.024)} & \se{(0.019)} & \se{$p_\text{FDR}$ = 0.006} & \se{N = 3,900} \\
+    \addlinespace[6pt]
+    Feed experiment & 0.069\sym{**} & 0.074\sym{*} & 0.077\sym{**} & $-$0.006 & 0.654 \\
+    \se{own use, HH owns a net} & \se{(0.029)} & \se{(0.043)} & \se{(0.038)} & \se{$p$ = 0.911} & \se{N = 1,043} \\
+    \bottomrule
+  \end{tabular}
+
+  \tabnote{Campaign row: Table B.10 (ITT, state FE, SE clustered by district; FDR $p$). Feed row: Table B.13
+  (individual + district treatment; robust SE; conventional $p$). * $p<0.1$, ** $p<0.05$, *** $p<0.01$.}
+\end{frame}
+% --- slide 36 · SLIDES.md §36
+\begin{frame}{Cost-effectiveness vs malaria interventions}
+  \fig{figs/s36-cost-effectiveness-vs-malaria-interventi}
+\end{frame}
+% --- slide 37 · SLIDES.md §37
+\begin{frame}{Cost-effectiveness vs other campaigns}
+  \fig{figs/s37-cost-effectiveness-vs-other-campaigns}
+\end{frame}
+
+% ======================================================================
+\section[Ch3]{Bebbo: a parenting app}
+% --- slide 38 · SLIDES.md §38
+\begin{frame}{The encouragement design}
+  \fig{figs/s38-the-encouragement-design}
+\end{frame}
+% --- slide 39 · SLIDES.md §39
+\begin{frame}{Who used the app}
+  \fig{figs/s39-who-used-the-app}
+\end{frame}
+% --- slide 40 · SLIDES.md §40
+\begin{frame}{The model}
+  \[
+    y_i - y^{b}_i \;=\; \gamma_1 + \beta\,T_i + \gamma_2 X_i + \varepsilon_i
+  \]
+  {\small
+  \begin{tabular}{@{}r@{\hspace{10pt}}l@{}}
+    $\beta$ & ITT: the effect of the \emph{invitation} (assignment, not use) \\
+    $T_i$ & invited to Bebbo; control got a link to a parenting website \\
+    $y_i - y^b_i$ & endline (4--9 weeks later) minus baseline, same person; 8 outcomes \\
+    $X_i$ & 8 baseline demographics\textsuperscript{*} + country \\
+    \addlinespace
+    Inference & classical SEs; FDR across the 8 outcomes (Benjamini--Hochberg) \\
+    Sample & Serbia + Bulgaria pooled; $N \approx 1{,}900$--$2{,}000$ (${\approx}\,700$ for 0--2-only outcomes) \\
+    TOT & 2SLS: ``used the app'' instrumented by $T_i$; first stage 0.29 \\
+  \end{tabular}}
+  \tabnote{* Child-age control dropped for vaccine knowledge and breastfed (asked only of parents of 0--2-year-olds).}
+\end{frame}
+% --- slide 41 · SLIDES.md §41
+\begin{frame}{Results: no detectable effect}
+  \fig{figs/s41-results-no-detectable-effect}
+\end{frame}
+% --- slide 42 · SLIDES.md §42
+\begin{frame}{Sanity check: the raw data}
+  \only<1>{\fig{figs/s42-sanity-check-the-raw-data-a}}%
+  \only<2>{\fig{figs/s42-sanity-check-the-raw-data-b}}
+\end{frame}
+% --- slide 43 · SLIDES.md §43
+\begin{frame}{The ceiling problem}
+  \fig{figs/s43-the-ceiling-problem}
+\end{frame}
+% --- slide 44 · SLIDES.md §44
+\begin{frame}{Retention: our users vs the wild}
+  \fig{figs/s44-retention-our-users-vs-the-wild}
+\end{frame}
+
+% ======================================================================
+\section[Synthesis]{Synthesis}
+% --- slide 45 · SLIDES.md §45
+\begin{frame}{What the three studies add}
+  \fig{figs/s45-what-the-three-studies-add}
+\end{frame}
+% --- slide 46 · SLIDES.md §46
+\begin{frame}{Future: the feed experiment, replicated}
+  \fig{figs/s46-future-the-feed-experiment-replicated}
+\end{frame}
+% --- lessons for practice (README §6): text slide, three lines
+\begin{frame}{Lessons for practice}
+  \begin{itemize}
+    \item \todo{line 1}
+    \item \todo{line 2}
+    \item \todo{line 3}
+  \end{itemize}
+\end{frame}
+
+% ======================================================================
+\appendix
+\begin{frame}[standout]
+  Thank you
+\end{frame}
+
+\section*{Backup}
+% Backup slides go here (e.g. the sample cap in Ch1: when it binds, price drops out and the answer is Neyman again).
+
+\end{document}
