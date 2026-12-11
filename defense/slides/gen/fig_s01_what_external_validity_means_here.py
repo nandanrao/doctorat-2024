@@ -65,8 +65,8 @@ for x, name, gloss in zip(HX[1:], ['setting', 'stimulus', 'response'],
     f.text(x, LY + 28, gloss, size='tick', color=T.mut, anchor='mid')
 
 # where each branch is studied
-f.text(HX[0], 410, '→ Ch1', size='label', weight='emph', anchor='mid')
+f.text(HX[0], 410, '→ Ch2', size='label', weight='emph', anchor='mid')
 f.line(340, 384, 920, 384, color=T.rule, sw=1.5)
-f.text(630, 410, '→ Ch2, Ch3', size='label', weight='emph', anchor='mid')
+f.text(630, 410, '→ Ch3, Ch4', size='label', weight='emph', anchor='mid')
 
 f.save('s01-what-external-validity-means-here')

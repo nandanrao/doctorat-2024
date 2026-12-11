@@ -1,4 +1,4 @@
-"""Shared map helper for the Ch2 malaria map slides (s16, s17, s18, s19). Not a figure itself.
+"""Shared map helper for the Ch3 malaria map slides (s16, s17, s18, s19). Not a figure itself.
 
 Data (defense/data/derived/, written by defense/derive/mnm_geography.py):
   mnm_circles.csv      399 recruitment circles of 80 districts (lat, lng, rad_km) with each district's arm:

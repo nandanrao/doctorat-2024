@@ -3,7 +3,7 @@ No data. Source: thesis 04-conclusion.tex §Future Research ("Reusable framework
 campaigns"): since the malaria study, the same feed-experiment methodology has been applied to vaccine
 hesitancy in Nigeria, sexual and reproductive health in Kenya, early-childhood nutrition in Indonesia, and
 vaping and smoking among teenagers in the United States. The thesis reports no results for the four, so none
-are shown. India = Ch2, Mar–Apr 2021 (02-malaria/body.tex l. 42)."""
+are shown. India = Ch3, Mar–Apr 2021 (02-malaria/body.tex l. 42)."""
 from house import Fig, T
 
 ROWS = [('India', 'malaria prevention', 'in the thesis'),

@@ -1,8 +1,8 @@
 """Slide 45 · What the three studies add (card s1 · D · The tree, filled in).
 The opening O2 tree (slide 1) cut to three branches, each with its chapter, one claim and its evidence.
-Wording from viz-brainstorm/gen/bookend.py (S1-D, locked). Numbers: Ch1 70 of 72 cells within ±25% of the
-cost-aware optimum (viz-brainstorm/gen/f4opt.py, US production data); Ch2 +7.7 p.p. bednet use for low-SES
-in the feed experiment (02-malaria/body.tex l. 560); Ch3 2.8% = 29 of 1,020 used Bebbo on more than 3 days
+Wording from viz-brainstorm/gen/bookend.py (S1-D, locked). Numbers: Ch2 70 of 72 cells within ±25% of the
+cost-aware optimum (viz-brainstorm/gen/f4opt.py, US production data); Ch3 +7.7 p.p. bednet use for low-SES
+in the feed experiment (02-malaria/body.tex l. 560); Ch4 2.8% = 29 of 1,020 used Bebbo on more than 3 days
 (slide 39; 03-bebbo/body.tex "less than 3%")."""
 import house
 from house import Fig, T
@@ -12,13 +12,13 @@ def wrap(s, px, width, face='Regular'):
     return house.wrap(s, px, width, weight={'Regular': 400, 'Medium': 500}[face] if isinstance(face, str) else face)
 
 
-COLS = [(158, 'Representativity', 'who is in the sample', 'Ch1',
+COLS = [(158, 'Representativity', 'who is in the sample', 'Ch2',
          'It can be a number, optimized under a budget.',
          'MAD falls as we recruit; 70 of 72 cells within ±25% of the optimum.'),
-        (480, 'Ecological validity', 'who is treated, with what', 'Ch2',
+        (480, 'Ecological validity', 'who is treated, with what', 'Ch3',
          'The content and its delivery are separate questions.',
          'Low-SES households: +7.7 pp when we deliver the ads. The campaign as run missed them.'),
-        (802, 'Ecological validity', 'would it be used', 'Ch3',
+        (802, 'Ecological validity', 'would it be used', 'Ch4',
          'Offering an app is not the same as using it.',
          '2.8% kept using Bebbo: no detectable effect, and none could be detected.')]
 CW = 312

@@ -2,7 +2,7 @@
 
 Left: a district's circles carry a broad ad set and, where non-solid respondents fell short, a lookalike ad set.
 Middle: the chatbot's dwelling question. Right: the respondent's answer sets the stratum (non-solid quota 30%,
-solid/semi-solid 70%). Loop: the Ch1 loop (price per respondent in each stratum -> budget moves).
+solid/semi-solid 70%). Loop: the Ch2 loop (price per respondent in each stratum -> budget moves).
 Colour: lookalike and non-solid = the low-SES side (T.tgt); everything else ink/grey.
 
 Source: vlab-research/campaigns/mnm-one-shot-make-strata.ipynb (cross-section recruitment: per-district stratum,
@@ -62,7 +62,7 @@ f.path(f'M{RX + RW / 2:.0f},314 L{RX + RW / 2:.0f},{y} L{LX + LW / 2:.0f},{y}', 
        extra='stroke-dasharray="7 5"')
 f.arrow(LX + LW / 2, y, LX + LW / 2, 320, color=T.ink)
 f.text(480, y - 12, 'price per respondent, per stratum → move budget', size='tick', anchor='mid', extra=f'paint-order="stroke" stroke="{T.bg}" stroke-width="8"')
-f.text(480, y + 34, 'the Ch1 loop', size='label', weight='emph', anchor='mid')
+f.text(480, y + 34, 'the Ch2 loop', size='label', weight='emph', anchor='mid')
 f.text(LX, 447, 'quotas per district, cross-section recruitment', size='floor', color=T.mut)
 f.tag_schematic()
 f.save('s21-how-we-stratified')

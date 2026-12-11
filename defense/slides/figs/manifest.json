@@ -75,6 +75,10 @@
    "data/thesis/ch1_comparison.yaml"
   ]
  },
+ "s14a-campaign-ads": {
+  "script": "gen/fig_s14a_campaign_ads.py",
+  "data": []
+ },
  "s15-two-designs-back-to-the-ladder": {
   "script": "gen/fig_s15_two_designs_back_to_the_ladder.py",
   "data": []
