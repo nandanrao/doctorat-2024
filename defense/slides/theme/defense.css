@@ -200,7 +200,7 @@ table.reg td.lab { color: var(--mut); }
 section.model { justify-content: center; }
 section mjx-container[display="true"] { font-size: var(--fs-h2); margin: 0 0 28px; }
 section.model .lead { text-align: center; color: var(--mut); font-size: var(--fs-body); margin: 0 0 6px; }
-section.model.compact mjx-container[display="true"] { font-size: var(--fs-math); margin: 0 0 36px; }
+section.model.compact mjx-container[display="true"] { font-size: var(--fs-math); margin: 0 0 12px; }
 .terms table { margin: 0 auto; border-collapse: collapse; font-size: var(--fs-body); background: none; }
 .terms thead { display: none; }
 .terms td, .terms th { border: 0; padding: 4px 14px; background: none !important; vertical-align: top; }
@@ -213,3 +213,15 @@ section div.pair .head { font-weight: var(--w-strong); }
 section div.pair .sub { color: var(--mut); font-size: var(--fs-small); padding-bottom: 14px; }
 section div.pair mjx-container[display="true"] { font-size: var(--fs-math); margin: 14px 0 0; }
 section.model .note { text-align: center; margin-top: 36px; }
+
+/* model slides: a one-sentence claim above the maths (serif, centred; <em> = key term in chp) */
+section.model .claim { font-family: var(--serif); font-size: var(--fs-claim); line-height: 1.35; text-align: center;
+  max-width: 900px; margin: 0 auto 48px; }
+section.model .claim em { color: var(--chp); font-style: italic; }
+/* model slides: symbol definitions in the body, under the equation they define */
+section.model .defs { text-align: center; color: var(--mut); font-size: var(--fs-defs); margin: 0 0 8px; }
+/* references pinned to the foot of the slide, clear of the page number */
+section .refs { position: absolute; left: 64px; right: 160px; bottom: 20px; margin: 0;
+  font-size: var(--fs-note); color: var(--mut); line-height: 1.4; }
+section.model.compact div.pair { margin-top: 0; }
+section.model.compact .defs { margin-bottom: 4px; }
