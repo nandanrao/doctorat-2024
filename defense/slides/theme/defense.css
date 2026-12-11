@@ -215,9 +215,9 @@ section div.pair mjx-container[display="true"] { font-size: var(--fs-math); marg
 section.model .note { text-align: center; margin-top: 36px; }
 
 /* model slides: a one-sentence claim above the maths (serif, centred; <em> = key term in chp) */
-section.model .claim { font-family: var(--serif); font-size: var(--fs-claim); line-height: 1.35; text-align: center;
+section .claim { font-family: var(--serif); font-size: var(--fs-claim); line-height: 1.35; text-align: center;
   max-width: 900px; margin: 0 auto 48px; }
-section.model .claim em { color: var(--chp); font-style: italic; }
+section .claim em { color: var(--chp); font-style: italic; }
 /* model slides: symbol definitions in the body, under the equation they define */
 section.model .defs { text-align: center; color: var(--mut); font-size: var(--fs-defs); margin: 0 0 8px; }
 /* references pinned to the foot of the slide, clear of the page number */
@@ -232,3 +232,20 @@ section ul.pts li { position: relative; padding-left: 26px; margin: 0 0 12px; li
 section ul.pts li::before { content: ''; position: absolute; left: 2px; top: 0.5em; width: 9px; height: 9px;
   border-radius: 50%; background: var(--chp); }
 section div.cols ul.pts { font-size: var(--fs-defs); }
+
+/* a row of headline numbers: <div class="stats"><div><b>4.1 M</b><span>cases</span></div>...</div>
+   .stats.small for a secondary row (body-size numbers) */
+section div.stats { display: flex; justify-content: space-between; gap: 32px; margin: 0 0 40px; }
+section div.stats > div { flex: 1 1 0; border-top: 2px solid var(--ink); padding-top: 14px; }
+section div.stats b { display: block; font-family: var(--serif); font-weight: var(--w-strong); font-size: var(--fs-h2);
+  line-height: 1.1; }
+section div.stats span { display: block; color: var(--mut); font-size: var(--fs-small); line-height: 1.35; margin-top: 6px; }
+section div.stats.small { gap: 24px; margin-bottom: 12px; }
+section div.stats.small > div { border-top: 1px solid var(--rule); padding-top: 10px; }
+section div.stats.small b { font-size: var(--fs-body); }
+section div.stats .hi { color: var(--chp); }
+section div.cols .claim { text-align: left; margin: 32px 0 0; }
+/* text slides: a lead sentence and a small muted label */
+section.text p.lead { font-size: var(--fs-body); line-height: 1.4; max-width: 1000px; margin: 0 0 36px; }
+section.text p.sub { color: var(--mut); font-size: var(--fs-small); margin: 0 0 10px; }
+section.text div.cols p.lead { color: var(--mut); font-size: var(--fs-body); margin: 0 0 20px; }
