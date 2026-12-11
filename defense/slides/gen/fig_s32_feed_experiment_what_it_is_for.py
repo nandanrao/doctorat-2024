@@ -6,7 +6,7 @@
 3 Malaria No More's ad in the same person's feed, treated half only (assets/s32-mnm-phone.jpg, cropped from thesis
   figures/mnm-phone-edited.jpg: "Malaria No More India · Sponsored")
 4 our chatbot again, follow-up two weeks later (assets/s32-chat-followup.png: payment.gif frame 106)
-Between 2 and 3 the only thing that crosses: an anonymous list of the treated half.
+Between 2 and 3 the only thing that crosses: a list-based Custom Audience of the treated half.
 Page chips under each screen: ours (ink) vs MNM's (T.chp, the platform/campaign side).
 Content: thesis ch2 body.tex §Individual-level Feed Experiment (l. 42, 527-536): randomized respondents of our
 survey chatbot; Meta Custom Audience -> MNM remarketing campaign on Facebook and Instagram, two weeks; follow-up
@@ -56,14 +56,14 @@ for i in range(3):
     x1 = xs[i + 1][0] - 8
     f.arrow(x0, CY, x1, CY, color=T.ink, sw=2.5)
 
-# the anonymous list, on the arrow from 2 to 3
+# the list-based custom audience, on the arrow from 2 to 3
 mx = (xs[1][0] + xs[1][1] + xs[2][0]) / 2
 CW, CH = 52, 48
 f.rect(mx - CW / 2, CY - CH / 2, CW, CH, fill=T.bg, stroke=T.ink, sw=2, rx=5)
 for k in range(3):
     f.line(mx - CW / 2 + 10, CY - 12 + k * 12, mx + CW / 2 - 10, CY - 12 + k * 12, color=T.neu, sw=2.5)
-f.text(mx, CY + CH / 2 + 24, 'anonymous', size='tick', anchor='mid')
-f.text(mx, CY + CH / 2 + 46, 'list', size='tick', anchor='mid')
+f.text(mx, CY + CH / 2 + 24, 'list-based', size='tick', anchor='mid')
+f.text(mx, CY + CH / 2 + 46, 'custom audience', size='tick', anchor='mid')
 f.text(mx, CY - CH / 2 - 34, 'treated', size='tick', color=T.mut, anchor='mid')
 f.text(mx, CY - CH / 2 - 12, 'half only', size='tick', color=T.mut, anchor='mid')
 
