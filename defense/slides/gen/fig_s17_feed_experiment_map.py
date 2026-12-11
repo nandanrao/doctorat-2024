@@ -106,6 +106,6 @@ if __name__ == '__main__':
     f.text(TX, 256, 'Randomized person', size='label', weight='emph')
     f.text(TX, 290, 'by person, inside', size='label', weight='emph')
     f.text(TX, 324, 'the same circles.', size='label', weight='emph')
-    for i, s in enumerate(('one dot = one person', 'positions schematic', 'boundaries illustrative')):
+    for i, s in enumerate(('one dot = one person', 'positions schematic')):
         f.text(TX, 397 + 25 * i, s, size='floor', color=T.mut, italic=True)
     f.save('s17-feed-experiment-same-circles-1-542-peopl')

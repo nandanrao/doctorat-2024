@@ -53,6 +53,6 @@ f.text(490, 385, house.fmt(FS['total']), size='big', weight='emph')
 f.text(590, 385, 'people', size='tick', color=T.mut)
 f.text(490, 422, 'We chose who saw the ads.', size='label', weight='emph')
 
-f.text(950, 452, 'dot positions schematic · boundaries illustrative', size='floor', color=T.mut, italic=True,
+f.text(950, 452, 'dot positions schematic', size='floor', color=T.mut, italic=True,
        anchor='end')
 f.save('s18-optional-both-side-by-side')

@@ -44,7 +44,7 @@ def base(f, P, cid, wash):
     f.path(M.path(study, P), stroke=T.ink, sw=1.5)
 
 
-def note(f, s='boundaries illustrative · circles to scale'):
+def note(f, s='circles to scale'):
     f.text(TX, 447, s, size='floor', color=T.mut, italic=True)
 
 
@@ -65,7 +65,6 @@ def frame_a():
     f.text(TX, 240, f"{CD['states']['value']} states", size='tick', color=T.mut)
     f.text(TX, 270, f"{CD['start']:%b %Y} – {CD['end']:%b %Y}", size='tick', color=T.mut)
     f.text(TX, 300, f"{CD['impressions_per_user']['value']} impressions per person", size='tick', color=T.mut)
-    note(f, 'boundaries illustrative')
     f.save('s16-campaign-evaluation-three-clicks-a')
 
 
