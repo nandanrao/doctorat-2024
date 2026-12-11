@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 PROJ = '/home/nandan/Documents/vlab-research/projects/bebbo'
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pre_post_means.csv')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'bebbo', 'pre_post_means.csv')  # data/ = Dropbox symlink, see DATA.md
 
 key = pd.read_csv(f'{PROJ}/data/raw/Bebbo Evaluation Survey - Serbia - English Analysis notes.xlsx - Baseline.csv')
 key.loc[key.variable == 'past_24h_play', 'Correct'] = 'Yes'

@@ -49,6 +49,8 @@ This folder holds everything decided so far for Nandan Rao's PhD defense on **ex
 
 ## 5. Data and reproducibility
 
+**`data/` is a symlink into Dropbox and is not in git** (the repo is public). Setup and rules: [`DATA.md`](DATA.md). Scripts that write into it live in `derive/`.
+
 | Data | Location | Notes |
 |---|---|---|
 | US study per-cell prices, optimizer history, spend | `~/Documents/survey-sampling-with-ads/us-production/` (code), data via symlink to Dropbox `Sampling Optimization (2)/US Survey/analysis/data/production/` | Pulled read-only from the production DB. Never commit data. |

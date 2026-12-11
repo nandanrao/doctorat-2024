@@ -162,6 +162,6 @@ for nm in SAMPLES:
                 if not ok: bad += 1; print('MISMATCH', g_, file=sys.stderr)
                 elif nm == 'Pooled': print('ok', g_, file=sys.stderr)
 print(f'{bad} mismatches vs thesis tables', file=sys.stderr)
-res.to_csv(os.path.join(HERE, 'itt_tot.csv'), index=False, float_format='%.5f')
+res.to_csv(os.path.join(HERE, '..', '..', 'data', 'bebbo', 'itt_tot.csv'), index=False, float_format='%.5f')
 pd.set_option('display.width', 250)
 print(res[res['sample'] == 'Pooled'][['outcome', 'model', 'est', 'se', 'lo95', 'hi95', 'p_raw', 'p_bh', 'n', 'control_mean_endline', 'sd_change', 'est_sdchg', 'lo95_sdchg', 'hi95_sdchg', 'mde80_sdchg', 'first_stage']].to_string())

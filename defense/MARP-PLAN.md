@@ -31,9 +31,14 @@ rules. Stage only `defense/` paths: the thesis tree has unrelated uncommitted wo
 3. **Font floor: 12 px on the 1280×720 slide, as a starting point.** Raise it where something reads too small.
 4. **Breathing room over big type,** especially for tables and the table-like charts.
 5. **Every style decision lives in one place,** and the build refuses output that breaks the rules.
-6. **Figures read data only from `defense/data/`.**
-   - External sources get derive scripts that write small aggregates into `defense/data/`.
-   - Numbers quoted from the thesis become data files with their source, not literals in scripts.
+6. **Figures read data only from `defense/data/`, which is a symlink into Dropbox** (decided 2026-12-11;
+   see `defense/DATA.md`).
+   - The repo is **public** (github.com/nandanrao/doctorat-2024). `defense/data` is gitignored, and git never
+     follows the link, so no data can be committed by accident. A clone without the link has no data.
+   - External sources get derive scripts. The **scripts live in git** (`defense/derive/`) and write small
+     aggregates **into `defense/data/` (Dropbox)**.
+   - Numbers quoted from the thesis become YAML files in `defense/data/thesis/` (Dropbox too), each with its
+     source, not literals in scripts.
 7. **Colour carries two meanings only:**
    - `chp` (terracotta) = platform / connected / high SES / price.
    - `tgt` (slate) = target / low SES.
@@ -45,16 +50,11 @@ rules. Stage only `defense/` paths: the thesis tree has unrelated uncommitted wo
    - "Benjamini–Hochberg" is named once, in a model line.
    - No dual axes. Anything not drawn from data is tagged "schematic".
 
-**Decision still open; ask the user before Phase 3 step 3.4:** `.gitignore` has
-`defense/**/*.csv` with the comment "data stays local / Dropbox". Committing derived aggregates
-contradicts that. The options:
-- **(a)** un-ignore only `defense/data/derived/**` (small, aggregate, non-identifying files);
-- **(b)** keep CSVs local and commit only YAML/JSON;
-- **(c)** keep everything local.
-
-Default until answered: **(a) is proposed, nothing is committed until confirmed.** The YAML
-thesis numbers (`data/thesis/*.yaml`) are not CSVs and can be committed regardless.
-**Never commit individual-level data** (survey responses, `individual-for-balance.csv`).
+**Data commit policy: decided.** Nothing under `defense/data/` is ever committed. It is a Dropbox
+folder (`~/Dropbox/Research/doctorat-defense/data`) linked into the repo. Git holds only code (derive
+scripts, generators) and rendered output (figure SVGs, the PDF). Before committing rendered output, make
+sure it shows nothing beyond what the slide shows: aggregates, no identifiers. **Never commit
+individual-level data**, and never copy a file from `data/` into the tracked tree.
 
 ---
 
@@ -64,11 +64,14 @@ thesis numbers (`data/thesis/*.yaml`) are not CSVs and can be committed regardle
 defense/
   brand/                      unchanged role: tokens.py (+ fonts, sizes), check.py, build_palettes.py
   data/
+  data/ -> ~/Dropbox/Research/doctorat-defense/data      SYMLINK, gitignored (DATA.md: setup)
     README.md                 inventory: every file, its source, status, which slides use it
-    thesis/*.yaml             numbers quoted from the thesis / cited papers (committed)
-    derived/*.csv             aggregates written by derive scripts (see open decision above)
-    derive/*.py               one script per external source; reads outside the repo, writes data/derived/
-    mad/, bebbo/              existing; fold into derived/ (+ derive scripts) in Phase 3
+    thesis/*.yaml             numbers quoted from the thesis / cited papers
+    derived/*.csv|json        aggregates written by derive scripts
+    mad/, bebbo/, malaria/    existing; fold into derived/ in Phase 3
+  derive/                     IN GIT: one script per external source; reads outside the repo, writes data/
+    bebbo/                    pre_post_means.py, itt_tot.py (already moved here)
+  DATA.md                     IN GIT: what data/ is, how to set up the link on a new machine
   slides/
     slides.md                 SOURCE of the deck (Marp markdown) — the only file edited for content
     theme/defense.css         the only stylesheet (hand-written, uses only var(--…) tokens)
@@ -255,14 +258,14 @@ commit of the source repo if any, row count, date).
 | `derive/vlab_ad_cost.py` | `~/Documents/vlab-research/vlab.digital/scripts/data/ad-cost.json` (percentiles only, 44 studies; "never present as a price") | `vlab_ad_cost.json` | 13 |
 | `derive/mnm_geography.py` | `~/Documents/vlab-research/campaigns/output/cities.csv`, `individual-for-balance.csv` (**individual-level: aggregate to district arm only**), the Esri `Demographics_of_India.shp` via ogr2ogr | `mnm_circles.csv` (lat, lng, radius, district, arm, lookalike flag), `mnm_states.geojson` (simplified, 3 states + India outline) | 16–19, 22 |
 | `derive/mnm_districts.py` | `~/Documents/malaria-no-more/analysis/analysis/data/raw/ma.csv`, `final/responses/malaria-no-more.csv`, `raw/final-clusters.csv` (**individual-level: write per-district/per-month aggregates only**) | `mnm_district_price_mix.csv`, `mnm_kutcha_by_district_month.csv` (replaces `data/malaria/s23_kutcha_by_district.csv`), `mnm_wave_dates.csv` | 22, 23, 24 |
-| `derive/bebbo.py` | (already in repo: `data/bebbo/*.py` + CSVs) | move under derived/, keep scripts | 41–43 |
+| `derive/bebbo/` | already there: `pre_post_means.py`, `itt_tot.py` (read the Bebbo project data, write `data/bebbo/`) | keep; optionally move outputs under `data/derived/` | 41–43 |
 
    The feed-experiment dot map (17, 18) draws 1,542 dots. Their per-district counts are a proxy and their
    arms are random. Keep that as a seeded step inside the figure script, tagged "positions schematic".
    Keep the counts in YAML (804/738, thesis Table A).
 
-3.4 **Commit policy.** Ask the user (§0). Then add the matching `.gitignore` rules. Never commit raw or
-individual-level files.
+3.4 **Commit policy.** Settled (§0): `data/` is never committed. The derive scripts and `DATA.md` are.
+Keep `DATA.md`'s setup section current when the Dropbox layout changes.
 
 3.5 **Figure scripts read only `defense/data/`.**
    - Any `expanduser('~/Documents/…')` or absolute path in `slides/gen/` fails the lint (Phase 7).
@@ -483,7 +486,6 @@ Data and wording discrepancies found while redrawing. The figures currently show
 7. **Slide 24.** Baseline form opened 23 Jul 2020; the thesis says panel recruitment began in August.
 8. **Slide 10.** The stratification line is slate (read as "targeting worked"); proposed grey.
 9. **Slides 36 and 37.** Benchmarks were copied from the brainstorm script and not re-checked against Conteh 2021 / Athey 2023.
-10. **Data commit policy** (§0).
 11. **Opening hook, Future work lines, Lessons for practice:** text not yet written (user's call).
 12. **Ch2 length:** 23 slides for ~15 minutes; each result has both a chart and a table. The user will pick one per pair.
 
@@ -515,8 +517,8 @@ Data and wording discrepancies found while redrawing. The figures currently show
 
 ## 13. Definition of done
 
-- `python3 defense/slides/build.py` on a clean checkout (plus the derived data, per the commit policy)
-  produces `dist/defense.pdf` with no check failures.
+- `python3 defense/slides/build.py` on a clean checkout with the Dropbox link set up (DATA.md) produces
+  `dist/defense.pdf` with no check failures. Without the link it fails with a message pointing to DATA.md.
 - Every slide in the Phase 4 table is present, in order, with its builds and speaker notes.
 - Colours, fonts and sizes come only from `brand/tokens.py` via `tokens.css` and `house.py`. No figure script
   reads outside `defense/data/`. Every number has a recorded source and status.

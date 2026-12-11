@@ -17,3 +17,6 @@ defense/**/*.fdb_latexmk
 defense/**/*.xdv
 defense/**/*.vrb
 defense/**/__pycache__/
+# defense: data/ is a symlink into Dropbox (see defense/DATA.md). Never track it or anything through it.
+defense/data
+defense/data/
