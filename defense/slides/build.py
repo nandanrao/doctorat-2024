@@ -156,6 +156,7 @@ SVG_PROLOG = re.compile(r'<\?xml[^>]*\?>\s*|<!DOCTYPE[^>]*>\s*')
 FIG_LINE = re.compile(r'^!\[(?P<alt>[^\]]*)\]\((?P<path>figs/[^)]+\.svg)\)\s*$')
 TABLE_LINE = re.compile(r'^<!--\s*table:\s*(?P<name>[\w-]+)\s*-->\s*$')
 BRACES = re.compile(r'\{([^{}]+)\}')
+SECTION_CLASS = re.compile(r'<!--\s*_class:\s*(section\b[^-]*?)\s*-->')
 
 
 def inline_svg(path, prefix):
@@ -238,9 +239,17 @@ def assemble():
                 if not os.path.exists(p):
                     fail(f'table {t.group("name")} not built ({p}); is it in data/thesis/?')
                 L += ['', open(p, encoding='utf-8').read().strip(), '']
+            elif SECTION_CLASS.match(line.strip()):
+                L.append(line)            # progress class added below, once positions are known
             else:
                 L.append(line)
         out.append('\n'.join(L))
+    # section dividers: progress fill = position in the deck (unless the slide sets pNN itself)
+    n = len(out)
+    for i, sl in enumerate(out):
+        m = SECTION_CLASS.search(sl)
+        if m and not re.search(r'\bp\d+\b', m.group(1)):
+            out[i] = sl.replace(m.group(0), m.group(0).replace(m.group(1), f'{m.group(1)} p{round(100 * i / (n - 1))}'), 1)
     text = front + '\n---\n'.join(out)
     open(os.path.join(BUILD, 'slides.md'), 'w', encoding='utf-8').write(text)
     log(f'assembled {len(out)} slides -> build/slides.md')
@@ -309,6 +318,32 @@ def contact_figs():
 
 
 # ------------------------------------------------------------------ watch
+def _sources():
+    paths = [SRC, os.path.join(THEME, 'defense.css'), os.path.join(BRAND, 'tokens.py')]
+    paths += glob.glob(os.path.join(GEN, '*.py'))
+    paths += glob.glob(os.path.join(DATA, 'thesis', '*.yaml')) + glob.glob(os.path.join(DATA, 'derived', '*'))
+    paths += glob.glob(os.path.join(DATA, 'bebbo', '*.csv'))
+    return {p: os.path.getmtime(p) for p in paths if os.path.exists(p)}
+
+
+def watch_pdf(checks=True):
+    """Full build (PDF) now and again whenever a source changes. A failed build is reported, not fatal."""
+    import threading
+    last = None
+    log('watching slides.md, theme, gen/, tokens, data/ (Ctrl-C to stop)')
+    try:
+        while True:
+            now = _sources()
+            if now != last:
+                last = now
+                r = subprocess.run([sys.executable, os.path.abspath(__file__)] + ([] if checks else ['--no-checks']))
+                log('rebuilt dist/defense.pdf' if r.returncode == 0 else 'build FAILED; waiting for the next change')
+                last = _sources()
+            threading.Event().wait(1.0)
+    except KeyboardInterrupt:
+        pass
+
+
 def watch():
     import threading
 
@@ -347,12 +382,15 @@ def watch():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--watch', action='store_true')
+    ap.add_argument('--watch', action='store_true', help='live HTML preview (Marp --server)')
+    ap.add_argument('--watch-pdf', action='store_true', help='rebuild the PDF on every change')
     ap.add_argument('--all', action='store_true', help='rebuild every figure')
     ap.add_argument('--no-checks', action='store_true')
     a = ap.parse_args()
     check_data_link()
     check_toolchain()
+    if a.watch_pdf:
+        return watch_pdf(not a.no_checks)
     if a.watch:
         return watch()
     check_thesis_yaml()

@@ -106,7 +106,7 @@ weight_light = 300          # rare: large display numbers only
 # Slide type scale, px on the 1280 x 720 slide. tokens.css exposes these as --fs-<name>.
 # floor is the hard minimum for any text on a slide (the checks enforce it).
 slide_px = (1280, 720)
-slide_sizes = dict(floor=12, note=14, small=16, page=18, body=24, h2=40, h1=48, title=54, big=56)
+slide_sizes = dict(floor=12, note=14, small=16, page=18, body=24, math=30, h2=40, h1=48, title=54, big=56)
 
 # Figure type scale, px at 1:1 on the 1152 x 560 content area (1 SVG px = 1 slide px).
 # Proportions of the approved table-like forest (slides/gen/fig_s26_survey_outcomes.py).
