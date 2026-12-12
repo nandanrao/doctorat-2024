@@ -223,6 +223,9 @@ section.model .defs { text-align: center; color: var(--mut); font-size: var(--fs
 /* references pinned to the foot of the slide, clear of the page number */
 section .refs { position: absolute; left: 64px; right: 160px; bottom: 20px; margin: 0;
   font-size: var(--fs-note); color: var(--mut); line-height: 1.4; }
+/* footnote markers: never below the size floor, and no extra line height */
+section sup { line-height: 0; }
+section .refs sup, section .note sup { font-size: var(--fs-floor); }
 section.model.compact div.pair { margin-top: 0; }
 section.model.compact .defs { margin-bottom: 4px; }
 

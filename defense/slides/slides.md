@@ -24,15 +24,22 @@ PhD defense · December, 2026
 
 ## Overview
 
-- **Randomized control trials:** Economists like 'em.
-- Historically, the field focused more on **internal validity** compared to **external validity** [TODO: add references deaton / heckman / manski]
-- This thesis focuses on external validity, specifically in **online studies**.
+- **Randomized control trials:** Economists like 'em. Historically, the field focused more on internal validity compared to external validity.<sup>1</sup>
+- This thesis focuses on **external validity**, specifically in online studies.
 - Order:
-  - General framework for external validity.
-  - Optimizing representativity in online recruitment
-  - Two field experiments with high-ecological validity, and their results for Malaria prevention.
-  - One field experiment for app usage
 
+  - **Chapter 1:** Introduction, a general framework for external validity
+  - **Chapter 2:** Adaptive Survey Sampling via Ad Platforms
+  - **Chapter 3:** Facebook Ads vs. Malaria: Two RCTs in India
+  - **Chapter 4:** Impact Evaluation of UNICEF's Bebbo Parenting App
+  - **Chapter 5:** Conclusions
+
+<p class="refs"><sup>1</sup> Heckman (2008). Econometric causality. Int. Stat. Rev. 76(1). · Manski (2013). Public Policy in an Uncertain World. · Deaton &amp; Cartwright (2018). Soc. Sci. Med. 210.</p>
+
+<!--
+The claim that the field has focused on internal over external validity is the thesis introduction's, with these three references.
+Source: 00-introduction.tex l. 11, 17 (Heckman2008, Deaton2018, Manski2013); bibs/00-intro.bib.
+-->
 
 ---
 
@@ -145,7 +152,7 @@ $$
 <div class="pair">
 <div>
 
-<p class="head">Unconstrained</p>
+<p class="head">Unconstrained<sup>1</sup></p>
 <p class="sub">every respondent costs the same</p>
 
 $$
@@ -158,7 +165,7 @@ $$
 </div>
 <div>
 
-<p class="head">Budget constrained</p>
+<p class="head">Budget constrained<sup>2</sup></p>
 <p class="sub">respondents cost different amounts</p>
 
 $$
@@ -173,7 +180,7 @@ $$
 </div>
 
 
-<p class="refs">Neyman, J. (1934). On the two different aspects of the representative method. JRSS 97, 558–625. · Cochran, W. G. (1977). Sampling Techniques, 3rd ed. Wiley.</p>
+<p class="refs"><sup>1</sup> Neyman, J. (1934). On the two different aspects of the representative method. JRSS 97, 558–625. · <sup>2</sup> Cochran, W. G. (1977). Sampling Techniques, 3rd ed. Wiley.</p>
 
 <!--
 The objective is identical; the only difference is the constraint. Neyman fixes the number of respondents. With a budget, the price p (terracotta) enters, and the answer is Cochran's textbook optimum allocation. Both are known results: the slide sets up what is new (next).
@@ -421,11 +428,25 @@ Source: 01-survey-sampling/body.tex §Comparison and the cost table → data/the
 
 ---
 
+<!-- _class: figure -->
+
+## MAD by domain
+
+![](figs/s12-by-domain.svg)
+
+<!--
+MAD by domain for Meta, Prolific and LLM digital twins (thesis Figure 2.7, grouped bars as in the paper, in percentage points). Meta is lowest or near-lowest in most domains; twins do well only on socioeconomic status, where employment status was built into the personas.
+
+Source: 01-survey-sampling/body.tex 529, Figure 2.7 → data/thesis/ch1_by_domain.yaml.
+-->
+
+---
+
 
 
 <!-- _class: figure -->
 
-## Against the literature, on its own terms
+## Against the literature / other benchmarks
 
 ![](figs/s11b-against-the-literature.svg)
 
@@ -443,30 +464,50 @@ Source: survey-sampling-with-ads/analysis-r/14_literature_comparison.R → outpu
 
 ---
 
-<!-- _class: figure -->
 
-## MAD by domain
+<!-- _class: table -->
 
-![](figs/s12-by-domain.svg)
+## Next: the same test in Kenya and Morocco
+
+<style scoped>
+table.reg.intl { font-size: var(--fs-defs); line-height: 1.35; margin-top: 20px; }
+table.reg.intl th { text-align: left; font-size: var(--fs-defs); padding: 10px 14px; }
+table.reg.intl td { text-align: left; padding: 18px 14px 16px; }
+table.reg.intl th:first-child, table.reg.intl td:first-child { padding-left: 0; }
+table.reg.intl td small { font-size: var(--fs-small); margin-top: 4px; }
+table.reg.intl td.out { width: 190px; }
+table.reg.intl td.out b { font-size: var(--fs-defs); }
+table.reg.intl th.c, table.reg.intl td.c { width: 470px; }
+table.reg.intl tr + tr td { border-top: 1px solid var(--rule); }
+table.reg.intl .ours { color: var(--chp); font-weight: var(--w-strong); }
+section.table p.note { margin-top: 18px; font-size: var(--fs-small); }
+</style>
+
+<table class="reg intl">
+<tr><th></th><th class="c">Kenya</th><th class="c">Morocco</th></tr>
+<tr><td class="out"><b>Benchmark</b></td><td class="c"><b>Afrobarometer</b><small>face-to-face, national</small></td><td class="c"><b>Arab Barometer</b><small>face-to-face, national</small></td></tr>
+<tr><td class="out"><b>Head-to-head</b></td><td class="c"><span class="ours">Ours</span> vs Zhang (2020) static quotas<small>live A/B on the same ads · plus a commissioned online panel</small></td><td class="c"><span class="ours">Ours</span> vs Zhang (2020) static quotas<small>live A/B on the same ads</small></td></tr>
+<tr><td class="out"><b>Strata</b></td><td class="c"><b>120</b> ad sets<small>gender × age × province × urban/rural</small></td><td class="c"><b>64</b> ad sets<small>gender × age × region × urban/rural</small></td></tr>
+<tr><td class="out"><b>Questions</b></td><td class="c" colspan="2">The US domains, in each barometer's own wording<small>socioeconomic · social attitudes · internet · trust · life satisfaction · voting</small></td></tr>
+</table>
+
 
 <!--
-MAD by domain for Meta, Prolific and LLM digital twins (thesis Figure 2.7, grouped bars as in the paper, in percentage points). Meta is lowest or near-lowest in most domains; twins do well only on socioeconomic status, where employment status was built into the personas.
+Say: "The obvious question about the US result is whether it travels. So we're running the same test in two countries where online samples are much harder: Kenya against Afrobarometer, Morocco against Arab Barometer. Each country is scored against its own face-to-face barometer, with the barometer's own question wording. And in both we run the head-to-head the reviewers asked for: our adaptive allocation against Zhang's static quotas, as a live A/B on the same ads. Kenya adds a commissioned online panel as the status-quo comparator."
 
-Source: 01-survey-sampling/body.tex 529, Figure 2.7 → data/thesis/ch1_by_domain.yaml.
+Design (survey-sampling-with-ads/paper/international-fieldwork/, README.md, design_decisions.md, stratification_spec.md, instruments/ITEMS.md):
+- One benchmark per country. Morocco: W9 for each item it carries, W8 (n = 2,411, Dec 2023–Jan 2024) for the six W9 dropped. Afrobarometer used in Morocco only where AB has no counterpart.
+- The question areas mirror the US domains (SES, attitudes, internet, the TikTok item swapped for China's influence, trust, life satisfaction, voting); privacy survives only in Morocco (Messenger security). Self-rated health and the Pew privacy item were dropped: no benchmark. Kenya: 24 outcomes of 36 questions; Morocco: 22 of 38 (25 of 42 once the December additions are in). Demographics are covariates, never outcomes.
+- Why the regions differ: region is a proxy for what we can neither target nor rake. Kenyan ethnicity is fine-grained and geographic (8 former provinces = Meta's regions = Afrobarometer's unit; Nairobi × rural doesn't exist, hence 120 not 128). Moroccan language geography clumps into four, redrawn on Meta's pre-2015 regions.
+- Age bands 18–29 / 30–44 / 45–59 / 60+ in both. Urban/rural is targeted (geo circles around urban areas), so the algorithm can fund rural reach directly: Kenya is 69% rural.
+- Education and income can't be targeted on Meta, so membership comes from the answer, asked inside the screener; adaptive arm only, by a probabilistic quota-full ending. Targets are the barometer's weighted distribution, not the census.
+- Arms: Zhang arm = fixed daily budget per cell at census shares. TGM is Kenya only, $5 per complete.
+- Budget: $32,921 in total.
+
+Status, if asked: Morocco soft-launched and ran about 15 hours (220 completes, 9–10 Nov 2026) before the WhatsApp number was banned; both Morocco campaigns are paused and relaunch waits on a new number and round-2 ads. Kenya has not launched (Kiswahili translation under review, Eastern province region key missing). Early Morocco data: far more educated than the benchmark (10% at most elementary vs 28%), and 61% renting vs 23–29% in AB, under investigation.
+
+Removed from this slide (the old future-work bullets): learn the stratification variables live; learn price as a function of spend; identity verification without Meta. The first is on the closing Future Research slide.
 -->
-
----
-
-
-<!-- _class: text -->
-
-## Future work
-
-- R&R: similar studies in Morroco and Kenya, comparing to Arab and Afrobarometer
-- Learn the stratification variables live, instead of fixing them up front.
-- Learning price as a function of spend.
-- Identity verification without Meta.
-
 
 ---
 
@@ -483,15 +524,15 @@ Chapter 3 · natural experiments to maximize ecological validity
 ## Malaria in India
 
 <div class="stats">
-<div><b>4.1 M</b><span>estimated cases in 2020</span></div>
-<div><b>7,300</b><span>deaths in 2020</span></div>
-<div><b>1 in 22</b><span>cases officially recorded</span></div>
-<div><b>11 days</b><span>of work or school lost per episode</span></div>
+<div><b>4.1 M</b><span>estimated cases in 2020<sup>1</sup></span></div>
+<div><b>7,300</b><span>deaths in 2020<sup>1</sup></span></div>
+<div><b>1 in 22</b><span>cases officially recorded<sup>1</sup></span></div>
+<div><b>11 days</b><span>of work or school lost per episode<sup>2</sup></span></div>
 </div>
 
 <p class="lead">Bed nets are cheap, they cost $1.5–5, most people have them already. Now how do we get people to actually use them? </p>
 
-<p class="sub">What preventing one case costs by other routes</p>
+<p class="sub">What preventing one case costs by other routes<sup>3</sup></p>
 
 <div class="stats small">
 <div><b>$2.62</b><span>larviciding: killing mosquito larvae in standing water</span></div>
@@ -500,7 +541,7 @@ Chapter 3 · natural experiments to maximize ecological validity
 <div><b>$121.50</b><span>seasonal chemoprevention: monthly antimalarials for children</span></div>
 </div>
 
-<p class="note">WHO World Malaria Report 2021 · days lost: Singh et al. (2019) · cost per case averted, 2018 USD: Conteh et al. (2021), Value in Health</p>
+<p class="refs"><sup>1</sup> WHO World Malaria Report 2021 · <sup>2</sup> Singh et al. (2019) · <sup>3</sup> Conteh et al. (2021), Value in Health; cost per case averted, 2018 USD</p>
 
 <!--
 Set the stakes before the ads. Malaria has fallen a lot in India (19.9 cases per 1,000 at risk in 2000, 3.2 in 2020), but 93% of the population lives in at-risk areas, and it hits the poorer and rural hardest. Most cases are never recorded: about 186,000 of an estimated 4.1 million.
@@ -787,7 +828,7 @@ Source: tables/mnmadrecall.tex → data/thesis/ad_recall.yaml.
 
 ## Feed experiment: timeline
 
-![build](figs/s33-feed-experiment-timeline-{a,b,c}.svg)
+![](figs/s33-feed-experiment-timeline-c.svg)
 
 <!--
 Lane by lane: baseline (survey respondents who agreed to be contacted again), randomize, a treatment lane with the two-week MNM ad flight, a dashed empty control lane, and the follow-up survey two weeks later. The ads stop, two quiet weeks pass, then we ask. The national campaign was already over, so control means no ads at all.
@@ -948,19 +989,7 @@ Source: data/bebbo/pre_post_means_dist.csv.
 
 ---
 
-<!-- _class: figure -->
 
-## The raw data
-
-![build](figs/s42-sanity-check-the-raw-data-{a,b}.svg)
-
-<!--
-Card B3-A4. One panel per outcome, all on one axis: each group mean as % of the outcome's possible range, so every panel shares the dashed ceiling at 100%. First click: control only. Its knowledge rises by 4–5 points with no app at all, which is priming or time. Second click: the encouraged groups. Those who used the app on 3 days or fewer move like control. The faint dashed group used it on more than 3 days, n = 29 (20–22 on the 0–2 items), so no CIs are drawn. Attitude and hostility are reverse-coded so that up is better everywhere. "% of range" needs one spoken sentence.
-
-Source: data/bebbo/pre_post_means.csv (Python port of bebbo/code/pre_post.R; matches the paper's Figs E5–E7).
--->
-
----
 
 
 <!-- _class: model -->
@@ -1029,35 +1058,16 @@ Source: thesis tables App Engagement (30 days), App Retention Funnel (Non Study)
 
 <!-- _class: text -->
 
-## Bebbo: what we learned
+## Bebbo: Learnings for Evaluating Apps
 
-<div class="cols">
-<div>
-
-<p class="sub">What we found</p>
 
 <ul class="pts">
-<li>No detectable effect on any of the 8 outcomes, from being encouraged or from using the app</li>
-<li>The app was barely used: 30% opened it once, 3% used it on more than 3 days. Downloaders outside the study dropped off even faster</li>
-<li>So the null can't tell an ineffective app from an unused one</li>
-<li>Control improved too: answering the baseline survey raised knowledge</li>
-<li>Most parents were near the ceiling at baseline</li>
+<li>Analyze usage realistically from available data before starting an RCT.</li>
+<li>Define well the population of interest and the population who uses the app (ideally the same population).</li>
+<li>Consider incentivized usage (acknowledge downsides).</li>
+<li>Low-takeup treatments are expensive to evaluate. Apps are often low takeup.</li>
 </ul>
 
-</div>
-<div>
-
-<p class="sub">What it means</p>
-
-<ul class="pts">
-<li>A public app has to reach many people; a commercial one can live on a loyal few</li>
-<li>Before scaling, ask for evidence of broad, sustained use, and check usage in the wild before the power calculation</li>
-<li>Define who the app is for, and recruit them: the parents we reached had little room to improve</li>
-<li>A question moved knowledge; a cheap informational prompt might reach further than an app</li>
-</ul>
-
-</div>
-</div>
 
 <!--
 The chapter in one slide. Left is what the data say, right is what follows for funders and for evaluation design.
@@ -1077,13 +1087,11 @@ Sources: thesis/chapters/03-bebbo/body.tex §Limitations, §Conclusions and Reco
 
 # Conclusion
 
-What the three studies add, and where they are used
-
 ---
 
 <!-- _class: figure -->
 
-## What the three studies add
+## The meaningful contributions
 
 ![](figs/s45-what-the-three-studies-add.svg)
 
@@ -1104,29 +1112,32 @@ Source: slide 1; chapter results.
 ![](figs/s46-impact.svg)
 
 <!--
-Fifteen peer-reviewed articles, 2021 to 2026, whose methods say they recruited, or delivered ads, through Virtual Lab: Nigeria 7, US 7, Bangladesh 1. Researchers at 15 organisations: George Washington (Milken) and Truth Initiative on vaping; Behavioral Insights Lab, Stanford and George Washington on vaccination in Nigeria and Bangladesh; also Columbia, NYU, Johns Hopkins, University of Washington, the Gates Foundation, Family Health Initiative (Abuja), ideSHi (Dhaka). At least 7 of the 15 list N. Rao as co-author; the rest have no thesis author.
+One row per country or region. Squares: left, peer-reviewed articles that say in their methods they recruited (or delivered ads) through Virtual Lab; right, signed studies not yet in such an article. Dark = feed experiment, light = survey.
 
-The feed experiment, which is its own methodological contribution, is the part others pick up: 6 of the 15 rest on one (dark squares).
-- Nigeria, COVID-19 vaccination: two trials, Mar and Aug 2022, 0 / 8 / 16 target impressions (Evans et al., J Glob Health 2024; cost-effectiveness: Long et al., JMIR Public Health Surveill 2026).
-- US, young adults 18–24: dose-response, 0 / 4 / 8 / 16 / 32 impressions, "videos were promoted in the live Facebook and Instagram feeds of treatment arm participants" (Evans et al., JMIR 2024, n = 1,491; D'Esterre et al., IJERPH 2025). A larger trial, NCT04867668, 8,437 enrolled, design and baseline in JMIR 2025; outcomes to come (Cantrell et al., Digit Health 2025, is embedded in it).
-- In the field, unpublished, no clients named: Kenya (sexual and reproductive health, 3 arms, signed Apr 2025), Kyrgyzstan (routine immunisation, 3,000 randomised, 4-week campaign), Indonesia (caregivers of children 0–2, 2025). Two more in 2026 proposals.
+Published: 16 articles, 2021 to 2026. Nigeria 7, US 7, Bangladesh 1, Pakistan 1. Researchers at 15 organisations: George Washington (Milken) and Truth Initiative on vaping; Behavioral Insights Lab, Stanford and George Washington on vaccination; also Columbia, NYU, Johns Hopkins, University of Washington, the Gates Foundation, Family Health Initiative (Abuja), Global Health Visions, Indus Hospital, ideSHi (Dhaka), Barcelona School of Economics, Biostatistics Inc. At least 7 list N. Rao as co-author. India is our own feed experiment (thesis; World Bank WP), not one of the 16.
 
-Not on the slide, on purpose: the platform's 175 "studies" in the database (projects, not studies). Not counted: papers that only cite the manual; Agha 2026 Vaccine X (Pakistan HPV), probable but its methods were not available. Our own working papers are not in Europe PMC, so India shows the thesis and the World Bank WP instead of squares.
+The feed experiment is its own contribution, and it travels: 6 of the 16 articles rest on one.
+- Nigeria, COVID-19 vaccination: two trials in 2022, 0 / 8 / 16 target impressions (Evans et al., J Glob Health 2024; Long et al., JMIR Public Health Surveill 2026).
+- US, young adults: dose-response, 0 to 32 impressions, ads "promoted in the live Facebook and Instagram feeds of treatment arm participants" (Evans et al., JMIR 2024; D'Esterre et al., IJERPH 2025).
+In the works, feed experiments: the large US vaping trial (NCI, 8,437 enrolled, outcomes to come); Indonesia, Itad for Gavi (SIGAP, 2025, analysis done); Kenya, iMedia / Shujaaz (Free2Choose, 2025); Nigeria, Insight Research (paediatric vaccine norms, 2022).
 
-OPEN QUESTION: the thesis conclusion lists Nigeria, Kenya, Indonesia, US. Kyrgyzstan is added from project records; keep it? The thesis calls Indonesia "early-childhood nutrition", the project notes say vaccination and health behaviours of caregivers; which wording, and did it run individual remarketing (Option A)?
+In the works, surveys: World Bank in Nigeria, Kenya and India (five online media RCTs, 2025-26; a survey on LLMs and gender norms, also in the US, with an arXiv preprint 2026), Kenya (youth employment, 2024), the Middle East and North Africa (physical activity survey experiment, 2025), Latin America (healthy diets in Bolivia, Honduras, Argentina, 2026); in the US, George Washington (marijuana panel, 2023), WashU (R34 vaping trial recruitment, 2025), University of Oklahoma (PIVOT parent-youth vaping dyads, 2026), Public Goods Project (Minnesota, 2025); Pakistan, Public Goods Project (polio, 2024); Nigeria, Behavioral Insights Lab (HPV in Bauchi, medRxiv preprint 2026); Europe, PredictBy for EFSA (avian-flu communication to backyard poultry keepers in Italy and Czechia, a forced-exposure experiment, 2026); Fiji, University of Melbourne (national survey pilot, 1,000 adults, 2026); Europe, EFSA (food-risk communication survey experiment, Ireland and Italy, 2024).
 
-Method: Europe PMC and OpenAlex full-text search ("virtual lab" with Messenger / chatbot / vlab.digital / the practitioner's manual), each paper's methods and affiliations read in full text, 2026-12-12. Source: data/thesis/impact.yaml.
+Left out on purpose: the 175 "studies" in the database (projects, not studies); UNICEF routine immunisation (abandoned); the TU Berlin panel; unsigned proposals. Also not separate: Columbia "survey" POs 2024-25 (our own Ch1 work); the Truth Initiative 2022 feed pilot (it is the D'Esterre 2025 article).
+
+Sources: data/thesis/impact.yaml; articles from Europe PMC and OpenAlex full text, 2026-12-12; engagements from vlab-research/accounting/purchase-orders and project folders.
 -->
 
 ---
 
 <!-- _class: text -->
 
-## Lessons for practice
+## Future Research
 
-- <span class="todo">line 1</span>
-- <span class="todo">line 2</span>
-- <span class="todo">line 3</span>
+- **Adaptive Representativity.** Learning the correct stratification variables from the data, in real-time for optimization and post-hoc for weighting / adjusted inference.
+- **Quantifying external validity.** In chapter 2 we are optimizing variance but ignoring bias. In Chapters 3/4 we are pushing for more naturalistic experiments, without being able to quantify the value-add.
+- **Improved Open-Source Adoption.** Making the tools easier to use, so more researchers can run the software themselves (with the help of AI agents).
+- **A tool-kit for AI agents to study humans.** End-to-end agent-driven social science research, starting with the ability to launch surveys and experiments online.
 
 <!--
 Placeholder: README §6. The user's call.
@@ -1142,56 +1153,10 @@ Placeholder: README §6. The user's call.
 
 <!-- _class: section -->
 
-# Backup
+# Appendix
 
 ---
 
-<!-- _class: model -->
-
-## Weighting removes bias
-
-<p class="lead">the outcome is a weighted mean over strata h of the variables that matter</p>
-
-$$
-\bar y_w \;=\; \sum_h W_h\, \bar y_h
-$$
-
-<div class="pair">
-<div>
-
-<p class="head">Assume</p>
-<p class="sub">we know the variables that matter, and condition on them</p>
-
-$$
-\mathbb{E}_S[\,y \mid h\,] \;=\; \mathbb{E}_T[\,y \mid h\,]
-$$
-
-</div>
-<div>
-
-<p class="head">Then</p>
-<p class="sub">the weighted sample is unbiased for the target</p>
-
-$$
-\mathbb{E}[\bar y_w] \;=\; \sum_h W_h\, \mu_h \;=\; \mu_T
-$$
-
-</div>
-</div>
-
-<p class="note">W<sub>h</sub> target-population share of stratum h · μ<sub>h</sub> target mean in h · bars are sample means</p>
-
-<!--
-We assume the estimate is a weighted mean. The purpose of weighting: there are some variables that matter, and if we condition on them, the sample's bias goes away. Within a stratum, respondents in our sample look like people in the target, so reweighting the strata to their target shares makes the sample mean unbiased for the target mean.
-
-The condition is knowing which variables matter. Weighting cannot remove bias along a variable we did not condition on. It also needs every stratum to have respondents (n_h > 0).
-
-With bias handled by weighting, what is left is variance: the next slide.
-
-Source: 01-survey-sampling/body.tex 79, 104-109 (reweighting to remove sample bias; poststratification weights).
--->
-
----
 
 <!-- _class: figure -->
 
@@ -1262,21 +1227,6 @@ Source: Baseline Note; vlab-research/campaigns mnm-one-shot-make-strata.ipynb, m
 
 ---
 
-<!-- _class: figure -->
-
-## Price and malaria per district
-
-![](figs/s22-price-and-dwelling-mix-per-district.svg)
-
-<!--
-Districts sorted by price, one column each. Top: cost per completed scoping survey (log; 23 Jul 2020, broad ads only). Bottom: the share of respondents reporting household malaria in the last 5 years.
-
-FLAG: the malaria shares (ma.csv) are computed on the final baseline sample, lookalike recruits included (r = 0.98 with the full baseline). July-only, pre-boost shares (≈55 respondents per district) give the same picture: r(log price, malaria) ≈ 0.25 vs 0.28 here. All derived, not in the thesis.
-
-Source: malaria-no-more analysis data/raw/ma.csv → data/derived/mnm_district_price_mix.csv.
--->
-
----
 
 <!-- _class: figure -->
 
@@ -1332,24 +1282,14 @@ Source: Athey et al. 2023 (PNAS), p. 2 → data/thesis/cost_effectiveness.yaml.
 
 ---
 
+<!-- _class: figure -->
 
-<!-- _class: model compact -->
+## The raw data
 
-## Ch2: the sample cap
-
-$$
-\min_{n}\ \sum_h \frac{W_h^2\sigma_h^2}{n_h}
-\quad\text{s.t.}\quad \sum_h \class{hi}{p_h}\, n_h \le B,\qquad \sum_h n_h \le N_d
-$$
-
-<p class="lead">when the sample cap binds instead of the budget, price drops out:</p>
-
-$$
-n_h \propto W_h\,\sigma_h \qquad \text{(Neyman again)}
-$$
+![build](figs/s42-sanity-check-the-raw-data-{a,b}.svg)
 
 <!--
-The chapter's full program has both constraints. The program is convex, so the KKT conditions are sufficient. When the budget binds, the cost-aware allocation; when only the sample cap binds, Neyman.
+Card B3-A4. One panel per outcome, all on one axis: each group mean as % of the outcome's possible range, so every panel shares the dashed ceiling at 100%. First click: control only. Its knowledge rises by 4–5 points with no app at all, which is priming or time. Second click: the encouraged groups. Those who used the app on 3 days or fewer move like control. The faint dashed group used it on more than 3 days, n = 29 (20–22 on the 0–2 items), so no CIs are drawn. Attitude and hostility are reverse-coded so that up is better everywhere. "% of range" needs one spoken sentence.
 
-Source: 01-survey-sampling/body.tex 230–250.
+Source: data/bebbo/pre_post_means.csv (Python port of bebbo/code/pre_post.R; matches the paper's Figs E5–E7).
 -->
