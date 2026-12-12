@@ -312,5 +312,11 @@
   "data": [
    "data/thesis/impact.yaml"
   ]
+ },
+ "s46-impact": {
+  "script": "gen/fig_s46_impact.py",
+  "data": [
+   "data/thesis/impact.yaml"
+  ]
  }
 }

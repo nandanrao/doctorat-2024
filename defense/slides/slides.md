@@ -1099,38 +1099,23 @@ Source: slide 1; chapter results.
 
 <!-- _class: figure -->
 
-## Impact: the recruitment method in use
+## Impact: who uses the methods
 
-![](figs/s45b-impact.svg)
-
-<!--
-Left: the recruitment method of Chapter 1 runs as a platform. 175 studies fielded since 2020, in 41 countries, 841,660 respondents who answered at least one question. Production records, Aug 2026 (vlab.digital CLAIMS.md C-019, C-017, C-010, VERIFIED). "Studies" = 119 studies with recruitment reports (2022 on) + 56 campaigns on the older platform; the definition was settled for the website. The thesis's own wording: "over a dozen active RCTs and surveys in 2025 and 2026" (04-conclusion.tex, Institutional scale).
-
-Right: 15 peer-reviewed articles whose methods text says they recruited or delivered through Virtual Lab, 2021 to 2026: Nigeria 7, US 7, Bangladesh 1. Two groups mainly: Evans and colleagues (GWU Milken, Truth Initiative) and Agha and colleagues (Behavioral Insights Lab). At least 7 of the 15 list N. Rao as co-author; the rest have no thesis author. 6 of the 15 rest on a feed experiment (dark squares): see the next slide.
-
-Method: Europe PMC and OpenAlex full-text search ("virtual lab" with Messenger / chatbot / vlab.digital / the practitioner's manual), then each paper's methods read in full text, 2026-12-12. Not counted: papers that only cite the manual; Agha 2026 Vaccine X (Pakistan HPV), probable but its methods were not available. Economics working papers are not in Europe PMC: our own (malaria WP 2024, Donati & Rao 2025, Donati, Gars & Rao) are outside the 15.
-
-Source: data/thesis/impact.yaml.
--->
-
----
-
-<!-- _class: figure -->
-
-## The feed experiment, beyond India
-
-![](figs/s46-future-the-feed-experiment-replicated.svg)
+![](figs/s46-impact.svg)
 
 <!--
-The feed experiment is a separate methodological contribution, and others are using it. Same design every time: recruit by survey, randomise individuals, a custom audience of the treated arm, the campaign's own ads in live feeds, outcome from a survey page unconnected to the advertiser.
+Fifteen peer-reviewed articles, 2021 to 2026, whose methods say they recruited, or delivered ads, through Virtual Lab: Nigeria 7, US 7, Bangladesh 1. Researchers at 15 organisations: George Washington (Milken) and Truth Initiative on vaping; Behavioral Insights Lab, Stanford and George Washington on vaccination in Nigeria and Bangladesh; also Columbia, NYU, Johns Hopkins, University of Washington, the Gates Foundation, Family Health Initiative (Abuja), ideSHi (Dhaka). At least 7 of the 15 list N. Rao as co-author; the rest have no thesis author.
 
-Published: India (Chapter 2; World Bank PRWP 10967, 2024). Nigeria, COVID-19 vaccination, two trials in Mar and Aug 2022 with 0 / 8 / 16 target impressions (Evans et al., J Glob Health 2024; cost-effectiveness: Long et al., JMIR Public Health Surveill 2026). US, young adults 18–24, a dose-response trial with 0 / 4 / 8 / 16 / 32 impressions, "videos were promoted in the live Facebook and Instagram feeds of treatment arm participants" (Evans et al., JMIR 2024, n = 1,491; mediation: D'Esterre et al., IJERPH 2025).
+The feed experiment, which is its own methodological contribution, is the part others pick up: 6 of the 15 rest on one (dark squares).
+- Nigeria, COVID-19 vaccination: two trials, Mar and Aug 2022, 0 / 8 / 16 target impressions (Evans et al., J Glob Health 2024; cost-effectiveness: Long et al., JMIR Public Health Surveill 2026).
+- US, young adults 18–24: dose-response, 0 / 4 / 8 / 16 / 32 impressions, "videos were promoted in the live Facebook and Instagram feeds of treatment arm participants" (Evans et al., JMIR 2024, n = 1,491; D'Esterre et al., IJERPH 2025). A larger trial, NCT04867668, 8,437 enrolled, design and baseline in JMIR 2025; outcomes to come (Cantrell et al., Digit Health 2025, is embedded in it).
+- In the field, unpublished, no clients named: Kenya (sexual and reproductive health, 3 arms, signed Apr 2025), Kyrgyzstan (routine immunisation, 3,000 randomised, 4-week campaign), Indonesia (caregivers of children 0–2, 2025). Two more in 2026 proposals.
 
-In flight: the large US vaping trial (NCT04867668, 8,437 enrolled; design and baseline in JMIR 2025, outcomes to come). Kyrgyzstan routine immunisation (3,000 randomised, 4-week campaign; projects/routine-immunization). Kenya sexual and reproductive health (3 arms, 2-week remarketing; signed Apr 2025). Indonesia, caregivers of children 0–2 (2025). Clients not named: unpublished engagements. Plus 2 designs in 2026 proposals (avian flu communication in Italy and Czechia; a US dating-feedback experiment).
+Not on the slide, on purpose: the platform's 175 "studies" in the database (projects, not studies). Not counted: papers that only cite the manual; Agha 2026 Vaccine X (Pakistan HPV), probable but its methods were not available. Our own working papers are not in Europe PMC, so India shows the thesis and the World Bank WP instead of squares.
 
-OPEN QUESTION: the thesis conclusion lists Nigeria, Kenya, Indonesia, US. Kyrgyzstan is added here from project records; keep it? The thesis calls Indonesia "early-childhood nutrition", the project notes say vaccination and health behaviours of caregivers; which wording, and did SIGAP run Option A (individual remarketing)? Status of Kyrgyzstan, Kenya, Indonesia: "fielded" correct, or any report out?
+OPEN QUESTION: the thesis conclusion lists Nigeria, Kenya, Indonesia, US. Kyrgyzstan is added from project records; keep it? The thesis calls Indonesia "early-childhood nutrition", the project notes say vaccination and health behaviours of caregivers; which wording, and did it run individual remarketing (Option A)?
 
-Source: data/thesis/impact.yaml; papers checked in full text 2026-12-12.
+Method: Europe PMC and OpenAlex full-text search ("virtual lab" with Messenger / chatbot / vlab.digital / the practitioner's manual), each paper's methods and affiliations read in full text, 2026-12-12. Source: data/thesis/impact.yaml.
 -->
 
 ---
