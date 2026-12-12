@@ -62,6 +62,12 @@
    "data/thesis/ch1_comparison.yaml"
   ]
  },
+ "s11b-against-the-literature": {
+  "script": "gen/fig_s11b_against_the_literature.py",
+  "data": [
+   "data/derived/ch1_literature.csv"
+  ]
+ },
  "s12-by-domain": {
   "script": "gen/fig_s12_by_domain.py",
   "data": [
@@ -144,8 +150,21 @@
   "script": "gen/fig_s21_how_we_stratified.py",
   "data": []
  },
+ "s21b-160-strata": {
+  "script": "gen/fig_s21b_160_strata.py",
+  "data": [
+   "data/derived/mnm_adset_costs.csv",
+   "data/derived/mnm_circles.csv"
+  ]
+ },
  "s22-price-and-dwelling-mix-per-district": {
   "script": "gen/fig_s22_price_dwelling_mix.py",
+  "data": [
+   "data/derived/mnm_district_price_mix.csv"
+  ]
+ },
+ "s22b-price-vs-malaria": {
+  "script": "gen/fig_s22b_price_vs_malaria.py",
   "data": [
    "data/derived/mnm_district_price_mix.csv"
   ]
@@ -234,6 +253,10 @@
   "script": "gen/fig_s38_the_encouragement_design.py",
   "data": []
  },
+ "s38b-the-deep-link": {
+  "script": "gen/fig_s38b_the_deep_link.py",
+  "data": []
+ },
  "s39-who-used-the-app": {
   "script": "gen/fig_s39_who_used_the_app.py",
   "data": [
@@ -278,8 +301,16 @@
   "script": "gen/fig_s45_what_the_three_studies_add.py",
   "data": []
  },
+ "s45b-impact": {
+  "script": "gen/fig_s45b_impact.py",
+  "data": [
+   "data/thesis/impact.yaml"
+  ]
+ },
  "s46-future-the-feed-experiment-replicated": {
   "script": "gen/fig_s46_future_the_feed_experiment_replicated.py",
-  "data": []
+  "data": [
+   "data/thesis/impact.yaml"
+  ]
  }
 }
