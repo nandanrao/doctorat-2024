@@ -258,6 +258,43 @@ Source: adopt/budget.py get_budget_lookup.
 
 ---
 
+
+
+<!-- _class: figure -->
+
+## US design: 72 cells, real prices
+
+![](figs/s08-us-design-72-cells-real-prices.svg)
+
+<!--
+Realized ad cost per respondent in each of the 72 cells: ad spend over respondents, both US waves pooled (raw counts, before the outlier cleaning that takes 1,534 to 1,447). Darker is more expensive; outlined cells are the extremes. Older and lower-education men are dark, young mid-education cells are pale. A 20× spread inside one study.
+
+OPEN QUESTION: the thesis says $0.70–$20, average $6.30; this data gives $0.90–$19.42, average $5.95 (raw 1,534 vs cleaned 1,447?).
+
+Source: vlab API, pulled 2026-12-10 → data/derived/ch1_cell_costs.csv.
+-->
+
+---
+
+<!-- _class: figure -->
+
+## How close did we get?
+
+![](figs/s09-how-close-did-we-get.svg)
+
+<!--
+The same 72 cells, in the same places, as the previous slide: flip back and forth. There each cell was coloured by its price; here by how far the respondents we got are from the ideal number given that price. In each cell: the ideal (top), what we got (bold), and the difference (bottom). Darker = further off.
+
+The ideal is the cost-aware closed form n_h* ∝ W_h/√p_h (equal σ), using that cell's realized price (ad cost + $5 incentive, as the optimizer priced it) and the same budget; rounded to whole respondents. 70 of 72 cells land within 5 respondents of it. The realized allocation's variance is 1.1% above the optimum's; an allocation that ignores price is 2.6% above.
+
+Caveat for the committee: realized prices are partly a result of the allocation (cost rises as a cell is pushed), so this is a consistency check, not an independent benchmark.
+
+FLAG: "70 of 72 cells within 5 respondents" and the variance figures are not in the thesis text.
+
+Source: survey-sampling-with-ads/us-production/optimum_vs_actual.py → data/derived/ch1_optimum_vs_actual.csv; grid shared with slide 8 (gen/ch1grid.py).
+-->
+---
+
 <!-- _class: table -->
 
 ## The benchmarks, and the samples compared to them
@@ -730,23 +767,6 @@ Source: body.tex l. 30–45 ("do these patterns reflect lower effectiveness of t
 
 ---
 
-<!-- _class: figure -->
-
-## Ad recall
-
-![](figs/s30-ad-recall.svg)
-
-<!--
-The recall effect overall and by SES. A proxy for exposure that leads into the feed experiment.
-
-The right-hand columns: control-group recall rate, the effect relative to it (b / control mean; the thesis states only the overall +26%, the +42% and +9% are the same arithmetic on its table), and N.
-
-Careful: the high − low difference in recall is not significant (p = 0.253). Say "recall rose mainly among high-SES respondents" and show the p, rather than "low-SES didn't see the ads".
-
-Source: tables/mnmadrecall.tex → data/thesis/ad_recall.yaml.
--->
-
----
 
 <!-- _class: figure -->
 
@@ -788,22 +808,6 @@ Source: body.tex §Individual-level Feed Experiment.
 Same grammar as the survey-outcomes chart, with the campaign evaluation's bednet row greyed above as a reference. The High − Low column carries the point: +8.4 pp (FDR p = 0.006) in the campaign, −0.6 pp (p = 0.911) in the feed. Care-seeking is in backup: the feed measured an intention, the campaign actual care-seeking after a fever.
 
 Source: tables/survey_outcomes_bySES.tex, bednets_careseeking_individual.tex → data/thesis/feed_experiment.yaml.
--->
-
----
-
-<!-- _class: figure -->
-
-## Cost-effectiveness vs malaria interventions
-
-![](figs/s36-cost-effectiveness-vs-malaria-interventi.svg)
-
-<!--
-Cost per case or episode averted, log scale: the campaign (recorded and true) above the rule; published bednet, larviciding, IPTi and SMC estimates below it. The fairest comparison is the true-case figure, since trials count episodes by active surveillance. Even the recorded-case cost sits in the range of bednets.
-
-FLAGS: "true cases $0.15–0.30" is $3.40–6.50 ÷ 22; the thesis says only "well below one dollar". Benchmarks were copied from the brainstorm script and not yet re-checked against Conteh et al. 2021.
-
-Source: body.tex §Cost-effectiveness; Conteh et al. 2021 (Value in Health) → data/thesis/cost_effectiveness.yaml.
 -->
 
 ---
@@ -1082,41 +1086,6 @@ Placeholder: README §6. The user's call.
 ---
 
 
-<!-- _class: figure -->
-
-## US design: 72 cells, real prices
-
-![](figs/s08-us-design-72-cells-real-prices.svg)
-
-<!--
-Realized ad cost per respondent in each of the 72 cells: ad spend over respondents, both US waves pooled (raw counts, before the outlier cleaning that takes 1,534 to 1,447). Darker is more expensive; outlined cells are the extremes. Older and lower-education men are dark, young mid-education cells are pale. A 20× spread inside one study.
-
-OPEN QUESTION: the thesis says $0.70–$20, average $6.30; this data gives $0.90–$19.42, average $5.95 (raw 1,534 vs cleaned 1,447?).
-
-Source: vlab API, pulled 2026-12-10 → data/derived/ch1_cell_costs.csv.
--->
-
----
-
-<!-- _class: figure -->
-
-## How close did we get?
-
-![](figs/s09-how-close-did-we-get.svg)
-
-<!--
-The same 72 cells, in the same places, as the previous slide: flip back and forth. There each cell was coloured by its price; here by how far the respondents we got are from the ideal number given that price. In each cell: the ideal (top), what we got (bold), and the difference (bottom). Darker = further off.
-
-The ideal is the cost-aware closed form n_h* ∝ W_h/√p_h (equal σ), using that cell's realized price (ad cost + $5 incentive, as the optimizer priced it) and the same budget; rounded to whole respondents. 70 of 72 cells land within 5 respondents of it. The realized allocation's variance is 1.1% above the optimum's; an allocation that ignores price is 2.6% above.
-
-Caveat for the committee: realized prices are partly a result of the allocation (cost rises as a cell is pushed), so this is a consistency check, not an independent benchmark.
-
-FLAG: "70 of 72 cells within 5 respondents" and the variance figures are not in the thesis text.
-
-Source: survey-sampling-with-ads/us-production/optimum_vs_actual.py → data/derived/ch1_optimum_vs_actual.csv; grid shared with slide 8 (gen/ch1grid.py).
--->
----
-
 
 <!-- _class: figure -->
 
@@ -1222,7 +1191,39 @@ Source: malaria-no-more.csv baseline wave → data/derived/mnm_kutcha_by_distric
 
 ---
 
+<!-- _class: figure -->
 
+## Ad recall
+
+![](figs/s30-ad-recall.svg)
+
+<!--
+The recall effect overall and by SES. A proxy for exposure that leads into the feed experiment.
+
+The right-hand columns: control-group recall rate, the effect relative to it (b / control mean; the thesis states only the overall +26%, the +42% and +9% are the same arithmetic on its table), and N.
+
+Careful: the high − low difference in recall is not significant (p = 0.253). Say "recall rose mainly among high-SES respondents" and show the p, rather than "low-SES didn't see the ads".
+
+Source: tables/mnmadrecall.tex → data/thesis/ad_recall.yaml.
+-->
+
+---
+
+<!-- _class: figure -->
+
+## Cost-effectiveness vs malaria interventions
+
+![](figs/s36-cost-effectiveness-vs-malaria-interventi.svg)
+
+<!--
+Cost per case or episode averted, log scale: the campaign (recorded and true) above the rule; published bednet, larviciding, IPTi and SMC estimates below it. The fairest comparison is the true-case figure, since trials count episodes by active surveillance. Even the recorded-case cost sits in the range of bednets.
+
+FLAGS: "true cases $0.15–0.30" is $3.40–6.50 ÷ 22; the thesis says only "well below one dollar". Benchmarks were copied from the brainstorm script and not yet re-checked against Conteh et al. 2021.
+
+Source: body.tex §Cost-effectiveness; Conteh et al. 2021 (Value in Health) → data/thesis/cost_effectiveness.yaml.
+-->
+
+---
 
 <!-- _class: figure -->
 
