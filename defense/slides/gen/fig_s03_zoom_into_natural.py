@@ -1,7 +1,8 @@
 """Slide 3 · Zoom into "natural" (card o3z · A · Ladder, then zoom into "natural"). Three-step build:
   -a  the ladder as a strip of four rungs
   -b  both malaria designs pinned on Natural
-  -c  Natural opens into a two-column box: feed experiment vs campaign evaluation, rows WHO and WHAT.
+  -c  Natural opens into a two-column box: feed experiment vs campaign evaluation, rows WHO, WHAT and AWARE
+      (in both, respondents never knew they were in an experiment).
 Slide 15 (fig_s15_two_designs_back_to_the_ladder.py) imports build('c') so the two stay identical.
 
 Colour: WHO row only. Blue (T.tgt) = we choose who is treated; orange (T.chp) = the platform chooses.
@@ -14,7 +15,7 @@ from house import Fig, T
 
 RX = [120, 360, 600, 840]  # rung centres
 SY = 52  # strip baseline
-BOX = (12, 118, 948, 452)  # x0, y0, x1, y1 of the opened box
+BOX = (12, 118, 948, None)  # x0, y0, x1 of the opened box; its bottom follows the rows (rows())
 HEADS = (BOX[0] + 120, BOX[0] + 538)  # left edge of the two column heads
 
 
@@ -44,15 +45,39 @@ def pins(f):
         f.text(hx, y0 + 40, lab, size="label", weight="emph")
 
 
+GAP, PAD = 12, 8  # between rows; below the last row
+
+
+def ch(lines):
+    """Cell height for a title plus `lines` lines of text."""
+    return 48 + 24 * len(lines)
+
+
 def cell(f, x, y, w, h, title, lines, fill, tcol):
     f.rect(x, y, w, h, fill=fill, rx=6)
-    f.text(x + 16, y + 36, title, size="label", weight="emph", color=tcol)
+    f.text(x + 16, y + 30, title, size="label", weight="emph", color=tcol)
     for i, s in enumerate(lines):
-        f.text(x + 16, y + 68 + i * 28, s, size="tick", color=T.ink)
+        f.text(x + 16, y + 56 + i * 24, s, size="tick", color=T.ink)
 
 
 def box(f):
-    x0, y0, x1, y1 = BOX
+    x0, y0, x1 = BOX[:3]
+    hx, c1, c2, cw = x0 + 14, x0 + 104, x0 + 104 + 418, 404
+    # rows: (label, (title, lines, fill, title colour) for each column)
+    # WHO is the colour row (blue = we choose, orange = platform chooses); the rest are neutral
+    who = ["Those reached by our recruitment campaigns"]
+    aware = "Unaware of the experimental manipulation"
+    rows = [
+        ("WHO", (("Survey Respondents", who, T.tgt_tint, T.tgt_dark),
+                 ("Survey Respondents", who, T.chp_tint, T.chp_dark))),
+        ("WHAT", (("Our short, directly-targeted, high-intensity campaign",
+                   ["~90% reached, 4.9 impressions each", "Over two weeks"], T.neu_tint, T.ink),
+                  ("The nation-wide campaign", ["3.6 impressions each", "Over ~5 months"], T.neu_tint, T.ink))),
+        ("AWARE", ((aware, ["Ads come from MNM's page; our survey never mentions them"], T.neu_tint, T.ink),
+                   (aware, ["Treatment assigned by district, invisible to residents"], T.neu_tint, T.ink))),
+    ]
+    heights = [max(ch(c[1]) for c in cells) for _, cells in rows]
+    y1 = y0 + 56 + sum(heights) + GAP * (len(rows) - 1) + PAD
     # zoom wedge from the Natural node to the box
     f.path(
         f"M{RX[3] - 11},{SY} L{x0},{y0} L{x1},{y0} L{RX[3] + 11},{SY} Z",
@@ -60,60 +85,15 @@ def box(f):
         extra='fill-opacity="0.45"',
     )
     f.rect(x0, y0, x1 - x0, y1 - y0, fill=T.bg, stroke=T.ink, sw=2, rx=8)
-    hx, c1, c2, cw = x0 + 14, x0 + 104, x0 + 104 + 418, 404
     # column heads
     f.text(HEADS[0], y0 + 40, "Feed experiment", size="label", weight="emph")
     f.text(HEADS[1], y0 + 40, "Campaign evaluation", size="label", weight="emph")
-    # WHO: the colour row (blue = we choose, orange = platform chooses)
-    wy, wh = y0 + 58, 128
-    f.text(hx, wy + 36, "WHO", size="tick", weight="emph", color=T.mut)
-    cell(
-        f,
-        c1,
-        wy,
-        cw,
-        wh,
-        "Survey Respondents",
-        ["Those reached by our recruitment campaigns", "Follows our ad targeting"],
-        T.tgt_tint,
-        T.tgt_dark,
-    )
-    cell(
-        f,
-        c2,
-        wy,
-        cw,
-        wh,
-        "Survey Respondents",
-        ["Those reached by our recruitment campaigns", "Follows our ad targeting"],
-        T.chp_tint,
-        T.chp_dark,
-    )
-    # WHAT: neutral
-    qy, qh = wy + wh + 12, 128
-    f.text(hx, qy + 36, "WHAT", size="tick", weight="emph", color=T.mut)
-    cell(
-        f,
-        c1,
-        qy,
-        cw,
-        qh,
-        "Our short, directly-targeted, high-intensity campaign",
-        ["~90% reached, 4.9 impressions each", "Over two weeks"],
-        T.neu_tint,
-        T.ink,
-    )
-    cell(
-        f,
-        c2,
-        qy,
-        cw,
-        qh,
-        "The nation-wide campaign",
-        ["3.6 impressions each", "Over ~5 months"],
-        T.neu_tint,
-        T.ink,
-    )
+    y = y0 + 56
+    for (lab, cells), h in zip(rows, heights):
+        f.text(hx, y + 30, lab, size="tick", weight="emph", color=T.mut)
+        for cx, (title, lines, fill, tcol) in zip((c1, c2), cells):
+            cell(f, cx, y, cw, h, title, lines, fill, tcol)
+        y += h + GAP
 
 
 def build(step):

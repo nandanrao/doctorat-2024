@@ -24,7 +24,6 @@ PhD defense · December, 2026
 
 ## Overview
 
-- **Randomized control trials:** Economists like 'em. Historically, the field focused more on internal validity compared to external validity.<sup>1</sup>
 - This thesis focuses on **external validity**, specifically in online studies.
 - Order:
 
@@ -32,7 +31,7 @@ PhD defense · December, 2026
   - **Chapter 2:** Adaptive Survey Sampling via Ad Platforms
   - **Chapter 3:** Facebook Ads vs. Malaria: Two RCTs in India
   - **Chapter 4:** Impact Evaluation of UNICEF's Bebbo Parenting App
-  - **Chapter 5:** Conclusions
+  - **Chapter 5:** Conclusions & future work
 
 <p class="refs"><sup>1</sup> Heckman (2008). Econometric causality. Int. Stat. Rev. 76(1). · Manski (2013). Public Policy in an Uncertain World. · Deaton &amp; Cartwright (2018). Soc. Sci. Med. 210.</p>
 
@@ -152,8 +151,8 @@ $$
 <div class="pair">
 <div>
 
-<p class="head">Unconstrained<sup>1</sup></p>
-<p class="sub">every respondent costs the same</p>
+<p class="head">Unconstrained</p>
+<p class="sub">every respondent costs the same<sup>1</sup></p>
 
 $$
 \begin{aligned}
@@ -165,8 +164,8 @@ $$
 </div>
 <div>
 
-<p class="head">Budget constrained<sup>2</sup></p>
-<p class="sub">respondents cost different amounts</p>
+<p class="head">Budget constrained</p>
+<p class="sub">respondents cost different amounts<sup>2</sup></p>
 
 $$
 \begin{aligned}
@@ -282,13 +281,13 @@ section.table p.note { margin-top: 12px; font-size: var(--fs-note); }
 <table class="reg src">
 <tr><th>Source</th><th>Who / how</th><th>What it covers · how recruited</th><th class="num">n</th><th class="num">Fielded</th></tr>
 <tr><td colspan="5" class="sec">Benchmarks · the truth · official survey weights, US adults 18+</td></tr>
-<tr><td class="out"><b>GSS</b><small>General Social Survey</small></td><td class="who">NORC at the University of Chicago</td><td>Attitudes, trust, institutions, health, voting<small>11 items · 4 more from 2022 (not asked in 2024)</small></td><td class="num"><b>3,309</b><small>2022: 4,149</small></td><td class="num">2024<small>+ 2022</small></td></tr>
-<tr><td class="out"><b>CPS</b><small>Current Population Survey</small></td><td class="who">Census Bureau + BLS<small>basic monthly</small></td><td>Business ownership, class of worker, school<small>3 socioeconomic items</small></td><td class="num"><b>≈ 90,000</b><small>persons</small></td><td class="num">Apr 2024</td></tr>
-<tr><td class="out"><b>Pew ATP</b><small>American Trends Panel</small></td><td class="who">Pew Research Center<small>probability-based panel</small></td><td>Privacy: company data use<small>TikTok ban</small></td><td class="num"><b>5,101</b><small>TikTok: 3,576</small></td><td class="num">May 2023<small>TikTok: Mar 2023</small></td></tr>
+<tr><td class="out"><b>GSS</b><small>General Social Survey</small></td><td class="who">NORC at the University of Chicago</td><td>Attitudes, trust, institutions, health, voting</td><td class="num"><b>3,309</b></td><td class="num">2024</td></tr>
+<tr><td class="out"><b>CPS</b><small>Current Population Survey</small></td><td class="who">Census Bureau + BLS</td><td>Business ownership, class of worker, school</td><td class="num"><b>≈ 90,000</b></td><td class="num">Apr 2024</td></tr>
+<tr><td class="out"><b>Pew ATP</b><small>American Trends Panel</small></td><td class="who">Pew Research Center</td><td>Privacy: company data use, TikTok ban</td><td class="num"><b>5,101</b></td><td class="num">May 2023</td></tr>
 <tr class="rule"><td colspan="5" class="sec">Samples · compared to it</td></tr>
-<tr class="ours"><td class="out"><b>Meta</b><small>ours</small></td><td class="who">Facebook + Instagram ads → Messenger bot<small>$5 Amazon gift card · English and Spanish</small></td><td>72 cells: gender × age × educ. × settlement<small>2020 Census targets · budgets set by the loop</small></td><td class="num"><b>1,447</b><small>after cleaning</small></td><td class="num">May–Jun 2024</td></tr>
-<tr><td class="out"><b>Prolific</b><small>online panel</small></td><td class="who">Prolific participants</td><td>Quotas: age, gender, race (2020 Census)<small>nothing else at recruitment</small></td><td class="num"><b>1,197</b></td><td class="num">Jun–Jul 2025</td></tr>
-<tr><td class="out"><b>LLM twins</b><small>Twin-2K-500</small></td><td class="who">Toubia et al. (2025), <i>Marketing Science</i><small>twins of ~2,000 people, from 500+ answers each</small></td><td>Matched to Prolific's demographics<small>a similar number, all synthetic</small></td><td class="num"><b>1,198</b></td><td class="num">synthetic</td></tr>
+<tr class="ours"><td class="out"><b>Meta</b><small>ours</small></td><td class="who">Facebook + Instagram ads → Messenger bot</td><td>72 cells: gender × age × educ. × settlement</td><td class="num"><b>1,447</b></td><td class="num">May–Jun 2024</td></tr>
+<tr><td class="out"><b>Prolific</b><small>online panel</small></td><td class="who">Prolific participants</td><td>Quotas: age, gender, race (2020 Census)</td><td class="num"><b>1,197</b></td><td class="num">Jun–Jul 2025</td></tr>
+<tr><td class="out"><b>LLM twins</b><small>Twin-2K-500</small></td><td class="who">Toubia et al. (2025), <i>Marketing Science</i></td><td>Matched to Prolific's demographics</td><td class="num"><b>1,198</b></td><td class="num">synthetic</td></tr>
 </table>
 
 <p class="note">All three samples answer the same 20 outcomes in 7 domains and are post-stratified the same way (age, gender, education, settlement, income, race, ethnicity, marital status)</p>
@@ -302,6 +301,7 @@ Sources: thesis/chapters/01-survey-sampling/body.tex lines 374–382 (Meta sampl
 -->
 
 ---
+
 
 
 <!-- _class: model -->
@@ -349,14 +349,6 @@ $\bar z_c$: the sample's share in answer category $c$ · $z_c$: the benchmark's 
 <div class="total"><b>20 outcomes</b>in 7 domains: the same items, the same weighting, for Meta, Prolific and the twins</div>
 </div>
 
-<div class="prior">
-<span class="lead">Prior work, pp</span>
-<span>probability samples <b>~3</b> <i>Yeager '11</i></span>
-<span>opt-in web <b>4.5–6.6</b> <i>Yeager '11</i></span>
-<span>opt-in, demographic raking <b>7.7</b> <i>Pew '18</i></span>
-<span>MTurk <b>7.4</b> · Pollfish <b>7.2</b> <i>Goel '15, median</i></span>
-</div>
-
 <!--
 The definition behind every MAD number in this chapter (thesis eq. 1). Each categorical item becomes one 0/1 indicator per answer category ("Don't know" and missing dropped), so C counts categories, not questions: a three-option item contributes three terms. The one exception is internet minutes per day, kept continuous but min–max normalised to [0, 1]. MAD is then in percentage points: 6.1 means the sample's shares are off by 6.1 points on average.
 
@@ -378,38 +370,18 @@ Sources: 01-survey-sampling/body.tex 410–418 (definition, coding); appendix 75
 
 <!-- _class: figure -->
 
-## US design: 72 cells, real prices
+## MAD by domain
 
-![](figs/s08-us-design-72-cells-real-prices.svg)
+![](figs/s12-by-domain.svg)
 
 <!--
-Realized ad cost per respondent in each of the 72 cells: ad spend over respondents, both US waves pooled (raw counts, before the outlier cleaning that takes 1,534 to 1,447). Darker is more expensive; outlined cells are the extremes. Older and lower-education men are dark, young mid-education cells are pale. A 20× spread inside one study.
+MAD by domain for Meta, Prolific and LLM digital twins (thesis Figure 2.7, grouped bars as in the paper, in percentage points). Meta is lowest or near-lowest in most domains; twins do well only on socioeconomic status, where employment status was built into the personas.
 
-OPEN QUESTION: the thesis says $0.70–$20, average $6.30; this data gives $0.90–$19.42, average $5.95 (raw 1,534 vs cleaned 1,447?).
-
-Source: vlab API, pulled 2026-12-10 → data/derived/ch1_cell_costs.csv.
+Source: 01-survey-sampling/body.tex 529, Figure 2.7 → data/thesis/ch1_by_domain.yaml.
 -->
 
 ---
 
-<!-- _class: figure -->
-
-## How close did we get?
-
-![](figs/s09-how-close-did-we-get.svg)
-
-<!--
-The same 72 cells, in the same places, as the previous slide: flip back and forth. There each cell was coloured by its price; here by how far the respondents we got are from the ideal number given that price. In each cell: the ideal (top), what we got (bold), and the difference (bottom). Darker = further off.
-
-The ideal is the cost-aware closed form n_h* ∝ W_h/√p_h (equal σ), using that cell's realized price (ad cost + $5 incentive, as the optimizer priced it) and the same budget; rounded to whole respondents. 70 of 72 cells land within 5 respondents of it. The realized allocation's variance is 1.1% above the optimum's; an allocation that ignores price is 2.6% above.
-
-Caveat for the committee: realized prices are partly a result of the allocation (cost rises as a cell is pushed), so this is a consistency check, not an independent benchmark.
-
-FLAG: "70 of 72 cells within 5 respondents" and the variance figures are not in the thesis text.
-
-Source: survey-sampling-with-ads/us-production/optimum_vs_actual.py → data/derived/ch1_optimum_vs_actual.csv; grid shared with slide 8 (gen/ch1grid.py).
--->
----
 
 
 <!-- _class: figure -->
@@ -427,21 +399,6 @@ Source: 01-survey-sampling/body.tex §Comparison and the cost table → data/the
 -->
 
 ---
-
-<!-- _class: figure -->
-
-## MAD by domain
-
-![](figs/s12-by-domain.svg)
-
-<!--
-MAD by domain for Meta, Prolific and LLM digital twins (thesis Figure 2.7, grouped bars as in the paper, in percentage points). Meta is lowest or near-lowest in most domains; twins do well only on socioeconomic status, where employment status was built into the personas.
-
-Source: 01-survey-sampling/body.tex 529, Figure 2.7 → data/thesis/ch1_by_domain.yaml.
--->
-
----
-
 
 
 <!-- _class: figure -->
@@ -521,42 +478,6 @@ Chapter 3 · natural experiments to maximize ecological validity
 
 <!-- _class: text -->
 
-## Malaria in India
-
-<div class="stats">
-<div><b>4.1 M</b><span>estimated cases in 2020<sup>1</sup></span></div>
-<div><b>7,300</b><span>deaths in 2020<sup>1</sup></span></div>
-<div><b>1 in 22</b><span>cases officially recorded<sup>1</sup></span></div>
-<div><b>11 days</b><span>of work or school lost per episode<sup>2</sup></span></div>
-</div>
-
-<p class="lead">Bed nets are cheap, they cost $1.5–5, most people have them already. Now how do we get people to actually use them? </p>
-
-<p class="sub">What preventing one case costs by other routes<sup>3</sup></p>
-
-<div class="stats small">
-<div><b>$2.62</b><span>larviciding: killing mosquito larvae in standing water</span></div>
-<div><b>$5.85</b><span>bed nets, against no net</span></div>
-<div><b>$0.86–22.46</b><span>preventive malaria treatment for infants</span></div>
-<div><b>$121.50</b><span>seasonal chemoprevention: monthly antimalarials for children</span></div>
-</div>
-
-<p class="refs"><sup>1</sup> WHO World Malaria Report 2021 · <sup>2</sup> Singh et al. (2019) · <sup>3</sup> Conteh et al. (2021), Value in Health; cost per case averted, 2018 USD</p>
-
-<!--
-Set the stakes before the ads. Malaria has fallen a lot in India (19.9 cases per 1,000 at risk in 2000, 3.2 in 2020), but 93% of the population lives in at-risk areas, and it hits the poorer and rural hardest. Most cases are never recorded: about 186,000 of an estimated 4.1 million.
-
-The bottom row sets up the end of the chapter: those are the costs to beat. We come back to them on the cost-effectiveness slide.
-
-OPEN QUESTION: the four cost-per-case numbers (Conteh et al. 2021) are as transcribed for the brainstorm; not yet re-checked against the paper (same as on the cost-effectiveness slide). The one-line glosses of larviciding, infant preventive treatment and seasonal chemoprevention are mine.
-
-Sources: 02-malaria/body.tex 77 (burden; WHO World Malaria Report 2021; 11 days: Singh et al. 2019), 95 footnote (net cost $1.5–5); data/thesis/cost_effectiveness.yaml (Conteh et al. 2021).
--->
-
----
-
-<!-- _class: text -->
-
 ## Bite Ko Mat Lo Lite
 
 <div class="cols">
@@ -566,12 +487,11 @@ Sources: 02-malaria/body.tex 77 (burden; WHO World Malaria Report 2021; 11 days:
 
 <ul class="pts">
 <li>Malaria No More, on Facebook and Instagram, with ad credits from Facebook</li>
-<li>Aug 2020 – Jan 2021, in 22 states: 86% of India's population</li>
-<li>Two asks: sleep under a bed net, and get tested early for fever</li>
+<li>Two asks: sleep under a bed net (most households own one), and get tested early for fever</li>
 <li>Ads tailored to six personas, by age, gender and urban or rural</li>
 </ul>
 
-<p class="claim">Do ads like these change what people do?</p>
+<p class="claim">Can ads get people to use bed nets and prevent malaria?</p>
 
 </div>
 <div>
@@ -584,9 +504,11 @@ Sources: 02-malaria/body.tex 77 (burden; WHO World Malaria Report 2021; 11 days:
 <!--
 Six of the campaign's own ads. Top: "24 hours: that's all you have to save your family from malaria"; "Getting them treated timely is as important as making them sleep on time"; "Maintain social distancing from mosquitoes and chill inside a bed net" (a COVID-era ad). Bottom: "Buri nazar se toh bacha loge, par malaria se?" ("You'll protect them from the evil eye, but from malaria?"); "When seasons change, keep a check on your temperature"; "For the sake of your child's safety, get tested within 24 hours of high fever".
 
-The evaluation team had no role in designing or running the campaign. Next: how we tested whether it worked.
+No need to sell malaria's seriousness to this room. The point is the question Malaria No More and its funders brought to us: the campaign is running, nets are cheap ($1.5–5) and widely owned, so does the material actually move use of nets and other preventive behaviour? Nobody knew; that is what we set out to answer.
 
-Sources: 02-malaria/body.tex 89-99 (the campaign), appendix figures Women, Covid, TopPerforming (the ads).
+The evaluation team had no role in designing or running the campaign. Next: how we tested whether it worked. (The cost-per-case benchmarks that used to sit on a separate "Malaria in India" slide now appear only on the cost-effectiveness slide.)
+
+Sources: 02-malaria/body.tex 89-99 (the campaign), 95 footnote (net cost $1.5–5), appendix figures Women, Covid, TopPerforming (the ads).
 -->
 
 ---
@@ -646,11 +568,28 @@ Source: vlab-research/campaigns meta-analysis-data/mnm-jan-2021 → data/derived
 ![](figs/s24-the-waves-against-the-ads.svg)
 
 <!--
-Terracotta = ads on (the campaign, then the feed experiment's own flight). Ink = a survey in the field.
+Terracotta = campaign ads on. Ink = a survey in the field. The feed experiment (Mar–Apr 2021) is left off here; it gets its own timeline slide.
 
-OPEN QUESTIONS: the feed experiment's two-week flight position inside Mar–Apr is not in the thesis or the data (drawn mid-March, labelled approximate). The baseline form opened 23 Jul 2020; the thesis says panel recruitment began in August.
+OPEN QUESTION: the baseline form opened 23 Jul 2020; the thesis says panel recruitment began in August.
 
-Source: body.tex §Study Timeline, §Survey Samples, §Feed Experiment; wave dates = first response per form, data/derived/mnm_wave_dates.csv.
+Source: body.tex §Study Timeline, §Survey Samples; wave dates = first response per form, data/derived/mnm_wave_dates.csv.
+-->
+
+---
+
+
+<!-- _class: figure -->
+
+## What we asked
+
+![](figs/s25a-what-we-asked.svg)
+
+<!--
+The outcomes, in the chatbot's own words. During the campaign the panel asked every ~17 days; we average bednet use across a respondent's waves and take the maximum for fever and for timely care. After the campaign the cross-section asked once, with recall back to August 2020, when the campaign began. Clinic records, the objective check, get their own slide before the clinic results.
+
+Also asked, not on the slide: did you sleep under a net (respondent only); long sleeves and sprays; malaria in the last two weeks; tested for malaria; worry about malaria and COVID-19 next year; would you buy a net (non-owners).
+
+Source: body.tex Appendix B (question text verbatim), §Outcome Measures, §Survey Samples and Administrative Data.
 -->
 
 ---
@@ -685,21 +624,6 @@ Source: body.tex §Empirical Specifications.
 
 ---
 
-<!-- _class: figure -->
-
-## What we asked
-
-![](figs/s25a-what-we-asked.svg)
-
-<!--
-The outcomes, in the chatbot's own words. During the campaign the panel asked every ~17 days; we average bednet use across a respondent's waves and take the maximum for fever and for timely care. After the campaign the cross-section asked once, with recall back to August 2020, when the campaign began. Clinic records, the objective check, get their own slide before the clinic results.
-
-Also asked, not on the slide: did you sleep under a net (respondent only); long sleeves and sprays; malaria in the last two weeks; tested for malaria; worry about malaria and COVID-19 next year; would you buy a net (non-owners).
-
-Source: body.tex Appendix B (question text verbatim), §Outcome Measures, §Survey Samples and Administrative Data.
--->
-
----
 
 <!-- _class: figure -->
 
@@ -1155,6 +1079,42 @@ Placeholder: README §6. The user's call.
 
 # Appendix
 
+---
+
+
+<!-- _class: figure -->
+
+## US design: 72 cells, real prices
+
+![](figs/s08-us-design-72-cells-real-prices.svg)
+
+<!--
+Realized ad cost per respondent in each of the 72 cells: ad spend over respondents, both US waves pooled (raw counts, before the outlier cleaning that takes 1,534 to 1,447). Darker is more expensive; outlined cells are the extremes. Older and lower-education men are dark, young mid-education cells are pale. A 20× spread inside one study.
+
+OPEN QUESTION: the thesis says $0.70–$20, average $6.30; this data gives $0.90–$19.42, average $5.95 (raw 1,534 vs cleaned 1,447?).
+
+Source: vlab API, pulled 2026-12-10 → data/derived/ch1_cell_costs.csv.
+-->
+
+---
+
+<!-- _class: figure -->
+
+## How close did we get?
+
+![](figs/s09-how-close-did-we-get.svg)
+
+<!--
+The same 72 cells, in the same places, as the previous slide: flip back and forth. There each cell was coloured by its price; here by how far the respondents we got are from the ideal number given that price. In each cell: the ideal (top), what we got (bold), and the difference (bottom). Darker = further off.
+
+The ideal is the cost-aware closed form n_h* ∝ W_h/√p_h (equal σ), using that cell's realized price (ad cost + $5 incentive, as the optimizer priced it) and the same budget; rounded to whole respondents. 70 of 72 cells land within 5 respondents of it. The realized allocation's variance is 1.1% above the optimum's; an allocation that ignores price is 2.6% above.
+
+Caveat for the committee: realized prices are partly a result of the allocation (cost rises as a cell is pushed), so this is a consistency check, not an independent benchmark.
+
+FLAG: "70 of 72 cells within 5 respondents" and the variance figures are not in the thesis text.
+
+Source: survey-sampling-with-ads/us-production/optimum_vs_actual.py → data/derived/ch1_optimum_vs_actual.csv; grid shared with slide 8 (gen/ch1grid.py).
+-->
 ---
 
 

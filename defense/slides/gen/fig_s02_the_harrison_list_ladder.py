@@ -10,8 +10,12 @@ f = Fig(grid=1.2)
 COLS = ["Lab", "Artefactual", "Framed", "Natural"]
 ROWS = [
     ("intentional subject pool", "chosen for the question", [0, 2, 2, 2]),
-    ("natural context", "partial: real task · full: real setting", [0, 0, 1, 2]),
-    ("subjects unaware", "don't know it's a study", [0, 0, 0, 2]),
+    ("field context", "partial: real task · full: real setting", [0, 0, 1, 2]),
+    (
+        "natural context and subjects unaware",
+        "natural environment, unaware of the experiment",
+        [0, 0, 0, 2],
+    ),
 ]
 EX = [
     ("students,", "abstract task"),
