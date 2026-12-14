@@ -1065,7 +1065,6 @@ Sources: data/thesis/impact.yaml; articles from Europe PMC and OpenAlex full tex
 - **Adaptive Representativity.** Learning the correct stratification variables from the data, in real-time for optimization and post-hoc for weighting / adjusted inference.
 - **Quantifying external validity.** In chapter 2 we are optimizing variance but ignoring bias. In Chapters 3/4 we are pushing for more naturalistic experiments, without being able to quantify the value-add.
 - **Improved Open-Source Adoption.** Making the tools easier to use, so more researchers can run the software themselves (with the help of AI agents).
-- **A tool-kit for AI agents to study humans.** End-to-end agent-driven social science research, starting with the ability to launch surveys and experiments online.
 
 <!--
 Placeholder: README §6. The user's call.
