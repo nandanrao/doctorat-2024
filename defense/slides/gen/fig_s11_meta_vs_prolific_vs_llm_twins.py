@@ -1,6 +1,7 @@
 """Slide 11 · Meta vs Prolific vs LLM twins (card f6 · A · price-accuracy plane).
-Numbers from the thesis, ch. 1 (01-survey-sampling/body.tex): weighted MAD 6.1 pp Meta, 7.1 pp Prolific,
-11.1 pp LLM twins (l. 55, 525, 590); cost per question per respondent $0.32 Meta, $0.10 Prolific,
+MAD: corrected re-analysis of 2026-12-14 (analysis-r/output/mad_table.csv, overall_common_no_internet, weighted):
+5.9 pp Meta, 6.6 pp Prolific, 11.2 pp LLM twins (thesis: 6.1 / 7.1 / 11.1 over all items). From the thesis, ch. 1
+(01-survey-sampling/body.tex): cost per question per respondent $0.32 Meta, $0.10 Prolific,
 GSS $3.00 (Goel 2015) to $6.67 (NORC 2024) (l. 57, 557-567). The thesis gives no cost for the twins, so they sit
 in a margin column. GSS is the benchmark, so its MAD is 0 by construction."""
 import math
@@ -22,7 +23,7 @@ for v, s in ((0.1, '$0.10'), (1, '$1'), (10, '$10')):
     f.text(X(v), y1 + 30, s, size='tick', color=T.mut, anchor='mid')
 f.text((x0 + x1) / 2, y1 + 60, 'cost per question per respondent (log scale)', size='tick', color=T.mut,
        anchor='mid')
-f.text(0, 20, 'MAD vs benchmarks, pp', size='tick', color=T.mut)
+f.text(0, 20, 'MAD vs benchmarks, pp · internet-use items excluded', size='tick', color=T.mut)
 
 # margin column: no cost reported
 mx = 120

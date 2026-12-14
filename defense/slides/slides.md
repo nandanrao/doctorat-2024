@@ -383,7 +383,7 @@ $\bar z_c$: the sample's share in answer category $c$ · $z_c$: the benchmark's 
 <div><b>Trust</b>interpersonal trust<br>confidence in major companies<br>confidence in the press <i>· GSS</i></div>
 <div><b>Life satisfaction</b>self-rated health · poorer service<br>financial satisfaction<br>layoff likely in 12 months <i>· GSS</i></div>
 <div><b>Past voting</b>voted in 2020<br>2020 vote choice<br>hypothetical 2020 choice <i>· GSS</i></div>
-<div class="total"><b>20 outcomes</b>in 7 domains: the same items, the same weighting, for Meta, Prolific and the twins</div>
+<div class="total"><b>20 outcomes</b>in 7 domains, 75 answer categories in total: the same items, the same weighting, for Meta, Prolific and the twins</div>
 </div>
 
 <!--
@@ -412,9 +412,13 @@ Sources: 01-survey-sampling/body.tex 410–418 (definition, coding); appendix 75
 ![](figs/s12-by-domain.svg)
 
 <!--
-MAD by domain for Meta, Prolific and LLM digital twins (thesis Figure 2.7, grouped bars as in the paper, in percentage points). Meta is lowest or near-lowest in most domains; twins do well only on socioeconomic status, where employment status was built into the personas.
+MAD by domain for Meta, Prolific and LLM digital twins (the layout of thesis Figure 2.7, grouped bars, in percentage points, weighted). Meta is lowest in four of seven domains (voting, privacy, life satisfaction, and trust by a hair); Prolific is lower on social attitudes and internet use; twins do well only on socioeconomic status, where employment status was built into the personas.
 
-Source: 01-survey-sampling/body.tex 529, Figure 2.7 → data/thesis/ch1_by_domain.yaml.
+FLAG: these are the corrected numbers of 14 Dec 2026, not the thesis's. Two bars moved. Past voting, Prolific: 9.3 → 4.1 (twins 9.5 → 9.3). In the Prolific file, people who did not vote had been coded into the vote-choice question as "didn't vote for president" (23% of the weighted sample against 0.4% in the GSS, which asks only voters); the fix applies the GSS routing to every sample. Internet use, Prolific: 6.7 → 4.4, twins 10.0 → 8.8; the thesis values carried a bug in the Stata code. Meta's bars are unchanged to one decimal.
+
+Not like-for-like in two domains: on internet use Meta is scored on web hours and health information online, Prolific and the twins on the second only; on past voting Meta also has the hypothetical 2020 choice (on the two common questions Meta is 3.4).
+
+Source: survey-sampling-with-ads/analysis-r/output/mad_table.csv (weighted), MAD_FIX_RESULTS.md → data/thesis/ch1_by_domain.yaml. Thesis: 01-survey-sampling/body.tex 529, Figure 2.7 (old values).
 -->
 
 ---
@@ -430,9 +434,11 @@ Source: 01-survey-sampling/body.tex 529, Figure 2.7 → data/thesis/ch1_by_domai
 <!--
 Cost per question on a log x-axis against MAD. Meta sits between cheap-but-worse Prolific and the GSS benchmark. LLM twins are drawn in the margin because the thesis gives no cost for them. Accuracy and cost on one slide: the trade-off the chapter argues.
 
+FLAG: the MADs are the corrected numbers of 14 Dec 2026, computed without the internet-use items and on the questions all samples share (17 questions): Meta 5.9 [5.6, 6.6], Prolific 6.6 [6.1, 7.3], twins 11.2 [10.8, 11.9]; 95% bootstrap intervals. Internet use is left out because it is the domain most tied to being recruited online, and the samples were not asked the same internet questions. Over every question each sample answered, corrected: Meta 6.1, Prolific 6.4, twins 11.0. The thesis has 6.1 / 7.1 / 11.1; Prolific's 7.1 included non-voters coded into the vote-choice question. The Meta and Prolific intervals overlap: say "lower", not "significantly lower".
+
 Note: Prolific costs $0.10 per question in the text and $0.095 in the cost table.
 
-Source: 01-survey-sampling/body.tex §Comparison and the cost table → data/thesis/ch1_comparison.yaml.
+Source: survey-sampling-with-ads/analysis-r/output/mad_table.csv (overall_common_no_internet, weighted), MAD_FIX_RESULTS.md; costs 01-survey-sampling/body.tex §Comparison and the cost table → data/thesis/ch1_comparison.yaml.
 -->
 
 ---
@@ -445,11 +451,11 @@ Source: 01-survey-sampling/body.tex §Comparison and the cost table → data/the
 ![](figs/s11b-against-the-literature.svg)
 
 <!--
-Each group re-scores Meta and Prolific on that paper's own metric, next to the paper's own numbers. Weighted throughout.
+Each group re-scores Meta and Prolific on that paper's own metric, next to the paper's own numbers. Weighted throughout. Our numbers are from the corrected re-run of 14 Dec 2026 (GSS routing on the vote-choice questions); the other papers' numbers are as before. The ranking of Meta and Prolific depends on the metric: Meta is lower on the RMSE and on Pew's rule, Prolific on the median and on Yeager's rule.
 
-- Goel, Obeng & Rothschild 2015: the closest content to ours (attitudes vs GSS/Pew). Table 3 reports two summaries over all answer categories, the median absolute difference (labelled "MAD" there) and the RMSE; both are shown, for all five comparisons it reports. MRP adds party, ideology and 2012 vote, which we don't use. On the median Prolific edges Meta (5.2 vs 5.5): Prolific has more near-misses but also more large misses (21% of categories over 10 pp vs 13%; self-rated health and 2020 vote choice), which the median ignores and the RMSE counts (Meta 8.0, the lowest of all; Prolific 9.6). The two gold standards differ from each other by 8.6 (median), 10.1 (RMSE).
-- Pew (Mercer, Lau & Kennedy 2018): 24 mostly factual benchmarks from federal surveys; error averaged within a question, then over questions (on our data that rule gives 6.0 vs our 6.1 MAD: it only reweights questions); bias averaged over 1,000 subsamples, so no sampling noise. Demographic raking (margins plus two-way crosses of age, sex, race, education, region) gives 7.7 at every pool size; we rake on margins only. The best case, 6.0, is the lowest of all their procedures: matching alone on demographics plus four political variables (registration, party, ideology, evangelical), from a pool of 8,000 opt-in interviews down to a final 1,500 (about our n). From a pool of 2,000 the same matching gives 7.3. Matching on demographics alone reaches 7.5 at the 8,000 pool.
-- Yeager et al. 2011: non-demographic benchmarks only (smoking, two alcohol items, self-rated health, passport, driver's licence), post-stratified, error on the benchmark's modal category; computed from their Table 3. On that rule we are 8.4 against their opt-in panels' 6.8. The rule is not neutral across item types: on a yes/no item the modal-category error equals the all-category mean (both answers are off by the same amount), and four of Yeager's six are yes/no; on a multi-category item the modal answer carries the biggest miss, because the other answers share the offsetting difference. Most of ours have 3-7 answers (multi-category items: 6.2 all-category vs 9.1 modal). So the rule inflates our number much more than theirs. Yeager reports no all-category numbers (footnote 11 says only that the conclusions were the same), so there is nothing to set our all-category MAD (6.1) against. His items are also behaviours and facts checked against records, ours mostly attitudes against other surveys.
+- Goel, Obeng & Rothschild 2015: the closest content to ours (attitudes vs GSS/Pew). Table 3 reports two summaries over all answer categories, the median absolute difference (labelled "MAD" there) and the RMSE; both are shown, for all five comparisons it reports. MRP adds party, ideology and 2012 vote, which we don't use. On the median Prolific edges Meta (4.7 vs 5.2): Prolific has more near-misses but also more large misses (19% of categories over 10 pp vs 13%; self-rated health above all), which the median ignores and the RMSE counts (Meta 8.0, the lowest of all; Prolific 9.0). The two gold standards differ from each other by 8.6 (median), 10.1 (RMSE).
+- Pew (Mercer, Lau & Kennedy 2018): 24 mostly factual benchmarks from federal surveys; error averaged within a question, then over questions (on our data that rule gives 6.0 vs our 6.1 MAD for Meta, and 6.7 vs 6.4 for Prolific: it only reweights questions); bias averaged over 1,000 subsamples, so no sampling noise. Demographic raking (margins plus two-way crosses of age, sex, race, education, region) gives 7.7 at every pool size; we rake on margins only. The best case, 6.0, is the lowest of all their procedures: matching alone on demographics plus four political variables (registration, party, ideology, evangelical), from a pool of 8,000 opt-in interviews down to a final 1,500 (about our n). From a pool of 2,000 the same matching gives 7.3. Matching on demographics alone reaches 7.5 at the 8,000 pool.
+- Yeager et al. 2011: non-demographic benchmarks only (smoking, two alcohol items, self-rated health, passport, driver's licence), post-stratified, error on the benchmark's modal category; computed from their Table 3. On that rule we are 8.4 (Prolific 7.8) against their opt-in panels' 6.8. The rule is not neutral across item types: on a yes/no item the modal-category error equals the all-category mean (both answers are off by the same amount), and four of Yeager's six are yes/no; on a multi-category item the modal answer carries the biggest miss, because the other answers share the offsetting difference. Most of ours have 3-7 answers (multi-category items: 6.2 all-category vs 9.1 modal). So the rule inflates our number much more than theirs. Yeager reports no all-category numbers (footnote 11 says only that the conclusions were the same), so there is nothing to set our all-category MAD (6.1) against. His items are also behaviours and facts checked against records, ours mostly attitudes against other surveys.
 
 Questions (categories) column: what each number is computed over. The literature's counts are as the papers state them (Goel: 49 questions / 135 answers for MTurk, 12 for Pollfish, 12 / 33 for GSS vs Pew; Pew: 24 benchmarks; Yeager: 6 non-demographic benchmarks). Ours is the whole battery in every group, not a content-matched subset: Meta all 20 outcomes (75 categories), Prolific the 18 it was asked (no web hours, no hypothetical 2020 choice). On Yeager's metric each question is scored on its modal category only.
 
