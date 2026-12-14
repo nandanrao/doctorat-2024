@@ -15,7 +15,8 @@ PhD defense · December, 2026
 <hr>
 
 <p class="who">Nandan Rao</p>
-<p class="where">Universitat Autònoma de Barcelona · Advisor: Caterina Calsamiglia · Tutor: Francesc Trillas</p>
+<p class="where">PhD in Applied Economics · Departament d'Economia Aplicada · Universitat Autònoma de Barcelona</p>
+<p class="where">Advisor: Caterina Calsamiglia · Tutor: Francesc Trillas</p>
 
 ---
 
