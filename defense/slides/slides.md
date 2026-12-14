@@ -575,9 +575,23 @@ Source: slide 3 (fig_s03 build c).
 
 <!-- _class: figure -->
 
+## Campaign Targeting
+
+![build](figs/s16-campaign-evaluation-three-clicks-{a,b}.svg)
+
+<!--
+Click 1: India, the 22 campaign states, 130M reached; the control circles already show as holes. Click 2: zoom to the three study states, where the holes cut out of the campaign are visible. Click 3: the campaign outside the circles fades; treated circles keep it (solid), control circles are hollow. Say "this is not the study" at click 3: we compare only inside the circles.
+
+Source: circles cities.csv (399 circles, real lat/lng/radius); arm per district from individual-for-balance.csv (Balrampur dropped → 39/40); Esri India outline (illustrative); 130M, 22 states, 3.6: thesis ch2 → data/derived/mnm_*.
+-->
+
+---
+
+<!-- _class: figure -->
+
 ## Recruitment map
 
-![build](figs/s16-campaign-evaluation-three-clicks-{a,b,c}.svg)
+![](figs/s16-campaign-evaluation-three-clicks-c.svg)
 
 <!--
 Click 1: India, the 22 campaign states, 130M reached; the control circles already show as holes. Click 2: zoom to the three study states, where the holes cut out of the campaign are visible. Click 3: the campaign outside the circles fades; treated circles keep it (solid), control circles are hollow. Say "this is not the study" at click 3: we compare only inside the circles.
